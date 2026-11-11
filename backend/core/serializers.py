@@ -66,11 +66,14 @@ class UserValueWeightSerializer(serializers.ModelSerializer):
 class ProductSerializer(serializers.ModelSerializer):
     company_name = serializers.CharField(source='company.name', read_only=True)
     company_ticker = serializers.CharField(source='company.ticker', read_only=True)
+    company_id = serializers.IntegerField(source='company.id', read_only=True,
+        help_text="For linking to /company/<id> when the company has no ticker")
 
     class Meta:
         model = Product
         fields = ['id', 'name', 'brand_name', 'category', 'typical_price',
-                  'barcode', 'product_type', 'image_url', 'company_name', 'company_ticker']
+                  'barcode', 'product_type', 'image_url', 'company_name', 'company_ticker',
+                  'company_id']
 
 
 class DealSerializer(serializers.ModelSerializer):

@@ -1,9 +1,10 @@
 <script lang="ts">
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
-    import { fetchCompanies, fetchValues, fetchSectors, voteForCompany, fetchVoteLeaderboard } from '$lib/api';
+    import { fetchCompanies, fetchValues, fetchSectors, voteForCompany, fetchVoteLeaderboard, fetchProductCategories, fetchProductsByCategory, fetchBrands } from '$lib/api';
     import { getGradeClass, computeOverallGrade, groupValues, buildFilterOptions, groupSlug } from '$lib/utils';
-    import type { Company, ValueDef, ValueGroup } from '$lib/types';
+    import { searchScore } from '$lib/search';
+    import type { Company, ValueDef, ValueGroup, Product, BrandMapping } from '$lib/types';
     import UserMenu from '$lib/UserMenu.svelte';
     import PersonalizationToggle from '$lib/PersonalizationToggle.svelte';
     import { loadUser, loadWeights, getWeights, isPersonalized } from '$lib/stores.svelte';
@@ -54,6 +55,12 @@
                 fetchValues(),
                 fetchSectors(),
             ]);
+            // Products and brands for search load in the background (same sources as /shop)
+            fetchProductCategories()
+                .then(cats => Promise.all(cats.map(c => fetchProductsByCategory(c.category))))
+                .then(ps => { products = ps.flat(); })
+                .catch(() => { products = []; });
+            fetchBrands().then(b => { brands = b; }).catch(() => { brands = []; });
             const user = await loadUser();
             if (user) await loadWeights();
         } catch (e) {
@@ -167,6 +174,52 @@
                FEATURED_NAMES.has(c.name);
     }
 
+    // Search also matches products and brands; each result links to its parent company's page
+    let products: Product[] = $state([]);
+    let brands: BrandMapping[] = $state([]);
+    const PRODUCTS_SHOWN = 8;
+    let showAllProducts = $state(false);
+    $effect(() => { search; showAllProducts = false; });
+
+    const companyByName = $derived(new Map(companies.map(c => [c.name, c])));
+    const needle = $derived(search.trim().toLowerCase());
+    const words = $derived(needle.split(/\s+/).filter(Boolean));
+
+    // Companies without a ticker link by id; brand mappings carry no id, so look it up by name
+    function companyHref(name: string, ticker: string | null, id?: number): string | undefined {
+        const key = ticker || id || companyByName.get(name)?.id;
+        return key ? `${base}/company/${key}` : undefined;
+    }
+
+    function ownerGrade(name: string): string | null {
+        const c = companyByName.get(name);
+        return c ? computeOverallGrade(c, values, activeWeights) : null;
+    }
+
+    const productResults = $derived(words.length
+        ? products
+            .map(p => ({ p, s: searchScore(words, needle, p.name, p.brand_name,
+                [p.company_name, p.category.replace(/_/g, ' '), p.product_type].filter(Boolean).join(' ')) }))
+            .filter(r => r.s > 0)
+            .sort((a, b) => b.s - a.s)
+            .map(r => r.p)
+        : []);
+
+    // One row per brand + owner; brands named the same as their company are already company cards
+    const brandResults = $derived.by(() => {
+        if (!words.length) return [];
+        const seen = new Set<string>();
+        return [...products, ...brands]
+            .filter(b => b.brand_name.toLowerCase() !== b.company_name.toLowerCase())
+            .filter(b => searchScore(words, needle, b.brand_name, '', '') > 0)
+            .filter(b => {
+                const key = `${b.brand_name.toLowerCase()}|${b.company_name}`;
+                return !seen.has(key) && !!seen.add(key);
+            })
+            .map(b => ({ brand_name: b.brand_name, company_name: b.company_name, company_ticker: b.company_ticker,
+                company_id: 'company_id' in b ? b.company_id : undefined }));
+    });
+
     const hasActiveFilters = $derived(!!search || !!sectorFilter || !!gradeFilter || !!valueFilter);
 </script>
 
@@ -201,7 +254,7 @@
         <div class="error">{error}</div>
     {:else}
         <div class="filters">
-            <input type="text" placeholder="Search companies..." bind:value={search} />
+            <input type="text" placeholder="Search companies, brands, products..." bind:value={search} />
             <select bind:value={sectorFilter}>
                 <option value="">All Sectors</option>
                 {#each sectors as sector}
@@ -247,6 +300,59 @@
                 {/if}
             </button>
         </div>
+
+        {#if brandResults.length || productResults.length}
+            <section class="search-matches">
+                {#if brandResults.length}
+                    <h2 class="section-heading">Brands</h2>
+                    <ul class="match-list">
+                        {#each brandResults as b}
+                            {@const g = ownerGrade(b.company_name)}
+                            <li>
+                                <a class="match-row" href={companyHref(b.company_name, b.company_ticker, b.company_id)}>
+                                    <span class="match-main">
+                                        <span class="match-name">{b.brand_name}</span>
+                                        <span class="match-owner">Owned by {b.company_name}</span>
+                                    </span>
+                                    {#if g}
+                                        <span class="grade-badge match-grade {getGradeClass(g)}">{g}</span>
+                                    {:else}
+                                        <span class="match-ungraded">Not graded yet</span>
+                                    {/if}
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                {/if}
+                {#if productResults.length}
+                    <h2 class="section-heading">Products</h2>
+                    <ul class="match-list">
+                        {#each showAllProducts ? productResults : productResults.slice(0, PRODUCTS_SHOWN) as p}
+                            {@const g = ownerGrade(p.company_name)}
+                            <li>
+                                <a class="match-row" href={companyHref(p.company_name, p.company_ticker, p.company_id)}>
+                                    <span class="match-main">
+                                        <span class="match-name">{p.name}</span>
+                                        <span class="match-owner">{p.brand_name} · {p.company_name}{#if p.typical_price}{' · '}${Number(p.typical_price).toFixed(2)}{/if}</span>
+                                    </span>
+                                    {#if g}
+                                        <span class="grade-badge match-grade {getGradeClass(g)}">{g}</span>
+                                    {:else}
+                                        <span class="match-ungraded">Not graded yet</span>
+                                    {/if}
+                                </a>
+                            </li>
+                        {/each}
+                    </ul>
+                    {#if !showAllProducts && productResults.length > PRODUCTS_SHOWN}
+                        <button class="sort-btn" onclick={() => showAllProducts = true}>Show all {productResults.length} products</button>
+                    {/if}
+                {/if}
+                {#if filtered.length}
+                    <h2 class="section-heading">Companies</h2>
+                {/if}
+            </section>
+        {/if}
 
         {#if !hasActiveFilters}
             {@const featuredList = filtered.filter(c => isFeatured(c))}
@@ -479,3 +585,18 @@
     <p><a href="{base}/about">About</a> &middot; <a href="{base}/viz">Visualizations</a> &middot; <a href="{base}/list">The Alonovo List</a> &middot; <a href="{base}/admin/browse/">Browse the data</a></p>
     <p class="photo-credit">Photo by <a href="https://unsplash.com/@georgeb2?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">George Berberich</a> on <a href="https://unsplash.com/photos/green-leafed-tree-AXcjq7E01EE?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></p>
 </footer>
+
+<style>
+    .match-list { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.4rem; }
+    .match-row {
+        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+        padding: 0.6rem 0.9rem; border-radius: 0.25rem; text-decoration: none; color: inherit;
+        background: var(--bg-card); border: 1px solid var(--border-color);
+    }
+    a.match-row[href]:hover { border-color: var(--color-brand-500); }
+    .match-main { display: flex; flex-direction: column; min-width: 0; }
+    .match-name { font-weight: 600; }
+    .match-owner { font-size: 0.85rem; color: var(--text-muted); }
+    .match-grade { font-size: 1rem; min-width: 44px; flex-shrink: 0; }
+    .match-ungraded { font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0; }
+</style>
