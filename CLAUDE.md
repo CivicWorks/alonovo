@@ -16,8 +16,8 @@ Consumer-facing app for ethical company ratings. Know before you buy, know befor
 2. **DO NOT run `python manage.py flush` or `migrate --run-syncdb` or delete migration files.**
 3. **DO NOT edit `backend/alonovo/settings.py`** unless you fully understand the OAuth, CSRF, and template configuration. Incorrect changes will break Google login for all users.
 4. **DO NOT change the frontend API URL** in `frontend/.env.development`. It must be `https://alonovo.cooperation.org/api` — not localhost. The browser makes API calls, not the server.
-5. **DO NOT rebuild the frontend** (`npm run build`). The Vite dev server runs live on port 5173 with hot reload. Nginx proxies to it.
-6. **DO NOT kill the Vite dev server or gunicorn** unless you know how to restart them (see Operations below).
+5. **Frontend changes are not live until a rebuild.** Production nginx serves the static build in `frontend/build/`; there is no hot-reloading dev server in production. Rebuilding is a production deploy: ask the team lead first, back up `build/`, then run `npm run build` as `deploy` (see "Production VM" below).
+6. **DO NOT kill gunicorn or stop the systemd services.** Reload the backend gracefully instead (see "Production VM" below).
 7. **DO NOT modify Claims** — they are immutable by design. The model raises `ValidationError` on update. Create new claims instead.
 8. **DO NOT remove the `{#if true}` wrapper around `{@const}` in Svelte templates** — Svelte 5 requires `@const` inside block tags.
 
@@ -26,7 +26,7 @@ Consumer-facing app for ethical company ratings. Know before you buy, know befor
 ## How to Work (important)
 
 1. **Make one small change at a time.** Edit one file, check the browser, confirm it works, then move on. Do not batch multiple changes across files and hope they all work.
-2. **Check the browser after every change.** The frontend hot-reloads — just save and look. If something breaks, undo the last change immediately.
+2. **Check after every change.** Locally, `npm run dev` hot-reloads. In production, frontend changes only show after a rebuild (see Production VM). If something breaks, undo the last change immediately.
 3. **If you break something, stop and undo.** Don't try to fix forward through a cascade of errors. Revert the file (`git checkout -- path/to/file`) and try again with a smaller change.
 4. **Back up before risky operations.** Any management command that writes data, any model change, any settings change — back up first (see Backups below).
 5. **Test the API separately.** Use `curl https://alonovo.cooperation.org/api/companies/` to verify backend changes work before touching the frontend.
@@ -49,7 +49,7 @@ Consumer-facing app for ethical company ratings. Know before you buy, know befor
 - **Backend**: Django 4.2 + Django REST Framework
 - **Database**: Postgres (local, no Docker)
 - **Auth**: Google OAuth via django-allauth + dj-rest-auth (web only; mobile is read-only anonymous)
-- **Serving**: nginx → Vite dev server (frontend, port 5173) + gunicorn (backend, port 8000)
+- **Serving (production)**: nginx → static SvelteKit build (`frontend/build/`) + gunicorn (backend, 127.0.0.1:8020, systemd `alonovo-backend`)
 
 ### Data Flow
 
@@ -243,7 +243,35 @@ flutter analyze
 
 ---
 
-## Production Operations (EC2 Server)
+## Production VM (`/opt/alonovo`, live site)
+
+Checked 2026-11-11. Files, `backend/.env` and backups are owned by the `deploy` user; run commands as `deploy`.
+
+| What | Where |
+|------|-------|
+| nginx config | `/etc/nginx/sites-enabled/alonovo`: `/api/`, `/admin/`, `/accounts/` → 127.0.0.1:8020; everything else → static files in `frontend/build/` |
+| Backend | systemd `alonovo-backend` (gunicorn, 127.0.0.1:8020, `backend/.venv`) |
+| Frontend | static build in `frontend/build/`. systemd `alonovo-frontend` runs `vite preview` on 127.0.0.1:3020, which nginx does not use |
+| Backups | `/opt/alonovo/backups_manual/` |
+
+```bash
+cd /opt/alonovo/backend
+sudo -u deploy .venv/bin/python manage.py <command>
+
+# Back up the DB before any data write
+sudo -u deploy .venv/bin/python manage.py dumpdata --natural-primary --natural-foreign \
+    -o ../backups_manual/alonovo_full_$(date +%Y%m%d_%H%M%S).json
+
+# Reload backend code gracefully (HUP the gunicorn master)
+sudo kill -HUP $(systemctl show -p MainPID --value alonovo-backend)
+
+# Deploy frontend changes (ask first): back up the build, then rebuild
+cd /opt/alonovo/frontend
+sudo -u deploy cp -a build ../backups_manual/frontend_build_$(date +%Y%m%d_%H%M%S)
+sudo -u deploy npm run build
+```
+
+## Production Operations (EC2 Server, older setup)
 
 **WARNING:** These commands apply to `/home/ec2-user/alonovo2/` on the EC2 server, NOT local development.
 
@@ -359,7 +387,7 @@ Use management commands in `backend/core/management/commands/`. See existing exa
 3. Create `Claim` entries (check URI doesn't exist first — claims are immutable)
 4. Compute `CompanyValueSnapshot` from claims using scoring rules
 5. Create `CompanyBadge` entries from snapshots (optional, for card display)
-6. Restart gunicorn: `sudo pkill -f gunicorn; sleep 2; gunicorn ...`
+6. Reload gunicorn (see Production VM above)
 
 **Pattern for adding products:**
 1. Create `Company` if not exists
@@ -402,7 +430,7 @@ Use management commands in `backend/core/management/commands/`. See existing exa
 | API service | `mobile/lib/services/api_service.dart` |
 | Config (API URL) | `mobile/lib/config.dart` |
 | **Other** | |
-| Nginx config | `/etc/nginx/conf.d/alonovo.conf` (production only) |
+| Nginx config | `/etc/nginx/sites-enabled/alonovo` (production VM) |
 | DB backups | `backups/` (production only) |
 | Tickets | `tickets/` |
 
