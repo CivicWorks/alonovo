@@ -196,6 +196,31 @@
         return c ? computeOverallGrade(c, values, activeWeights) : null;
     }
 
+    // Same as /shop: a brand can have more than one owner (Cheerios: General Mills and Nestlé);
+    // its grade is the average of its graded owners' grades, and its products carry that grade.
+    const FINE_GRADES = ['F', 'D-', 'D', 'D+', 'C-', 'C', 'C+', 'B-', 'B', 'B+', 'A-', 'A', 'A+'];
+    function fineRank(g: string | null): number {
+        return g ? FINE_GRADES.indexOf(g) + 1 : 0;
+    }
+    type Owner = { name: string; href: string | undefined };
+    const ownersByBrand = $derived.by(() => {
+        const m = new Map<string, Owner[]>();
+        for (const b of [...products, ...brands]) {
+            const list = m.get(b.brand_name) || [];
+            if (!list.some(o => o.name === b.company_name)) {
+                list.push({ name: b.company_name,
+                    href: companyHref(b.company_name, b.company_ticker, 'company_id' in b ? b.company_id : undefined) });
+            }
+            m.set(b.brand_name, list);
+        }
+        return m;
+    });
+    function brandGrade(brand: string): string | null {
+        const ranks = (ownersByBrand.get(brand) || []).map(o => fineRank(ownerGrade(o.name))).filter(r => r > 0);
+        if (!ranks.length) return null;
+        return FINE_GRADES[Math.round(ranks.reduce((a, b) => a + b, 0) / ranks.length) - 1];
+    }
+
     const productResults = $derived(words.length
         ? products
             .map(p => ({ p, s: searchScore(words, needle, p.name, p.brand_name,
@@ -205,20 +230,14 @@
             .map(r => r.p)
         : []);
 
-    // One row per brand + owner; brands named the same as their company are already company cards
-    const brandResults = $derived.by(() => {
-        if (!words.length) return [];
-        const seen = new Set<string>();
-        return [...products, ...brands]
-            .filter(b => b.brand_name.toLowerCase() !== b.company_name.toLowerCase())
-            .filter(b => searchScore(words, needle, b.brand_name, '', '') > 0)
-            .filter(b => {
-                const key = `${b.brand_name.toLowerCase()}|${b.company_name}`;
-                return !seen.has(key) && !!seen.add(key);
-            })
-            .map(b => ({ brand_name: b.brand_name, company_name: b.company_name, company_ticker: b.company_ticker,
-                company_id: 'company_id' in b ? b.company_id : undefined }));
-    });
+    // One row per brand; a brand with a single owner of the same name is already a company card
+    const brandResults = $derived(words.length
+        ? [...ownersByBrand.entries()]
+            .filter(([brand, owners]) => !(owners.length === 1 && owners[0].name.toLowerCase() === brand.toLowerCase()))
+            .map(([brand, owners]) => ({ brand, owners, s: searchScore(words, needle, brand, '', '') }))
+            .filter(r => r.s > 0)
+            .sort((a, b) => b.s - a.s)
+        : []);
 
     const hasActiveFilters = $derived(!!search || !!sectorFilter || !!gradeFilter || !!valueFilter);
 </script>
@@ -307,19 +326,33 @@
                     <h2 class="section-heading">Brands</h2>
                     <ul class="match-list">
                         {#each brandResults as b}
-                            {@const g = ownerGrade(b.company_name)}
+                            {@const g = brandGrade(b.brand)}
                             <li>
-                                <a class="match-row" href={companyHref(b.company_name, b.company_ticker, b.company_id)}>
-                                    <span class="match-main">
-                                        <span class="match-name">{b.brand_name}</span>
-                                        <span class="match-owner">Owned by {b.company_name}</span>
-                                    </span>
-                                    {#if g}
-                                        <span class="grade-badge match-grade {getGradeClass(g)}">{g}</span>
-                                    {:else}
-                                        <span class="match-ungraded">Not graded yet</span>
-                                    {/if}
-                                </a>
+                                {#if b.owners.length === 1}
+                                    <a class="match-row" href={b.owners[0].href}>
+                                        <span class="match-main">
+                                            <span class="match-name">{b.brand}</span>
+                                            <span class="match-owner">Owned by {b.owners[0].name}</span>
+                                        </span>
+                                        {#if g}
+                                            <span class="grade-badge match-grade {getGradeClass(g)}">{g}</span>
+                                        {:else}
+                                            <span class="match-ungraded">Not graded yet</span>
+                                        {/if}
+                                    </a>
+                                {:else}
+                                    <div class="match-row">
+                                        <span class="match-main">
+                                            <span class="match-name">{b.brand}</span>
+                                            <span class="match-owner">Owned by {#each b.owners as o, i}{i ? ' · ' : ''}{#if o.href}<a href={o.href}>{o.name}</a>{:else}{o.name}{/if}{/each}</span>
+                                        </span>
+                                        {#if g}
+                                            <span class="grade-badge match-grade {getGradeClass(g)}" title="Average of its owners' grades">{g}</span>
+                                        {:else}
+                                            <span class="match-ungraded">Not graded yet</span>
+                                        {/if}
+                                    </div>
+                                {/if}
                             </li>
                         {/each}
                     </ul>
@@ -328,7 +361,7 @@
                     <h2 class="section-heading">Products</h2>
                     <ul class="match-list">
                         {#each showAllProducts ? productResults : productResults.slice(0, PRODUCTS_SHOWN) as p}
-                            {@const g = ownerGrade(p.company_name)}
+                            {@const g = brandGrade(p.brand_name)}
                             <li>
                                 <a class="match-row" href={companyHref(p.company_name, p.company_ticker, p.company_id)}>
                                     <span class="match-main">
