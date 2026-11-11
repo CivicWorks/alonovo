@@ -146,7 +146,7 @@ PRODUCTS = [
     ("Old El Paso Refried Beans", "Old El Paso", "General Mills", "canned", 1.79),
     ("Manwich Sloppy Joe Sauce", "Manwich", "Conagra Brands", "canned", 1.99),
     ("Hormel Chili", "Hormel", "Hormel Foods", "canned", 2.99),
-    ("Uncle Ben's Ready Rice", "Uncle Ben's", "Mars Inc.", "canned", 2.99),
+    ("Uncle Ben's Ready Rice", "Uncle Ben's", "Mars", "canned", 2.99),
     ("Minute Rice White", "Minute Rice", "Kraft Heinz", "canned", 3.49),
     ("Near East Rice Pilaf", "Near East", "PepsiCo", "canned", 2.49),
 

@@ -6,7 +6,7 @@ from core.models import Company, Product
 NEW_COMPANIES = [
     ("General Mills", "GIS", "Consumer Staples"),
     ("Kellogg's", "K", "Consumer Staples"),
-    ("Mars Inc.", None, "Consumer Staples"),
+    ("Mars", None, "Consumer Staples"),
     ("Mondelez International", "MDLZ", "Consumer Staples"),
     ("Campbell Soup", "CPB", "Consumer Staples"),
     ("J.M. Smucker", "SJM", "Consumer Staples"),
@@ -96,15 +96,15 @@ PRODUCTS = [
     ("Chips Ahoy!", "Chips Ahoy!", "Mondelez International", "snacks", 4.99),
     ("Nutter Butter", "Nutter Butter", "Mondelez International", "snacks", 4.29),
     ("Clif Bar", "Clif Bar", "Mondelez International", "snacks", 1.79),
-    ("KIND Bar Nuts & Spices", "KIND", "Mars Inc.", "snacks", 1.79),
+    ("KIND Bar Nuts & Spices", "KIND", "Mars", "snacks", 1.79),
     ("Nature Valley Granola Bar", "Nature Valley", "General Mills", "snacks", 4.29),
-    ("Snickers Bar", "Snickers", "Mars Inc.", "snacks", 2.19),
-    ("M&M's Peanut", "M&M's", "Mars Inc.", "snacks", 4.99),
+    ("Snickers Bar", "Snickers", "Mars", "snacks", 2.19),
+    ("M&M's Peanut", "M&M's", "Mars", "snacks", 4.99),
     ("Reese's Peanut Butter Cups", "Reese's", "The Hershey Company", "snacks", 2.19),
     ("Hershey's Milk Chocolate Bar", "Hershey's", "The Hershey Company", "snacks", 2.09),
     ("Kit Kat", "Kit Kat", "The Hershey Company", "snacks", 2.09),
-    ("Skittles", "Skittles", "Mars Inc.", "snacks", 1.99),
-    ("Twix", "Twix", "Mars Inc.", "snacks", 2.19),
+    ("Skittles", "Skittles", "Mars", "snacks", 1.99),
+    ("Twix", "Twix", "Mars", "snacks", 2.19),
     ("SkinnyPop Popcorn", "SkinnyPop", "The Hershey Company", "snacks", 4.49),
 
     # === BEVERAGES (non-alcohol) ===
@@ -310,14 +310,14 @@ PRODUCTS = [
     # === PET ===
     ("Purina Dog Chow", "Purina", "Nestlé", "pet", 14.99),
     ("Purina Cat Chow", "Purina", "Nestlé", "pet", 12.99),
-    ("Pedigree Dog Food", "Pedigree", "Mars Inc.", "pet", 12.99),
-    ("Whiskas Cat Food", "Whiskas", "Mars Inc.", "pet", 1.29),
+    ("Pedigree Dog Food", "Pedigree", "Mars", "pet", 12.99),
+    ("Whiskas Cat Food", "Whiskas", "Mars", "pet", 1.29),
     ("Meow Mix", "Meow Mix", "J.M. Smucker", "pet", 11.99),
     ("Blue Buffalo Dog Food", "Blue Buffalo", "General Mills", "pet", 19.99),
     ("Milk-Bone Dog Treats", "Milk-Bone", "J.M. Smucker", "pet", 5.99),
-    ("Greenies Dog Treats", "Greenies", "Mars Inc.", "pet", 9.99),
+    ("Greenies Dog Treats", "Greenies", "Mars", "pet", 9.99),
     ("Fancy Feast Cat Food", "Fancy Feast", "Nestlé", "pet", 1.09),
-    ("Iams Dog Food", "Iams", "Mars Inc.", "pet", 16.99),
+    ("Iams Dog Food", "Iams", "Mars", "pet", 16.99),
 
     # === BATTERIES ===
     ("Duracell AA Batteries 8pk", "Duracell", "Procter & Gamble", "batteries", 9.99),
