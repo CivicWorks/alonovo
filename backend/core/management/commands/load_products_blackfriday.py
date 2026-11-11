@@ -78,6 +78,8 @@ TG_DOORBELL = "https://www.tomsguide.com/us/best-video-doorbells,review-4468.htm
 TG_ESPRESSO = "https://tomsguide.com/best-picks/best-espresso-machines"
 TASTE_STANLEY_YETI = "https://tasteofhome.com/?p=2028732"
 CLEVERHIKER_FLEECE = "https://www.cleverhiker.com/best-fleece-jackets"
+CNN_LEGGINGS = "https://amp.cnn.com/cnn/cnn-underscored/reviews/best-workout-leggings"
+RUNREPEAT_CLASSIC = "https://runrepeat.com/ranking/rankings-of-classic-sneakers"
 
 # (product_name, brand_name, company_name, category, typical_price, evidence_url)
 # company_name must match either an existing DB name or a NEW_COMPANIES name
@@ -229,6 +231,11 @@ PRODUCTS = [
     ("Carhartt Knit Cuffed Beanie", "Carhartt", "Carhartt", "apparel", 21.99, "https://outdoorgearlab.com/topics/clothing-mens/best-beanie-mens"),
     ("Nike Pegasus 42 Running Shoe", "Nike", "Nike, Inc.", "footwear", 145.00, "https://www.tomsguide.com/wellness/running/nike-pegasus-42-review"),
     ("HOKA Clifton 11 Running Shoe", "HOKA", "Deckers Brands", "footwear", 155.00, "https://www.tomsguide.com/wellness/running/hoka-clifton-11-review"),
+    ("Lululemon Align High-Rise Pant", "Lululemon", "Lululemon Athletica", "apparel", None, CNN_LEGGINGS),
+    ("UGG Ascot Slipper", "UGG", "Deckers Brands", "footwear", None, "https://www.outdoorgearlab.com/topics/shoes-and-boots/best-slippers"),
+    ("Nike Air Force 1 '07", "Nike", "Nike, Inc.", "footwear", None, RUNREPEAT_CLASSIC),
+    ("adidas Samba OG", "adidas", "Adidas", "footwear", None, RUNREPEAT_CLASSIC),
+    ("Vans Old Skool", "Vans", "VF Corporation", "footwear", None, RUNREPEAT_CLASSIC),
 ]
 
 
