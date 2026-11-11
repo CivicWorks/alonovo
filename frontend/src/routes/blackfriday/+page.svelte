@@ -299,7 +299,7 @@
                         {#each dbAll ? dbProductResults : dbProductResults.slice(0, DB_SHOWN) as p}
                             {@const g = gradeByTicker[p.company_ticker] ?? null}
                             <li>
-                                <a class="row" href="{base}/company/{p.company_ticker}">
+                                <a class="row" href="{base}/company/{p.company_ticker || p.company_id}">
                                     <span class="main">
                                         <span class="name">{p.name}</span>
                                         <span class="owner">{p.brand_name} · {p.company_name}{#if p.typical_price}{' · '}${Number(p.typical_price).toFixed(2)}{/if}</span>

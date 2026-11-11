@@ -97,6 +97,7 @@ export interface Product {
     image_url: string | null;
     company_name: string;
     company_ticker: string;
+    company_id?: number;
 }
 
 export interface BrandMapping {
