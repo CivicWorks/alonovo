@@ -132,7 +132,7 @@ class Command(BaseCommand):
             # Apparel & Footwear Benchmark 2023
             ('adidas', 'Adidas', 'ADS.DE', 'Apparel', 65, 'apparel'),
             ('nike', 'Nike', 'NKE', 'Apparel', 45, 'apparel'),
-            ('gap', 'Gap Inc.', 'GAP', 'Apparel', 44, 'apparel'),
+            ('gap', 'Gap Inc.', 'GPS', 'Apparel', 44, 'apparel'),  # GPS = existing Gap record (pre-2024 ticker)
             ('vf-corp', 'VF Corporation', 'VFC', 'Apparel', 42, 'apparel'),
             ('ralph-lauren', 'Ralph Lauren', 'RL', 'Apparel', 33, 'apparel'),
             ('pvh', 'PVH Corp.', 'PVH', 'Apparel', 50, 'apparel'),

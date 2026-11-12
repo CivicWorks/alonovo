@@ -10,6 +10,7 @@ import urllib.request
 from decimal import Decimal
 from django.core.management.base import BaseCommand
 from core.models import Claim, Company, Value, ScoringRule, CompanyValueSnapshot, CompanyBadge
+from core.sectors import peer_sector
 
 
 NZDPU_SEARCH_URL = "https://nzdpu.com/wis/search"
@@ -181,9 +182,12 @@ class Command(BaseCommand):
         # Group by sector (use our sector, fall back to NZDPU sector)
         by_sector = {}
         for match in matches:
-            sector = match['company'].sector or match['nzdpu_sector'] or 'Unknown'
-            if sector == 'Information Not Available':
-                sector = match['company'].sector or 'Unknown'
+            # GICS peer group (core/sectors.py), so ad-hoc labels like
+            # "Technology" or "Beverages" don't form tiny separate groups
+            nz_sector = match['nzdpu_sector']
+            if nz_sector == 'Information Not Available':
+                nz_sector = ''
+            sector = peer_sector(match['company'], nz_sector)
             match['sector'] = sector
             by_sector.setdefault(sector, []).append(match)
 
