@@ -112,6 +112,13 @@ export function groupValues(values: ValueDef[], snapshots: ValueSnapshot[], weig
 }
 
 /**
+ * Fewest issue groups a company needs before it gets an overall grade. With fewer, one issue
+ * (often animal welfare alone) would decide a company's overall grade and put it at the top of
+ * "best first" lists, so those companies show their per-issue grades instead.
+ */
+export const MIN_ISSUES_FOR_OVERALL = 3;
+
+/**
  * Overall grade: average across groups (not individual values).
  * Each group counts once regardless of how many sub-values it has.
  * If any disqualifying value has F, overall is F.
@@ -127,6 +134,9 @@ export function computeOverallGrade(company: Company, values: ValueDef[], weight
     for (const g of groups) {
         if (g.isDisqualifying && g.grade === 'F') return 'F';
     }
+
+    // A disqualifying F stands on its own; any other overall grade needs enough issues
+    if (groups.length < MIN_ISSUES_FOR_OVERALL) return null;
 
     if (weights) {
         // Weighted average across groups; group weight = max weight of its values

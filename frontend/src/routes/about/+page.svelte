@@ -130,6 +130,8 @@
                 By default, all values are weighted equally. If any "disqualifying" value
                 (like operating an ICE detention facility) receives an F, the overall grade is F —
                 no amount of good performance elsewhere can offset it.
+                A company needs grades on at least 3 issues to get an overall grade; with fewer,
+                we show its grade on each issue instead, so one issue alone can't make a company look best.
             </li>
             <li>
                 <strong>You can customize the weights.</strong>

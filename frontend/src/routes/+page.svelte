@@ -2,7 +2,7 @@
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
     import { fetchCompanies, fetchValues, fetchSectors, voteForCompany, fetchVoteLeaderboard, fetchProductCategories, fetchProductsByCategory, fetchBrands } from '$lib/api';
-    import { getGradeClass, computeOverallGrade, groupValues, buildFilterOptions, groupSlug } from '$lib/utils';
+    import { getGradeClass, computeOverallGrade, groupValues, buildFilterOptions, groupSlug, MIN_ISSUES_FOR_OVERALL } from '$lib/utils';
     import { searchScore } from '$lib/search';
     import type { Company, ValueDef, ValueGroup, Product, BrandMapping } from '$lib/types';
     import UserMenu from '$lib/UserMenu.svelte';
@@ -124,8 +124,10 @@
 
             let matchGrade = true;
             if (gradeFilter) {
-                const overall = computeOverallGrade(c, values, activeWeights);
-                matchGrade = !!(overall && overall.startsWith(gradeFilter));
+                const grade = valueFilter
+                    ? getFilteredGroup(getCompanyGroups(c))?.grade
+                    : computeOverallGrade(c, values, activeWeights);
+                matchGrade = !!(grade && grade.startsWith(gradeFilter));
             }
 
             // Filter by group or ungrouped value slug
@@ -146,17 +148,25 @@
         });
 
         if (sortDir !== 'none') {
+            // With an issue picked, rank by that issue's grade alone. Otherwise companies with an
+            // overall grade come first (F last when best-first, first when worst-first), and
+            // companies graded on too few issues for an overall grade follow in both directions.
+            const dir = sortDir === 'desc' ? 1 : -1;
+            const keys = new Map(result.map(c => {
+                const groups = getCompanyGroups(c);
+                if (valueFilter) {
+                    const g = getFilteredGroup(groups);
+                    return [c, { ranked: !!g, f: g?.grade === 'F', score: g?.score ?? 0 }];
+                }
+                const overall = computeOverallGrade(c, values, activeWeights);
+                const avg = groups.length ? groups.reduce((sum, g) => sum + g.score, 0) / groups.length : 0;
+                return [c, { ranked: !!overall, f: overall === 'F', score: avg }];
+            }));
             result = [...result].sort((a, b) => {
-                const gradeA = computeOverallGrade(a, values, activeWeights);
-                const gradeB = computeOverallGrade(b, values, activeWeights);
-                // F grades sink to bottom (desc) or rise to top (asc)
-                if (gradeA === 'F' && gradeB !== 'F') return sortDir === 'desc' ? 1 : -1;
-                if (gradeA !== 'F' && gradeB === 'F') return sortDir === 'desc' ? -1 : 1;
-                const groupsA = getCompanyGroups(a);
-                const groupsB = getCompanyGroups(b);
-                const sa = groupsA.length ? groupsA.reduce((s, g) => s + g.score, 0) / groupsA.length : 0;
-                const sb = groupsB.length ? groupsB.reduce((s, g) => s + g.score, 0) / groupsB.length : 0;
-                return sortDir === 'desc' ? sb - sa : sa - sb;
+                const ka = keys.get(a)!, kb = keys.get(b)!;
+                if (ka.ranked !== kb.ranked) return ka.ranked ? -1 : 1;
+                if (ka.f !== kb.f) return (ka.f ? 1 : -1) * dir;
+                return (kb.score - ka.score) * dir;
             });
         }
 
@@ -395,6 +405,7 @@
                 <div class="company-grid">
                     {#each featuredList as company}
                         {@const groups = getCompanyGroups(company)}
+                        {@const issue = getFilteredGroup(groups)}
                         {@const overall = computeOverallGrade(company, values, activeWeights)}
                         {@const highlighted = getHighlightedSnapshot(company)}
                         {@const isExpanded = expandedTicker === (company.ticker || company.id)}
@@ -407,8 +418,13 @@
                                     {/if}
                                 </div>
                                 <div class="grade-stack">
-                                    {#if overall}
+                                    {#if issue}
+                                        <div class="grade-badge {getGradeClass(issue.grade)}" title="{issue.groupName} grade">{issue.grade}</div>
+                                        <span class="grade-overall-sub">{issue.groupName}</span>
+                                    {:else if overall}
                                         <div class="grade-badge {getGradeClass(overall)}">{overall}</div>
+                                    {:else if groups.length}
+                                        <span class="grade-few-issues" title="An overall grade needs at least {MIN_ISSUES_FOR_OVERALL} issues. Open the card to see each issue's grade.">Graded on {groups.length} {groups.length === 1 ? 'issue' : 'issues'}</span>
                                     {/if}
                                 </div>
                             </div>
@@ -455,6 +471,7 @@
             <div class="company-grid">
                 {#each restList as company}
                     {@const groups = getCompanyGroups(company)}
+                    {@const issue = getFilteredGroup(groups)}
                     {@const overall = computeOverallGrade(company, values, activeWeights)}
                     {@const highlighted = getHighlightedSnapshot(company)}
                     {@const isExpanded = expandedTicker === (company.ticker || company.id)}
@@ -467,8 +484,13 @@
                                 {/if}
                             </div>
                             <div class="grade-stack">
-                                {#if overall}
+                                {#if issue}
+                                    <div class="grade-badge {getGradeClass(issue.grade)}" title="{issue.groupName} grade">{issue.grade}</div>
+                                    <span class="grade-overall-sub">{issue.groupName}</span>
+                                {:else if overall}
                                     <div class="grade-badge {getGradeClass(overall)}">{overall}</div>
+                                {:else if groups.length}
+                                    <span class="grade-few-issues" title="An overall grade needs at least {MIN_ISSUES_FOR_OVERALL} issues. Open the card to see each issue's grade.">Graded on {groups.length} {groups.length === 1 ? 'issue' : 'issues'}</span>
                                 {/if}
                             </div>
                         </div>
@@ -513,6 +535,7 @@
             <div class="company-grid">
                 {#each filtered as company}
                     {@const groups = getCompanyGroups(company)}
+                    {@const issue = getFilteredGroup(groups)}
                     {@const overall = computeOverallGrade(company, values, activeWeights)}
                     {@const highlighted = getHighlightedSnapshot(company)}
                     {@const isExpanded = expandedTicker === (company.ticker || company.id)}
@@ -525,8 +548,13 @@
                                 {/if}
                             </div>
                             <div class="grade-stack">
-                                {#if overall}
+                                {#if issue}
+                                    <div class="grade-badge {getGradeClass(issue.grade)}" title="{issue.groupName} grade">{issue.grade}</div>
+                                    <span class="grade-overall-sub">{issue.groupName}</span>
+                                {:else if overall}
                                     <div class="grade-badge {getGradeClass(overall)}">{overall}</div>
+                                {:else if groups.length}
+                                    <span class="grade-few-issues" title="An overall grade needs at least {MIN_ISSUES_FOR_OVERALL} issues. Open the card to see each issue's grade.">Graded on {groups.length} {groups.length === 1 ? 'issue' : 'issues'}</span>
                                 {/if}
                             </div>
                         </div>

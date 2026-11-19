@@ -4,7 +4,7 @@
     import { afterNavigate } from '$app/navigation';
     import { page } from '$app/stores';
     import { fetchCompany, fetchCompanyClaims, fetchValues } from '$lib/api';
-    import { getGradeClass, computeOverallGrade, groupValues, groupSlug } from '$lib/utils';
+    import { getGradeClass, computeOverallGrade, groupValues, groupSlug, MIN_ISSUES_FOR_OVERALL } from '$lib/utils';
     import type { Company, ClaimData, ValueDef, ValueGroup } from '$lib/types';
     import { loadUser, loadWeights, getWeights, isPersonalized } from '$lib/stores.svelte';
     import UserMenu from '$lib/UserMenu.svelte';
@@ -108,9 +108,14 @@
                 </div>
                 {#if true}
                     {@const overall = computeOverallGrade(company, values, activeWeights)}
+                    {@const issueCount = groupValues(values, company.value_snapshots || [], activeWeights).length}
                     {#if overall}
                         <div class="grade-badge {getGradeClass(overall)}">
                             {overall}
+                        </div>
+                    {:else if issueCount > 0}
+                        <div class="grade-few-issues" title="Grades for each issue are below.">
+                            Graded on {issueCount} {issueCount === 1 ? 'issue' : 'issues'}. An overall grade needs at least {MIN_ISSUES_FOR_OVERALL}.
                         </div>
                     {/if}
                 {/if}

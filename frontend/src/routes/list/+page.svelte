@@ -2,7 +2,7 @@
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
     import { fetchCompanies, fetchValues } from '$lib/api';
-    import { computeOverallGrade, getGradeClass } from '$lib/utils';
+    import { computeOverallGrade, getGradeClass, MIN_ISSUES_FOR_OVERALL } from '$lib/utils';
     import type { Company, ValueDef } from '$lib/types';
 
     let companies: Company[] = $state([]);
@@ -66,6 +66,7 @@
         <section class="methodology">
             <h2>Methodology</h2>
             <p>A company is a constituent while its overall Alonovo grade is in the A range. The overall grade is the average of its grades across all Alonovo value groups, each group counting once.</p>
+            <p>A company gets an overall grade only when it's graded on at least {MIN_ISSUES_FOR_OVERALL} issues, so a strong record on a single issue can't put it on this list by itself.</p>
             <ul>
                 <li><strong>Disqualifying override:</strong> an F on any disqualifying value
                     ({disqualifyingValues.map(v => v.name).join(', ')}) makes the overall grade F —

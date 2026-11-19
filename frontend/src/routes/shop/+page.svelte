@@ -3,7 +3,7 @@
     import { onMount } from 'svelte';
     import { searchScore, tokens, wordScore } from '$lib/search';
     import { fetchBrands, fetchCompanies, fetchProductCategories, fetchProductsByCategory, fetchValues } from '$lib/api';
-    import { computeOverallGrade, getGradeClass } from '$lib/utils';
+    import { computeOverallGrade, getGradeClass, MIN_ISSUES_FOR_OVERALL } from '$lib/utils';
     import type { BrandMapping, Company, Product } from '$lib/types';
 
     // Plain-word meaning of each letter, from the Alonovo grading table
@@ -455,7 +455,7 @@
                         </div>
                     </div>
                 {/each}
-                <p class="landing-note">Each row compares one kind of product where possible: up to {MAX_A_PER_CATEGORY} companies graded A, then one graded B or C, then one graded D or F. Companies graded on {MIN_ISSUES_PREFERRED} or more issues come first.</p>
+                <p class="landing-note">Each row compares one kind of product where possible: up to {MAX_A_PER_CATEGORY} companies graded A, then one graded B or C, then one graded D or F. Only companies graded on {MIN_ISSUES_FOR_OVERALL} or more issues get an overall grade.</p>
             </section>
         {/if}
     {/if}
