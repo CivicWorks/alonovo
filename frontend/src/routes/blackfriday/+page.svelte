@@ -1,12 +1,12 @@
 <script lang="ts">
     import { base } from '$app/paths';
     import { onMount } from 'svelte';
-    import { fetchCompanies, fetchDealsFromSource, fetchProductCategories, fetchProductsByCategory, fetchValues } from '$lib/api';
+    import { fetchCompanies, fetchDealsFromSource, fetchProductCategories, fetchProductsByCategory, fetchProductsFromSource, fetchValues } from '$lib/api';
     import type { Deal } from '$lib/api';
     import { computeOverallGrade, getGradeClass } from '$lib/utils';
     import type { Company, Product } from '$lib/types';
     import { searchScore } from '$lib/search';
-    import { BLACK_FRIDAY_CATEGORIES, BLACK_FRIDAY_SECTIONS } from '$lib/blackfriday';
+    import { BLACK_FRIDAY_CATEGORIES, BLACK_FRIDAY_PRODUCT_SOURCE, BLACK_FRIDAY_SECTIONS } from '$lib/blackfriday';
 
     // Plain-word meaning of each letter, from the Alonovo grading table
     const GRADE_WORDS: Record<string, string> = { A: 'Very good', B: 'Good', C: 'Fair', D: 'Poor', F: 'Avoid' };
@@ -26,8 +26,12 @@
     ];
     const PRODUCTS_SHOWN = 12;
     const DB_SHOWN = 12;
+    const BF_SHOWN = 15;
 
-    let rows: { company: Company; grade: string | null; issues: number }[] = $state([]);
+    type Row = { company: Company; grade: string | null; issues: number };
+    // Every company; `rows` keeps the ones with a ticker for the brand lists
+    let allRows: Row[] = $state([]);
+    let rows = $derived(allRows.filter(r => r.company.ticker));
     let groupCount = $state(0);
     let loading = $state(true);
     let error = $state('');
@@ -40,6 +44,9 @@
     // Every product in the Alonovo database (the /shop catalog), searched alongside the featured ones
     let dbProducts: Product[] = $state([]);
     let dbAll = $state(false);
+    // Big-brand Black Friday products (best-of picks and top sellers), graded by their parent company
+    let bfProducts: Product[] = $state([]);
+    let bfAll = $state(false);
 
     onMount(async () => {
         document.body.classList.add('shop-light');
@@ -47,12 +54,15 @@
             const [cs, values] = await Promise.all([fetchCompanies(), fetchValues()]);
             const groupKey = new Map(values.map(v => [v.slug, v.display_group || v.slug]));
             groupCount = new Set(groupKey.values()).size;
-            products = await fetchDealsFromSource(PRODUCTS_SOURCE).catch(() => []);
+            [products, bfProducts] = await Promise.all([
+                fetchDealsFromSource(PRODUCTS_SOURCE).catch(() => []),
+                fetchProductsFromSource(BLACK_FRIDAY_PRODUCT_SOURCE).catch(() => []),
+            ]);
             fetchProductCategories()
                 .then(cats => Promise.all(cats.map(c => fetchProductsByCategory(c.category))))
                 .then(ps => { dbProducts = ps.flat(); })
                 .catch(() => { dbProducts = []; });
-            rows = cs.filter(c => c.ticker).map(c => ({
+            allRows = cs.map(c => ({
                 company: c,
                 grade: computeOverallGrade(c, values),
                 issues: new Set((c.value_snapshots || []).map(s => groupKey.get(s.value_slug)).filter(Boolean)).size,
@@ -67,9 +77,20 @@
     $effect(() => () => document.body.classList.remove('shop-light'));
 
     // A new search starts with the first few database results
-    $effect(() => { query; dbAll = false; });
+    $effect(() => { query; dbAll = false; bfAll = false; });
 
     let gradeByTicker = $derived(Object.fromEntries(rows.map(r => [r.company.ticker, r.grade])));
+    let rowById = $derived(new Map(allRows.map(r => [r.company.id, r])));
+    function productGrade(p: Product): string | null {
+        return (p.company_id != null ? rowById.get(p.company_id)?.grade : null) ?? gradeByTicker[p.company_ticker] ?? null;
+    }
+    function companyHref(p: Product): string {
+        return `${base}/company/${p.company_ticker || p.company_id}`;
+    }
+    function categoryLabel(c: string): string {
+        const t = c.replace(/_/g, ' ');
+        return c === 'tvs' ? 'TVs' : t.charAt(0).toUpperCase() + t.slice(1);
+    }
 
     function rank(g: string | null): number {
         return g ? FINE_GRADES.indexOf(g) + 1 : 0;
@@ -113,8 +134,22 @@
 
     // While searching: matching products and companies from the whole Alonovo database
     let dbProductResults = $derived(words.length
-        ? bestFirst(dbProducts, p => score(p.name, p.brand_name, p.company_name, p.category.replace(/_/g, ' '), p.product_type), p => gradeByTicker[p.company_ticker] ?? null)
+        ? bestFirst(dbProducts.filter(p => !bfIds.has(p.id)), p => score(p.name, p.brand_name, p.company_name, p.category.replace(/_/g, ' '), p.product_type), p => gradeByTicker[p.company_ticker] ?? null)
         : []);
+    let bfIds = $derived(new Set(bfProducts.map(p => p.id)));
+
+    // Big-brand products: filtered like the Cause-Cart cards, best search match then best grade first.
+    // They have no values labels, so a values filter hides them.
+    let shownBf = $derived.by(() => {
+        if (label) return [];
+        const b = PRICE_BANDS.find(x => x.label === band);
+        return bestFirst(bfProducts.filter(p => {
+            const price = Number(p.typical_price);
+            return (!current || current.products.includes(p.category))
+                && (!b || (p.typical_price != null && price >= b.min && price < b.max));
+        }), p => score(p.name, p.brand_name, p.company_name, p.category.replace(/_/g, ' '), p.product_type), productGrade);
+    });
+
     let companyResults = $derived(words.length
         ? bestFirst(rows, r => score(r.company.name, '', r.company.sector), r => r.grade)
         : []);
@@ -131,7 +166,7 @@
         .filter(s => s.companies.length));
 
     let categoryCounts = $derived(Object.fromEntries(BLACK_FRIDAY_CATEGORIES.map(c => [c.name,
-        products.filter(p => c.deals.includes(p.category)).length])));
+        products.filter(p => c.deals.includes(p.category)).length + bfProducts.filter(p => c.products.includes(p.category)).length])));
 
     // Six photos for the top of the page, spread across sellers
     let heroPhotos = $derived.by(() => {
@@ -156,11 +191,11 @@
 
     function pick(name: string) {
         category = category === name ? '' : name;
-        showAll = false;
+        showAll = false; bfAll = false;
     }
 
     function clearAll() {
-        category = ''; label = ''; band = ''; query = ''; dbAll = false;
+        category = ''; label = ''; band = ''; query = ''; dbAll = false; bfAll = false;
     }
 
     function search(e: Event) {
@@ -202,7 +237,7 @@
 
     <nav class="categories" aria-label="Categories">
         <button type="button" class="cat" class:active={!category} aria-pressed={!category} onclick={() => pick('')}>
-            <span class="cat-name">Everything</span>{#if products.length}<span class="cat-count">{products.length}</span>{/if}
+            <span class="cat-name">Everything</span>{#if products.length + bfProducts.length}<span class="cat-count">{products.length + bfProducts.length}</span>{/if}
         </button>
         {#each BLACK_FRIDAY_CATEGORIES as c}
             <button type="button" class="cat" class:active={category === c.name} aria-pressed={category === c.name} onclick={() => pick(c.name)}>
@@ -282,6 +317,8 @@
                 {#if !showAll && shownProducts.length > PRODUCTS_SHOWN}
                     <button type="button" class="more-btn" onclick={() => showAll = true}>Show all {shownProducts.length}</button>
                 {/if}
+            {:else if shownBf.length}
+                <p class="status">{#if current && !current.deals.length}No {current.name.toLowerCase()} products from Cause-Cart yet; see the big-brand picks below.{:else}No Cause-Cart products match; see the big-brand picks below.{/if}</p>
             {:else if !dbProductResults.length && !companyResults.length}
                 <p class="status">
                     {#if current && !current.deals.length}No {current.name.toLowerCase()} products from Cause-Cart yet.{:else}Nothing matches all of those.{/if}
@@ -290,6 +327,41 @@
             {/if}
             <p class="fine">Prices as listed on Cause-Cart; checkout happens there. Links tell Cause-Cart you came from Alonovo.</p>
         </section>
+
+        {#if shownBf.length}
+            <section id="big-brand-products" class="products">
+                <h2 class="section-title">{current ? current.name : 'Big-brand'} gifts, best grade first</h2>
+                <p class="section-sub">This year's best-reviewed and best-selling gifts, graded by the company that makes them. Tap one to see why.</p>
+                <ul class="cards">
+                    {#each bfAll ? shownBf : shownBf.slice(0, BF_SHOWN) as p}
+                        {@const g = productGrade(p)}
+                        <li class="card">
+                            <a class="tile {g ? getGradeClass(g) : 'ungraded'}" href={companyHref(p)} tabindex="-1" aria-hidden="true">
+                                <span class="tile-cat">{categoryLabel(p.category)}</span>
+                                <span class="tile-grade">{g || '–'}</span>
+                            </a>
+                            <div class="card-body">
+                                <span class="name">{p.name}</span>
+                                <span class="owner">by {p.company_name}</span>
+                                <div class="card-foot">
+                                    {#if g}
+                                        <span class="grade" title="Alonovo grade for {p.company_name}"><span class="grade-badge {getGradeClass(g)}">{g}</span><span class="grade-word">{GRADE_WORDS[g.charAt(0)]}</span></span>
+                                    {:else}
+                                        <span class="grade" title="Alonovo has not graded this company on enough issues yet"><span class="grade-badge ungraded">–</span><span class="grade-word">Not graded</span></span>
+                                    {/if}
+                                    {#if p.typical_price}<strong class="price">${Number(p.typical_price).toFixed(2)}</strong>{/if}
+                                </div>
+                                <a class="shop see-why" href={companyHref(p)}>See the grade<span class="visually-hidden">: {p.company_name}</span></a>
+                            </div>
+                        </li>
+                    {/each}
+                </ul>
+                {#if !bfAll && shownBf.length > BF_SHOWN}
+                    <button type="button" class="more-btn" onclick={() => bfAll = true}>Show all {shownBf.length}</button>
+                {/if}
+                <p class="fine">Typical prices; Black Friday prices vary by store. Grades are for the parent company.</p>
+            </section>
+        {/if}
 
         {#if dbProductResults.length || companyResults.length}
             <section id="alonovo-results" class="db-results">
@@ -471,6 +543,11 @@
     .card-foot .grade-badge { font-size: 0.9rem; min-width: 34px; padding: 0.15rem 0.35rem; }
     .price { font-size: 1rem; }
     .ungraded { background: #f1ede6; color: var(--text-muted); }
+    .tile { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; text-decoration: none; }
+    .tile-cat { position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #44403c; }
+    .tile-grade { font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; }
+    .see-why { background: #fff; color: var(--accent) !important; border: 1px solid var(--accent); }
+    .see-why:hover { background: #f0fdfa; }
     .shop { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 0.5rem; border-radius: 999px; background: var(--accent); color: #fff !important; font-weight: 600; text-decoration: none; }
     .shop:hover { background: #115e59; }
     .picks { margin: 1.25rem 0 0; padding: 0.75rem; border: 1px solid #f0d9a8; background: #fffaf0; border-radius: 0.75rem; }

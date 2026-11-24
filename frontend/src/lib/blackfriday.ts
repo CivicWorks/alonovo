@@ -10,12 +10,22 @@ export const BLACK_FRIDAY_SECTIONS = [
     { title: 'Where to buy', tickers: ['AMZN', 'WMT', 'TGT', 'COST', 'BBY', 'TJX', 'ROST', 'DKS', 'ASO'] },
 ];
 
+// Database products shown on the Black Friday page (load_products_blackfriday)
+export const BLACK_FRIDAY_PRODUCT_SOURCE = 'blackfriday_2026';
+
 // Shopper-facing categories on the Black Friday page. `deals` are deal categories as the store
-// lists them (Cause-Cart today); `sections` are titles from BLACK_FRIDAY_SECTIONS above.
+// lists them (Cause-Cart today); `products` are Product.category values from BLACK_FRIDAY_PRODUCT_SOURCE;
+// `sections` are titles from BLACK_FRIDAY_SECTIONS above.
 export const BLACK_FRIDAY_CATEGORIES = [
-    { name: 'Home', deals: ['Home Décor'], sections: ['Home and appliances'] },
-    { name: 'Fashion', deals: ['Apparel', 'Jewelry', 'Accessories'], sections: ['Clothes, shoes and fashion'] },
-    { name: 'Beauty', deals: ['Beauty'], sections: ['Beauty'] },
-    { name: 'Electronics', deals: [], sections: ['Phones, laptops and TVs'] },
-    { name: 'Food', deals: ['Grocery & Gourmet Food'], sections: [] },
+    { name: 'Electronics', deals: [], sections: ['Phones, laptops and TVs'],
+      products: ['headphones', 'wearables', 'streaming', 'tvs', 'gaming', 'laptops', 'phones', 'speakers',
+                 'computer_accessories', 'tablets', 'cameras', 'computers', 'smart_home'] },
+    { name: 'Fashion', deals: ['Apparel', 'Jewelry', 'Accessories'], sections: ['Clothes, shoes and fashion'],
+      products: ['apparel', 'footwear', 'outdoor'] },
+    { name: 'Home', deals: ['Home Décor', 'Pet Supplies'], sections: ['Home and appliances'],
+      products: ['kitchen', 'drinkware', 'home_appliances'] },
+    { name: 'Toys', deals: [], sections: ['Toys and entertainment'],
+      products: ['toys'] },
+    { name: 'Beauty', deals: ['Beauty'], sections: ['Beauty'], products: ['personal_care'] },
+    { name: 'Food', deals: ['Grocery & Gourmet Food', 'Beverages'], sections: [], products: [] },
 ];

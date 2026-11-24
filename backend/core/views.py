@@ -176,8 +176,12 @@ def products_list(request):
       ?q=cheerios       - search name or brand_name (case-insensitive)
       ?category=cereal  - filter by category
       ?brand=Tide       - exact brand match
+      ?source=blackfriday_2026 - one load source (up to 500 results instead of 100)
     """
     qs = Product.objects.select_related('company').all()
+    source = request.query_params.get('source')
+    if source:
+        qs = qs.filter(source=source)
     q = request.query_params.get('q')
     category = request.query_params.get('category')
     brand = request.query_params.get('brand')
@@ -190,7 +194,7 @@ def products_list(request):
         qs = qs.filter(category=category)
     if brand:
         qs = qs.filter(brand_name__iexact=brand)
-    serializer = ProductSerializer(qs[:100], many=True)
+    serializer = ProductSerializer(qs[:500 if source else 100], many=True)
     return Response(serializer.data)
 
 

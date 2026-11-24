@@ -139,6 +139,15 @@ export async function fetchProductsByCategory(category: string): Promise<Product
     return response.json();
 }
 
+// Products from one load, e.g. 'blackfriday_2026' (the Black Friday page's big-brand products)
+export async function fetchProductsFromSource(source: string): Promise<Product[]> {
+    const response = await fetch(`${apiBase()}/products/?source=${encodeURIComponent(source)}`);
+    if (!response.ok) {
+        throw new Error('Failed to fetch products');
+    }
+    return response.json();
+}
+
 export async function fetchBrands(): Promise<BrandMapping[]> {
     const response = await fetch(`${apiBase()}/brands/`);
     if (!response.ok) {

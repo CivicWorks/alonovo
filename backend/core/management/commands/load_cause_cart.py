@@ -61,14 +61,17 @@ class Command(BaseCommand):
         def is_listing(crumb):
             return crumb in listing_names or crumb.upper().startswith('SHOP BY')
 
+        rows = read_jsonl(OUTPUT_FILE)
         products, seen = [], set()
-        for p in read_jsonl(OUTPUT_FILE):
+        for p in rows:
             key = (p.get('seller'), p.get('sku') or p['url'])
             if key not in seen:
                 seen.add(key)
                 products.append(p)
+        # Learned from every row read, including duplicates dropped above (the store lists some products
+        # twice, e.g. under beauty/ and movies-and-tv/), so the department isn't lost with the duplicate
         departments = {}
-        for p in products:
+        for p in rows:
             crumbs = p.get('categories') or []
             if crumbs and not is_listing(crumbs[0]):
                 departments.setdefault(section(p['url']), crumbs[0])
