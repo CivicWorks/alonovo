@@ -336,11 +336,19 @@
                     {#each bfAll ? shownBf : shownBf.slice(0, BF_SHOWN) as p}
                         {@const g = productGrade(p)}
                         <li class="card">
-                            <a class="tile {g ? getGradeClass(g) : 'ungraded'}" href={companyHref(p)} tabindex="-1" aria-hidden="true">
-                                <span class="tile-cat">{categoryLabel(p.category)}</span>
-                                <span class="tile-grade">{g || '–'}</span>
-                            </a>
+                            {#if p.image_url}
+                                <a class="photo product-photo" href={companyHref(p)} tabindex="-1" aria-hidden="true">
+                                    <img src={p.image_url} alt="" loading="lazy" />
+                                    <span class="tile-cat">{categoryLabel(p.category)}</span>
+                                </a>
+                            {:else}
+                                <a class="tile {g ? getGradeClass(g) : 'ungraded'}" href={companyHref(p)} tabindex="-1" aria-hidden="true">
+                                    <span class="tile-cat">{categoryLabel(p.category)}</span>
+                                    <span class="tile-grade">{g || '–'}</span>
+                                </a>
+                            {/if}
                             <div class="card-body">
+                                {#if p.image_credit}<a class="credit" href={p.image_credit.page} target="_blank" rel="noopener">Photo: {p.image_credit.author || 'Wikimedia Commons'}, {p.image_credit.license}</a>{/if}
                                 <span class="name">{p.name}</span>
                                 <span class="owner">by {p.company_name}</span>
                                 <div class="card-foot">
@@ -359,7 +367,7 @@
                 {#if !bfAll && shownBf.length > BF_SHOWN}
                     <button type="button" class="more-btn" onclick={() => bfAll = true}>Show all {shownBf.length}</button>
                 {/if}
-                <p class="fine">Typical prices; Black Friday prices vary by store. Grades are for the parent company.</p>
+                <p class="fine">Typical prices; Black Friday prices vary by store. Grades are for the parent company. Product photos are freely licensed from Wikimedia Commons; tap a credit for the photographer and license.</p>
             </section>
         {/if}
 
@@ -545,6 +553,10 @@
     .ungraded { background: #f1ede6; color: var(--text-muted); }
     .tile { position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; text-decoration: none; }
     .tile-cat { position: absolute; top: 0.5rem; left: 0.5rem; font-size: 0.68rem; font-weight: 600; padding: 0.1rem 0.45rem; border-radius: 999px; background: rgba(255, 255, 255, 0.85); color: #44403c; }
+    .product-photo { position: relative; aspect-ratio: 4 / 3; background: #fff; }
+    .product-photo img { object-fit: contain; }
+    .credit { font-size: 0.65rem; line-height: 1.25; color: var(--text-muted) !important; text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+    .credit:hover { text-decoration: underline; }
     .tile-grade { font-family: "Oswald", "Arial Narrow", sans-serif; font-size: 3rem; font-weight: 700; line-height: 1; }
     .see-why { background: #fff; color: var(--accent) !important; border: 1px solid var(--accent); }
     .see-why:hover { background: #f0fdfa; }

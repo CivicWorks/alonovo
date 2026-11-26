@@ -46,7 +46,9 @@
             companies = cs.filter(c => c.ticker);
             brands = b;
             categories = cats;
-            products = (await Promise.all(cats.map(c => fetchProductsByCategory(c.category)))).flat();
+            // Commons photos need a visible credit, which only the Black Friday cards show
+            products = (await Promise.all(cats.map(c => fetchProductsByCategory(c.category)))).flat()
+                .map(p => p.image_credit ? { ...p, image_url: null } : p);
         } catch (e) {
             error = e instanceof Error ? e.message : 'Failed to load';
         } finally {

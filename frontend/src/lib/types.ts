@@ -95,6 +95,7 @@ export interface Product {
     barcode: string;
     product_type: string | null;
     image_url: string | null;
+    image_credit?: { author: string; license: string; license_url: string; page: string } | null;
     company_name: string;
     company_ticker: string;
     company_id?: number;

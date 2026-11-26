@@ -68,11 +68,19 @@ class ProductSerializer(serializers.ModelSerializer):
     company_ticker = serializers.CharField(source='company.ticker', read_only=True)
     company_id = serializers.IntegerField(source='company.id', read_only=True,
         help_text="For linking to /company/<id> when the company has no ticker")
+    image_credit = serializers.SerializerMethodField(
+        help_text="Author, license and source page of a freely licensed photo (Wikimedia Commons), or null")
+
+    def get_image_credit(self, obj):
+        photo = (obj.attributes or {}).get('commons_photo')
+        if not photo or photo.get('thumb') != obj.image_url:
+            return None
+        return {k: photo.get(k, '') for k in ('author', 'license', 'license_url', 'page')}
 
     class Meta:
         model = Product
         fields = ['id', 'name', 'brand_name', 'category', 'typical_price',
-                  'barcode', 'product_type', 'image_url', 'company_name', 'company_ticker',
+                  'barcode', 'product_type', 'image_url', 'image_credit', 'company_name', 'company_ticker',
                   'company_id']
 
 
