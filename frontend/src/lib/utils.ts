@@ -10,24 +10,28 @@ export function getGradeClass(grade: string): string {
 }
 
 export function scoreToGrade(score: number): string {
-    if (score >= 0.8) {
-        if (score >= 0.933) return 'A+';
-        if (score >= 0.867) return 'A';
+    // Cutoffs sit at exact thirds of each band (0.8 + 2/30 = 0.8667, ...). They used to be
+    // written rounded to 3 decimals, so a score of exactly 0.8667 fell short of the 0.867 A cutoff.
+    // EPS keeps floating-point averages like 0.86666... on the right side of a cutoff.
+    const s = score + 1e-9;
+    if (s >= 0.8) {
+        if (s >= 0.8 + 4 / 30) return 'A+';
+        if (s >= 0.8 + 2 / 30) return 'A';
         return 'A-';
     }
-    if (score >= 0.3) {
-        if (score >= 0.633) return 'B+';
-        if (score >= 0.467) return 'B';
+    if (s >= 0.3) {
+        if (s >= 0.3 + 1 / 3) return 'B+';
+        if (s >= 0.3 + 1 / 6) return 'B';
         return 'B-';
     }
-    if (score >= -0.1) {
-        if (score >= 0.167) return 'C+';
-        if (score >= 0.033) return 'C';
+    if (s >= -0.1) {
+        if (s >= -0.1 + 4 / 15) return 'C+';
+        if (s >= -0.1 + 2 / 15) return 'C';
         return 'C-';
     }
-    if (score >= -0.5) {
-        if (score >= -0.233) return 'D+';
-        if (score >= -0.367) return 'D';
+    if (s >= -0.5) {
+        if (s >= -0.5 + 4 / 15) return 'D+';
+        if (s >= -0.5 + 2 / 15) return 'D';
         return 'D-';
     }
     return 'F';
@@ -119,11 +123,29 @@ export function groupValues(values: ValueDef[], snapshots: ValueSnapshot[], weig
 export const MIN_ISSUES_FOR_OVERALL = 3;
 
 /**
- * Overall grade: average across groups (not individual values).
- * Each group counts once regardless of how many sub-values it has.
- * If any disqualifying value has F, overall is F.
- */
-export function computeOverallGrade(company: Company, values: ValueDef[], weights?: Record<string, number>): string | null {
+ * Overall grades are on a curve (Alice Tepper Marlin, Dec 5: "If really graded on a curve would show As").
+ * A company's overall score (the average of its issue scores) is ranked against every company that has
+ * an overall score, and its percentile picks the letter. Each band is split into thirds for +, plain, -.
+ * Bands, best first, as shares of graded companies: */
+export const GRADE_CURVE: { letter: string; share: number }[] = [
+    { letter: 'A', share: 0.10 },
+    { letter: 'B', share: 0.25 },
+    { letter: 'C', share: 0.35 },
+    { letter: 'D', share: 0.20 },
+    { letter: 'F', share: 0.10 },
+];
+
+// Companies the curve ranks against; set whenever the full company list is loaded (api.fetchCompanies).
+let curveCompanies: Company[] = [];
+const curveCache = new Map<string, number[]>();
+
+export function setCurveCompanies(companies: Company[]) {
+    curveCompanies = companies;
+    curveCache.clear();
+}
+
+/** Score that decides the overall grade: 'F' for a disqualifying F, null when too few issues, else the average */
+function overallScore(company: Company, values: ValueDef[], weights?: Record<string, number>): number | 'F' | null {
     const snaps = company.value_snapshots;
     if (!snaps || snaps.length === 0) return null;
 
@@ -140,7 +162,6 @@ export function computeOverallGrade(company: Company, values: ValueDef[], weight
 
     if (weights) {
         // Weighted average across groups; group weight = max weight of its values
-        const valMap = new Map(values.map(v => [v.slug, v]));
         let weightedSum = 0;
         let totalWeight = 0;
         for (const g of groups) {
@@ -152,13 +173,66 @@ export function computeOverallGrade(company: Company, values: ValueDef[], weight
             weightedSum += g.score * groupWeight;
             totalWeight += groupWeight;
         }
-        const avg = totalWeight > 0 ? weightedSum / totalWeight : 0;
-        return scoreToGrade(avg);
+        return totalWeight > 0 ? weightedSum / totalWeight : 0;
     }
 
     // Flat average across group scores
-    const avg = groups.reduce((sum, g) => sum + g.score, 0) / groups.length;
-    return scoreToGrade(avg);
+    return groups.reduce((sum, g) => sum + g.score, 0) / groups.length;
+}
+
+/** Sorted overall scores of all curve companies, for these values and weights */
+function curveScores(values: ValueDef[], weights?: Record<string, number>): number[] {
+    const key = values.length + '|' + (weights ? JSON.stringify(weights) : '');
+    let scores = curveCache.get(key);
+    if (!scores) {
+        scores = [];
+        for (const c of curveCompanies) {
+            const s = overallScore(c, values, weights);
+            if (typeof s === 'number') scores.push(s);
+        }
+        scores.sort((a, b) => a - b);
+        curveCache.set(key, scores);
+    }
+    return scores;
+}
+
+/** Letter for a score's place on the curve. Ties share a place (midpoint rank). */
+function curveGrade(score: number, scores: number[]): string {
+    const n = scores.length;
+    let below = 0, equal = 0;
+    for (const s of scores) {
+        if (s < score - 1e-9) below++;
+        else if (Math.abs(s - score) <= 1e-9) equal++;
+    }
+    // Share of companies ranked above this one (0 = best)
+    const fromTop = 1 - (below + equal / 2) / n;
+    let start = 0;
+    for (const band of GRADE_CURVE) {
+        const end = start + band.share;
+        if (fromTop < end || band === GRADE_CURVE[GRADE_CURVE.length - 1]) {
+            if (band.letter === 'F') return 'F';
+            const third = (fromTop - start) / band.share;
+            return band.letter + (third < 1 / 3 ? '+' : third < 2 / 3 ? '' : '-');
+        }
+        start = end;
+    }
+    return 'F';
+}
+
+// The curve needs enough companies to rank against; with fewer, fixed cutoffs are used
+const MIN_COMPANIES_FOR_CURVE = 20;
+
+/**
+ * Overall grade: average across groups (not individual values), graded on the curve.
+ * Each group counts once regardless of how many sub-values it has.
+ * If any disqualifying value has F, overall is F.
+ */
+export function computeOverallGrade(company: Company, values: ValueDef[], weights?: Record<string, number>): string | null {
+    const score = overallScore(company, values, weights);
+    if (score === null || score === 'F') return score;
+    const scores = curveScores(values, weights);
+    if (scores.length < MIN_COMPANIES_FOR_CURVE) return scoreToGrade(score);
+    return curveGrade(score, scores);
 }
 
 

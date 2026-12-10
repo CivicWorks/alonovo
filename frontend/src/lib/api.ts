@@ -1,3 +1,4 @@
+import { setCurveCompanies } from './utils';
 import { base } from '$app/paths';
 import type { BrandMapping, ClaimData, Company, Product, User, ValueDef } from './types';
 
@@ -21,6 +22,7 @@ export async function fetchCompanies(): Promise<Company[]> {
         companies.push(...(data.results || data));
         url = data.next || '';
     }
+    setCurveCompanies(companies);
     return companies;
 }
 

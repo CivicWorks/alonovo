@@ -3,7 +3,7 @@
     import { onMount } from 'svelte';
     import { afterNavigate } from '$app/navigation';
     import { page } from '$app/stores';
-    import { fetchCompany, fetchCompanyClaims, fetchValues } from '$lib/api';
+    import { fetchCompanies, fetchCompany, fetchCompanyClaims, fetchValues } from '$lib/api';
     import { getGradeClass, computeOverallGrade, groupValues, groupSlug, MIN_ISSUES_FOR_OVERALL } from '$lib/utils';
     import type { Company, ClaimData, ValueDef, ValueGroup } from '$lib/types';
     import { loadUser, loadWeights, getWeights, isPersonalized } from '$lib/stores.svelte';
@@ -31,6 +31,8 @@
                 fetchCompanyClaims(ticker),
                 fetchValues(),
             ]);
+            // Overall grades are on a curve against all companies; load them in the background and redraw
+            fetchCompanies().then(() => { if (company) company = { ...company }; }).catch(() => {});
             const user = await loadUser();
             if (user) await loadWeights();
         } catch (e) {

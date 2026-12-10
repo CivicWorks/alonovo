@@ -71,7 +71,7 @@
                 <li><strong>Disqualifying override:</strong> an F on any disqualifying value
                     ({disqualifyingValues.map(v => v.name).join(', ')}) makes the overall grade F —
                     no amount of good behavior elsewhere compensates.</li>
-                <li><strong>Grade scale:</strong> A &ge; 0.8 &middot; B &ge; 0.3 &middot; C &ge; &minus;0.1 &middot; D &ge; &minus;0.5 &middot; F below.</li>
+                <li><strong>Graded on a curve:</strong> companies are ranked by their average against every company with an overall grade. The top 10% get an A, the next 25% a B, the next 35% a C, the next 20% a D and the bottom 10% an F. Each letter is split into +, plain and &minus;.</li>
                 <li><strong>Every grade is traceable:</strong> click any company for the individual claims behind its grades, each with its source.</li>
             </ul>
             <p><a href="{base}/about">About Alonovo</a></p>
