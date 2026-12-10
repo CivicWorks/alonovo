@@ -20,7 +20,7 @@
     // When the visitor came from the shop search, offer a way back to their results
     let shopResultsHref = $state('');
     afterNavigate(({ from }) => {
-        if (from?.url.pathname.endsWith('/shop')) shopResultsHref = from.url.pathname + from.url.search;
+        if (from?.url?.pathname.endsWith('/shop')) shopResultsHref = from.url.pathname + from.url.search;
     });
 
     onMount(async () => {
