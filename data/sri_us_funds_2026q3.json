@@ -756,6 +756,20 @@
    }
   },
   {
+   "id": 77,
+   "name": "Anthem",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Elevance Health Inc",
+    "DSI": "ELEVANCE HEALTH, INC.",
+    "EFIV": "Elevance Health Inc",
+    "ESGV": "Elevance Health Inc",
+    "SUSA": "ELEVANCE HEALTH, INC.",
+    "TICRX": "Elevance Health Inc"
+   }
+  },
+  {
    "id": 14,
    "name": "Apple",
    "n_funds": 6,
