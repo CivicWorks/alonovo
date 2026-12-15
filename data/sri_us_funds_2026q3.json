@@ -1,0 +1,2485 @@
+{
+ "funds": {
+  "PRBLX": {
+   "name": "Parnassus Core Equity Fund",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/866256/000100371526004147/0001003715-26-004147-index.htm"
+  },
+  "DSEFX": {
+   "name": "Domini Impact Equity Fund",
+   "as_of": "2026-07-31",
+   "filing": "https://www.sec.gov/Archives/edgar/data/851680/000119312526402788/0001193125-26-402788-index.htm"
+  },
+  "CSXAX": {
+   "name": "Calvert US Large-Cap Core Responsible Index Fund",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1105446/000141036826120922/0001410368-26-120922-index.htm"
+  },
+  "CSIEX": {
+   "name": "Calvert Equity Fund",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/356682/000141036826120932/0001410368-26-120932-index.htm"
+  },
+  "DSI": {
+   "name": "iShares MSCI KLD 400 Social ETF",
+   "as_of": "2026-07-31",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626008870/0001004726-26-008870-index.htm"
+  },
+  "SUSA": {
+   "name": "iShares MSCI USA ESG Select ETF",
+   "as_of": "2026-07-31",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1100663/000100472626008872/0001004726-26-008872-index.htm"
+  },
+  "ESGV": {
+   "name": "Vanguard ESG U.S. Stock ETF",
+   "as_of": "2026-08-31",
+   "filing": "https://www.sec.gov/Archives/edgar/data/52848/000005284826001209/0000052848-26-001209-index.htm"
+  },
+  "BIAWX": {
+   "name": "Brown Advisory Sustainable Growth Fund",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1548609/000089418926031159/0000894189-26-031159-index.htm"
+  },
+  "PAXLX": {
+   "name": "Impax Large Cap Fund",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/76721/000207169126027018/0002071691-26-027018-index.htm"
+  },
+  "TICRX": {
+   "name": "TIAA-CREF Social Choice Equity Fund",
+   "as_of": "2026-07-31",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1084380/000108438026001234/0001084380-26-001234-index.htm"
+  },
+  "EFIV": {
+   "name": "SPDR S&P 500 ESG ETF",
+   "as_of": "2026-09-30",
+   "filing": "https://www.sec.gov/Archives/edgar/data/1064642/000141036826123674/0001410368-26-123674-index.htm"
+  }
+ },
+ "companies": [
+  {
+   "id": 17,
+   "name": "Alphabet (Google)",
+   "n_funds": 11,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Alphabet Inc",
+    "CSIEX": "Alphabet Inc",
+    "CSXAX": "Alphabet Inc",
+    "DSEFX": "ALPHABET INC",
+    "DSI": "ALPHABET INC.",
+    "EFIV": "Alphabet Inc",
+    "ESGV": "Alphabet Inc",
+    "PAXLX": "Alphabet, Inc.",
+    "PRBLX": "ALPHABET INC-CL A",
+    "SUSA": "ALPHABET INC.",
+    "TICRX": "Alphabet Inc"
+   }
+  },
+  {
+   "id": 188,
+   "name": "Mastercard Inc.",
+   "n_funds": 10,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Mastercard Inc",
+    "CSXAX": "Mastercard Inc",
+    "DSEFX": "MASTERCARD INC",
+    "DSI": "MASTERCARD INCORPORATED",
+    "EFIV": "Mastercard Inc",
+    "ESGV": "Mastercard Inc",
+    "PAXLX": "Mastercard, Inc.",
+    "PRBLX": "MASTERCARD INC - A",
+    "SUSA": "MASTERCARD INCORPORATED",
+    "TICRX": "Mastercard Inc"
+   }
+  },
+  {
+   "id": 9,
+   "name": "Microsoft",
+   "n_funds": 10,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Microsoft Corp",
+    "CSIEX": "Microsoft Corp",
+    "CSXAX": "Microsoft Corp",
+    "DSEFX": "MICROSOFT CORP",
+    "DSI": "MICROSOFT CORPORATION",
+    "EFIV": "Microsoft Corp",
+    "ESGV": "Microsoft Corp",
+    "PAXLX": "Microsoft Corp.",
+    "PRBLX": "MICROSOFT CORP",
+    "SUSA": "MICROSOFT CORPORATION"
+   }
+  },
+  {
+   "id": 111,
+   "name": "Danaher Corp.",
+   "n_funds": 9,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Danaher Corp",
+    "CSIEX": "Danaher Corp",
+    "CSXAX": "Danaher Corp",
+    "DSI": "DANAHER CORPORATION",
+    "EFIV": "Danaher Corp",
+    "ESGV": "Danaher Corp",
+    "PRBLX": "DANAHER CORP",
+    "SUSA": "DANAHER CORPORATION",
+    "TICRX": "Danaher Corp"
+   }
+  },
+  {
+   "id": 508,
+   "name": "Linde plc",
+   "n_funds": 9,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Linde PLC",
+    "CSXAX": "Linde PLC",
+    "DSEFX": "LINDE PLC",
+    "DSI": "LINDE PUBLIC LIMITED COMPANY",
+    "EFIV": "Linde PLC",
+    "ESGV": "Linde PLC",
+    "PAXLX": "Linde plc",
+    "PRBLX": "LINDE PLC",
+    "SUSA": "LINDE PUBLIC LIMITED COMPANY"
+   }
+  },
+  {
+   "id": 236,
+   "name": "S&P Global Inc.",
+   "n_funds": 9,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "S&P Global Inc",
+    "CSXAX": "S&P Global Inc",
+    "DSEFX": "S&P GLOBAL INC",
+    "DSI": "S&P GLOBAL INC.",
+    "EFIV": "S&P Global Inc",
+    "ESGV": "S&P Global Inc",
+    "PRBLX": "S&P GLOBAL INC",
+    "SUSA": "S&P GLOBAL INC.",
+    "TICRX": "S&P Global Inc"
+   }
+  },
+  {
+   "id": 266,
+   "name": "Visa Inc.",
+   "n_funds": 9,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Visa Inc",
+    "CSIEX": "Visa Inc",
+    "CSXAX": "Visa Inc",
+    "DSEFX": "VISA INC",
+    "DSI": "VISA INC.",
+    "EFIV": "Visa Inc",
+    "ESGV": "Visa Inc",
+    "SUSA": "VISA INC.",
+    "TICRX": "Visa Inc"
+   }
+  },
+  {
+   "id": 54,
+   "name": "Adobe Inc.",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Adobe Inc",
+    "CSXAX": "Adobe Inc",
+    "DSEFX": "ADOBE INC",
+    "DSI": "ADOBE INC.",
+    "EFIV": "Adobe Inc",
+    "ESGV": "Adobe Inc",
+    "SUSA": "ADOBE INC.",
+    "TICRX": "Adobe Inc"
+   }
+  },
+  {
+   "id": 58,
+   "name": "Agilent Technologies",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Agilent Technologies Inc",
+    "CSXAX": "Agilent Technologies Inc",
+    "DSI": "AGILENT TECHNOLOGIES, INC.",
+    "EFIV": "Agilent Technologies Inc",
+    "ESGV": "Agilent Technologies Inc",
+    "PAXLX": "Agilent Technologies, Inc.",
+    "SUSA": "AGILENT TECHNOLOGIES, INC.",
+    "TICRX": "Agilent Technologies Inc"
+   }
+  },
+  {
+   "id": 80,
+   "name": "Applied Materials Inc.",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Applied Materials Inc",
+    "DSEFX": "APPLIED MATERIALS INC",
+    "DSI": "APPLIED MATERIALS, INC.",
+    "EFIV": "Applied Materials Inc",
+    "ESGV": "Applied Materials Inc",
+    "PRBLX": "APPLIED MATERIALS INC",
+    "SUSA": "APPLIED MATERIALS, INC.",
+    "TICRX": "Applied Materials Inc"
+   }
+  },
+  {
+   "id": 93,
+   "name": "Cadence Design Systems",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Cadence Design Systems Inc",
+    "CSXAX": "Cadence Design Systems Inc",
+    "DSEFX": "CADENCE DESIGN SYSTEMS INC",
+    "DSI": "CADENCE DESIGN SYSTEMS, INC.",
+    "EFIV": "Cadence Design Systems Inc",
+    "ESGV": "Cadence Design Systems Inc",
+    "SUSA": "CADENCE DESIGN SYSTEMS, INC.",
+    "TICRX": "Cadence Design Systems Inc"
+   }
+  },
+  {
+   "id": 1,
+   "name": "Costco",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Costco Wholesale Corp",
+    "CSXAX": "Costco Wholesale Corp",
+    "DSEFX": "COSTCO WHOLESALE CORP",
+    "EFIV": "Costco Wholesale Corp",
+    "ESGV": "Costco Wholesale Corp",
+    "PRBLX": "COSTCO WHOLESALE CORP",
+    "SUSA": "COSTCO WHOLESALE CORPORATION",
+    "TICRX": "Costco Wholesale Corp"
+   }
+  },
+  {
+   "id": 112,
+   "name": "Deere & Co.",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Deere & Co",
+    "DSEFX": "DEERE & COMPANY",
+    "DSI": "DEERE & COMPANY",
+    "EFIV": "Deere & Co",
+    "ESGV": "Deere & Co",
+    "PRBLX": "DEERE AND CO",
+    "SUSA": "DEERE & COMPANY",
+    "TICRX": "Deere & Co"
+   }
+  },
+  {
+   "id": 40,
+   "name": "Ecolab",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "BIAWX": "Ecolab Inc",
+    "CSIEX": "Ecolab Inc",
+    "CSXAX": "Ecolab Inc",
+    "DSEFX": "ECOLAB INC",
+    "DSI": "ECOLAB INC.",
+    "EFIV": "Ecolab Inc",
+    "SUSA": "ECOLAB INC.",
+    "TICRX": "Ecolab Inc"
+   }
+  },
+  {
+   "id": 5,
+   "name": "Home Depot",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Home Depot Inc/The",
+    "DSEFX": "HOME DEPOT INC (THE)",
+    "DSI": "THE HOME DEPOT, INC.",
+    "EFIV": "Home Depot Inc/The",
+    "ESGV": "Home Depot Inc/The",
+    "PRBLX": "HOME DEPOT INC",
+    "SUSA": "THE HOME DEPOT, INC.",
+    "TICRX": "Home Depot Inc/The"
+   }
+  },
+  {
+   "id": 168,
+   "name": "Intuit Inc.",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Intuit Inc",
+    "CSXAX": "Intuit Inc",
+    "DSEFX": "INTUIT INC",
+    "DSI": "INTUIT INC.",
+    "EFIV": "Intuit Inc",
+    "ESGV": "Intuit Inc",
+    "SUSA": "INTUIT INC.",
+    "TICRX": "Intuit Inc"
+   }
+  },
+  {
+   "id": 198,
+   "name": "Moody's Corp",
+   "n_funds": 8,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Moody's Corp",
+    "CSXAX": "Moody's Corp",
+    "DSEFX": "MOODY'S CORP",
+    "DSI": "MOODY'S CORPORATION",
+    "EFIV": "Moody's Corp",
+    "ESGV": "Moody's Corp",
+    "SUSA": "MOODY'S CORPORATION",
+    "TICRX": "Moody's Corp"
+   }
+  },
+  {
+   "id": 52,
+   "name": "Accenture",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Accenture PLC",
+    "DSEFX": "ACCENTURE PLC",
+    "DSI": "ACCENTURE PUBLIC LIMITED COMPANY",
+    "EFIV": "Accenture PLC",
+    "ESGV": "Accenture PLC",
+    "SUSA": "ACCENTURE PUBLIC LIMITED COMPANY",
+    "TICRX": "Accenture PLC"
+   }
+  },
+  {
+   "id": 73,
+   "name": "American Tower Corp.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "American Tower Corp",
+    "CSXAX": "American Tower Corp",
+    "DSEFX": "AMERICAN TOWER CORP",
+    "DSI": "AMERICAN TOWER CORPORATION",
+    "EFIV": "American Tower Corp",
+    "ESGV": "American Tower Corp",
+    "SUSA": "AMERICAN TOWER CORPORATION"
+   }
+  },
+  {
+   "id": 83,
+   "name": "Autodesk Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Autodesk Inc",
+    "DSEFX": "AUTODESK INC",
+    "DSI": "AUTODESK, INC.",
+    "EFIV": "Autodesk Inc",
+    "ESGV": "Autodesk Inc",
+    "SUSA": "AUTODESK, INC.",
+    "TICRX": "Autodesk Inc"
+   }
+  },
+  {
+   "id": 102,
+   "name": "Cisco Systems",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Cisco Systems Inc",
+    "DSEFX": "CISCO SYSTEMS INC",
+    "DSI": "CISCO SYSTEMS, INC.",
+    "EFIV": "Cisco Systems Inc",
+    "ESGV": "Cisco Systems Inc",
+    "SUSA": "CISCO SYSTEMS, INC.",
+    "TICRX": "Cisco Systems Inc"
+   }
+  },
+  {
+   "id": 281,
+   "name": "Coca-Cola",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Coca-Cola Co/The",
+    "DSEFX": "COCA-COLA COMPANY (THE)",
+    "DSI": "THE COCA-COLA COMPANY",
+    "EFIV": "Coca-Cola Co/The",
+    "ESGV": "Coca-Cola Co/The",
+    "SUSA": "THE COCA-COLA COMPANY",
+    "TICRX": "Coca-Cola Co/The"
+   }
+  },
+  {
+   "id": 123,
+   "name": "Edwards Lifesciences",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Edwards Lifesciences Corp",
+    "DSEFX": "EDWARDS LIFESCIENCES CORP",
+    "DSI": "EDWARDS LIFESCIENCES CORPORATION",
+    "EFIV": "Edwards Lifesciences Corp",
+    "ESGV": "Edwards Lifesciences Corp",
+    "SUSA": "EDWARDS LIFESCIENCES CORPORATION",
+    "TICRX": "Edwards Lifesciences Corp"
+   }
+  },
+  {
+   "id": 164,
+   "name": "Intel Corp.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Intel Corp",
+    "DSEFX": "INTEL CORP",
+    "DSI": "INTEL CORPORATION",
+    "EFIV": "Intel Corp",
+    "ESGV": "Intel Corp",
+    "SUSA": "INTEL CORPORATION",
+    "TICRX": "Intel Corp"
+   }
+  },
+  {
+   "id": 165,
+   "name": "Intercontinental Exchange",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Intercontinental Exchange Inc",
+    "CSXAX": "Intercontinental Exchange Inc",
+    "DSEFX": "INTERCONTINENTAL EXCHANGE INC",
+    "DSI": "INTERCONTINENTAL EXCHANGE, INC.",
+    "EFIV": "Intercontinental Exchange Inc",
+    "ESGV": "Intercontinental Exchange Inc",
+    "SUSA": "INTERCONTINENTAL EXCHANGE, INC."
+   }
+  },
+  {
+   "id": 180,
+   "name": "Lam Research",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Lam Research Corp",
+    "DSEFX": "LAM RESEARCH CORP",
+    "DSI": "LAM RESEARCH CORPORATION",
+    "EFIV": "Lam Research Corp",
+    "ESGV": "Lam Research Corp",
+    "SUSA": "LAM RESEARCH CORPORATION",
+    "TICRX": "Lam Research Corp"
+   }
+  },
+  {
+   "id": 181,
+   "name": "Lilly (Eli) & Co.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Eli Lilly & Co",
+    "DSEFX": "ELI LILLY & COMPANY",
+    "EFIV": "Eli Lilly & Co",
+    "ESGV": "Eli Lilly & Co",
+    "PRBLX": "ELI LILLY & CO",
+    "SUSA": "ELI LILLY AND COMPANY",
+    "TICRX": "Eli Lilly & Co"
+   }
+  },
+  {
+   "id": 185,
+   "name": "Marsh & McLennan",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Marsh & McLennan Cos Inc",
+    "CSXAX": "Marsh & McLennan Cos Inc",
+    "DSI": "MARSH & MCLENNAN COMPANIES, INC.",
+    "EFIV": "Marsh & McLennan Cos Inc",
+    "ESGV": "Marsh & McLennan Cos Inc",
+    "SUSA": "MARSH & MCLENNAN COMPANIES, INC.",
+    "TICRX": "Marsh & McLennan Cos Inc"
+   }
+  },
+  {
+   "id": 462,
+   "name": "Morgan Stanley",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Morgan Stanley & Co. LLC",
+    "CSXAX": "Morgan Stanley & Co. LLC",
+    "DSI": "MORGAN STANLEY",
+    "EFIV": "Morgan Stanley",
+    "ESGV": "Morgan Stanley",
+    "SUSA": "MORGAN STANLEY",
+    "TICRX": "Morgan Stanley"
+   }
+  },
+  {
+   "id": 200,
+   "name": "Nasdaq, Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Nasdaq Inc",
+    "DSEFX": "NASDAQ INC",
+    "DSI": "NASDAQ, INC.",
+    "EFIV": "Nasdaq Inc",
+    "ESGV": "Nasdaq Inc",
+    "SUSA": "NASDAQ, INC.",
+    "TICRX": "Nasdaq Inc"
+   }
+  },
+  {
+   "id": 202,
+   "name": "Netflix Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Netflix Inc",
+    "CSXAX": "Netflix Inc",
+    "DSEFX": "NETFLIX INC",
+    "EFIV": "Netflix Inc",
+    "ESGV": "Netflix Inc",
+    "PAXLX": "Netflix, Inc.",
+    "SUSA": "NETFLIX, INC."
+   }
+  },
+  {
+   "id": 237,
+   "name": "Salesforce.com",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Salesforce Inc",
+    "DSEFX": "SALESFORCE INC",
+    "DSI": "SALESFORCE, INC.",
+    "EFIV": "Salesforce Inc",
+    "ESGV": "Salesforce Inc",
+    "SUSA": "SALESFORCE, INC.",
+    "TICRX": "Salesforce Inc"
+   }
+  },
+  {
+   "id": 247,
+   "name": "Stryker Corp.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Stryker Corp",
+    "DSEFX": "STRYKER CORP",
+    "EFIV": "Stryker Corp",
+    "ESGV": "Stryker Corp",
+    "PRBLX": "STRYKER CORP",
+    "SUSA": "STRYKER CORPORATION",
+    "TICRX": "Stryker Corp"
+   }
+  },
+  {
+   "id": 249,
+   "name": "Synopsys Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Synopsys Inc",
+    "DSEFX": "SYNOPSYS INC",
+    "DSI": "SYNOPSYS, INC.",
+    "ESGV": "Synopsys Inc",
+    "PRBLX": "SYNOPSYS INC",
+    "SUSA": "SYNOPSYS, INC.",
+    "TICRX": "Synopsys Inc"
+   }
+  },
+  {
+   "id": 256,
+   "name": "TJX Companies Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "TJX Cos Inc/The",
+    "CSXAX": "TJX Cos Inc/The",
+    "EFIV": "TJX Cos Inc/The",
+    "ESGV": "TJX Cos Inc/The",
+    "PRBLX": "TJX COMPANIES INC",
+    "SUSA": "THE TJX COMPANIES, INC.",
+    "TICRX": "TJX Cos Inc/The"
+   }
+  },
+  {
+   "id": 255,
+   "name": "Thermo Fisher Scientific",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Thermo Fisher Scientific Inc",
+    "CSXAX": "Thermo Fisher Scientific Inc",
+    "DSEFX": "THERMO FISHER SCIENTIFIC INC",
+    "EFIV": "Thermo Fisher Scientific Inc",
+    "ESGV": "Thermo Fisher Scientific Inc",
+    "PAXLX": "Thermo Fisher Scientific, Inc.",
+    "PRBLX": "THERMO FISHER SCIENTIFIC INC"
+   }
+  },
+  {
+   "id": 262,
+   "name": "United Rentals, Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "United Rentals Inc",
+    "DSEFX": "UNITED RENTALS INC",
+    "DSI": "UNITED RENTALS, INC.",
+    "EFIV": "United Rentals Inc",
+    "ESGV": "United Rentals Inc",
+    "PAXLX": "United Rentals, Inc.",
+    "SUSA": "UNITED RENTALS, INC."
+   }
+  },
+  {
+   "id": 270,
+   "name": "Waters Corporation",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Waters Corp",
+    "DSEFX": "WATERS CORP",
+    "DSI": "WATERS CORPORATION",
+    "EFIV": "Waters Corp",
+    "ESGV": "Waters Corp",
+    "PAXLX": "Waters Corp.",
+    "SUSA": "WATERS CORPORATION"
+   }
+  },
+  {
+   "id": 273,
+   "name": "Western Digital",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSXAX": "Western Digital Corp",
+    "DSEFX": "WESTERN DIGITAL CORP",
+    "DSI": "WESTERN DIGITAL CORPORATION",
+    "EFIV": "Western Digital Corp",
+    "ESGV": "Western Digital Corp",
+    "SUSA": "WESTERN DIGITAL CORPORATION",
+    "TICRX": "Western Digital Corp"
+   }
+  },
+  {
+   "id": 277,
+   "name": "Xylem Inc.",
+   "n_funds": 7,
+   "grade": "A",
+   "held_as": {
+    "CSIEX": "Xylem Inc/NY",
+    "CSXAX": "Xylem Inc/NY",
+    "DSI": "XYLEM INC.",
+    "EFIV": "Xylem Inc/NY",
+    "PAXLX": "Xylem, Inc.",
+    "SUSA": "XYLEM INC.",
+    "TICRX": "Xylem Inc/NY"
+   }
+  },
+  {
+   "id": 10,
+   "name": "AT&T",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "AT&T Inc",
+    "DSEFX": "AT&T INC",
+    "EFIV": "AT&T Inc",
+    "ESGV": "AT&T Inc",
+    "SUSA": "AT&T INC.",
+    "TICRX": "AT&T Inc"
+   }
+  },
+  {
+   "id": 51,
+   "name": "AbbVie Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "AbbVie Inc",
+    "DSEFX": "ABBVIE INC",
+    "DSI": "ABBVIE INC.",
+    "EFIV": "AbbVie Inc",
+    "ESGV": "AbbVie Inc",
+    "TICRX": "AbbVie Inc"
+   }
+  },
+  {
+   "id": 19,
+   "name": "Amazon",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "BIAWX": "Amazon.com Inc",
+    "CSXAX": "Amazon.com Inc",
+    "DSEFX": "AMAZON.COM INC",
+    "ESGV": "Amazon.com Inc",
+    "PAXLX": "Amazon.com, Inc.",
+    "PRBLX": "AMAZON.COM INC"
+   }
+  },
+  {
+   "id": 71,
+   "name": "American Express",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "American Express Co",
+    "DSI": "AMERICAN EXPRESS COMPANY",
+    "EFIV": "American Express Co",
+    "ESGV": "American Express Co",
+    "SUSA": "AMERICAN EXPRESS COMPANY",
+    "TICRX": "American Express Co"
+   }
+  },
+  {
+   "id": 487,
+   "name": "Analog Devices",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Analog Devices Inc",
+    "DSEFX": "ANALOG DEVICES INC",
+    "DSI": "ANALOG DEVICES, INC.",
+    "EFIV": "Analog Devices Inc",
+    "SUSA": "ANALOG DEVICES, INC.",
+    "TICRX": "Analog Devices Inc"
+   }
+  },
+  {
+   "id": 14,
+   "name": "Apple",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Apple Inc",
+    "DSEFX": "APPLE INC",
+    "ESGV": "Apple Inc",
+    "PAXLX": "Apple, Inc.",
+    "PRBLX": "APPLE INC",
+    "SUSA": "APPLE INC."
+   }
+  },
+  {
+   "id": 88,
+   "name": "Ball Corp",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "Ball Corp",
+    "CSXAX": "Ball Corp",
+    "DSI": "BALL CORPORATION",
+    "EFIV": "Ball Corp",
+    "ESGV": "Ball Corp",
+    "SUSA": "BALL CORPORATION"
+   }
+  },
+  {
+   "id": 104,
+   "name": "CME Group Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "CME Group Inc",
+    "DSEFX": "CME GROUP INC",
+    "DSI": "CME GROUP INC.",
+    "EFIV": "CME Group Inc",
+    "ESGV": "CME Group Inc",
+    "PAXLX": "CME Group, Inc."
+   }
+  },
+  {
+   "id": 490,
+   "name": "Carrier Global",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "BIAWX": "Carrier Global Corp",
+    "CSXAX": "Carrier Global Corp",
+    "DSI": "CARRIER GLOBAL CORPORATION",
+    "EFIV": "Carrier Global Corp",
+    "ESGV": "Carrier Global Corp",
+    "SUSA": "CARRIER GLOBAL CORPORATION"
+   }
+  },
+  {
+   "id": 96,
+   "name": "Caterpillar Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Caterpillar Inc",
+    "DSEFX": "CATERPILLAR INC",
+    "DSI": "CATERPILLAR INC.",
+    "EFIV": "Caterpillar Inc",
+    "SUSA": "CATERPILLAR INC.",
+    "TICRX": "Caterpillar Inc"
+   }
+  },
+  {
+   "id": 97,
+   "name": "Cboe Global Markets",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Cboe Global Markets Inc",
+    "DSEFX": "CBOE GLOBAL MARKETS INC",
+    "DSI": "CBOE GLOBAL MARKETS, INC.",
+    "EFIV": "Cboe Global Markets Inc",
+    "ESGV": "Cboe Global Markets Inc",
+    "SUSA": "CBOE GLOBAL MARKETS, INC."
+   }
+  },
+  {
+   "id": 496,
+   "name": "Copart",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "Copart Inc",
+    "CSXAX": "Copart Inc",
+    "DSEFX": "COPART INC",
+    "DSI": "COPART, INC.",
+    "ESGV": "Copart Inc",
+    "TICRX": "Copart Inc"
+   }
+  },
+  {
+   "id": 499,
+   "name": "Deckers Brands",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Deckers Outdoor Corp",
+    "DSI": "DECKERS OUTDOOR CORPORATION",
+    "EFIV": "Deckers Outdoor Corp",
+    "ESGV": "Deckers Outdoor Corp",
+    "SUSA": "DECKERS OUTDOOR CORPORATION",
+    "TICRX": "Deckers Outdoor Corp"
+   }
+  },
+  {
+   "id": 128,
+   "name": "Equinix",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Equinix Inc",
+    "DSI": "EQUINIX, INC.",
+    "EFIV": "Equinix Inc",
+    "ESGV": "Equinix Inc",
+    "SUSA": "EQUINIX, INC.",
+    "TICRX": "Equinix Inc"
+   }
+  },
+  {
+   "id": 505,
+   "name": "First Solar",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "First Solar Inc",
+    "DSEFX": "FIRST SOLAR INC",
+    "DSI": "FIRST SOLAR, INC.",
+    "EFIV": "First Solar Inc",
+    "ESGV": "First Solar Inc",
+    "TICRX": "First Solar Inc"
+   }
+  },
+  {
+   "id": 151,
+   "name": "Grainger (W.W.) Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "WW Grainger Inc",
+    "DSI": "W.W. GRAINGER, INC.",
+    "EFIV": "WW Grainger Inc",
+    "PRBLX": "WW GRAINGER INC",
+    "SUSA": "W.W. GRAINGER, INC.",
+    "TICRX": "WW Grainger Inc"
+   }
+  },
+  {
+   "id": 157,
+   "name": "Hilton Worldwide Holdings Inc",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Hilton Worldwide Holdings Inc",
+    "DSEFX": "HILTON WORLDWIDE HOLDINGS INC",
+    "DSI": "HILTON WORLDWIDE HOLDINGS INC.",
+    "EFIV": "Hilton Worldwide Holdings Inc",
+    "ESGV": "Hilton Worldwide Holdings Inc",
+    "SUSA": "HILTON WORLDWIDE HOLDINGS INC."
+   }
+  },
+  {
+   "id": 169,
+   "name": "Intuitive Surgical Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "BIAWX": "Intuitive Surgical Inc",
+    "CSIEX": "Intuitive Surgical Inc",
+    "CSXAX": "Intuitive Surgical Inc",
+    "DSEFX": "INTUITIVE SURGICAL INC",
+    "ESGV": "Intuitive Surgical Inc",
+    "PAXLX": "Intuitive Surgical, Inc."
+   }
+  },
+  {
+   "id": 177,
+   "name": "KLA Corporation",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "KLA Corp",
+    "EFIV": "KLA Corp",
+    "ESGV": "KLA Corp",
+    "PAXLX": "KLA Corp.",
+    "PRBLX": "KLA CORP",
+    "SUSA": "KLA CORPORATION"
+   }
+  },
+  {
+   "id": 348,
+   "name": "Keurig Dr Pepper",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Keurig Dr Pepper Inc",
+    "DSEFX": "KEURIG DR PEPPER INC",
+    "DSI": "KEURIG DR PEPPER INC.",
+    "EFIV": "Keurig Dr Pepper Inc",
+    "ESGV": "Keurig Dr Pepper Inc",
+    "SUSA": "KEURIG DR PEPPER INC."
+   }
+  },
+  {
+   "id": 184,
+   "name": "Lowe's Cos.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Lowe's Cos Inc",
+    "DSI": "LOWE'S COMPANIES, INC.",
+    "EFIV": "Lowe's Cos Inc",
+    "ESGV": "Lowe's Cos Inc",
+    "SUSA": "LOWE'S COMPANIES, INC.",
+    "TICRX": "Lowe's Cos Inc"
+   }
+  },
+  {
+   "id": 465,
+   "name": "Marriott",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Marriott International Inc/MD",
+    "DSEFX": "MARRIOTT INTERNATIONAL INC",
+    "DSI": "MARRIOTT INTERNATIONAL, INC.",
+    "EFIV": "Marriott International Inc/MD",
+    "ESGV": "Marriott International Inc/MD",
+    "PRBLX": "MARRIOTT INTERNATIONAL -CL A"
+   }
+  },
+  {
+   "id": 191,
+   "name": "Mettler Toledo",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "Mettler-Toledo International Inc",
+    "CSXAX": "Mettler-Toledo International Inc",
+    "DSI": "METTLER-TOLEDO INTERNATIONAL INC.",
+    "EFIV": "Mettler-Toledo International Inc",
+    "ESGV": "Mettler-Toledo International Inc",
+    "SUSA": "METTLER-TOLEDO INTERNATIONAL INC."
+   }
+  },
+  {
+   "id": 201,
+   "name": "NetApp",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "NetApp Inc",
+    "DSI": "NETAPP, INC.",
+    "EFIV": "NetApp Inc",
+    "ESGV": "NetApp Inc",
+    "SUSA": "NETAPP, INC.",
+    "TICRX": "NetApp Inc"
+   }
+  },
+  {
+   "id": 214,
+   "name": "Oracle Corp.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Oracle Corp",
+    "DSEFX": "ORACLE CORP",
+    "DSI": "ORACLE CORPORATION",
+    "ESGV": "Oracle Corp",
+    "PAXLX": "Oracle Corp.",
+    "SUSA": "ORACLE CORPORATION"
+   }
+  },
+  {
+   "id": 280,
+   "name": "Procter & Gamble",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Procter & Gamble Co/The",
+    "DSEFX": "PROCTER & GAMBLE COMPANY (THE)",
+    "DSI": "THE PROCTER & GAMBLE COMPANY",
+    "ESGV": "Procter & Gamble Co/The",
+    "SUSA": "THE PROCTER & GAMBLE COMPANY",
+    "TICRX": "Procter & Gamble Co/The"
+   }
+  },
+  {
+   "id": 227,
+   "name": "Quanta Services Inc.",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Quanta Services Inc",
+    "DSEFX": "QUANTA SERVICES INC",
+    "DSI": "QUANTA SERVICES, INC.",
+    "EFIV": "Quanta Services Inc",
+    "SUSA": "QUANTA SERVICES, INC.",
+    "TICRX": "Quanta Services Inc"
+   }
+  },
+  {
+   "id": 239,
+   "name": "Seagate Technology",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Seagate Technology Holdings PLC",
+    "DSI": "SEAGATE TECHNOLOGY HOLDINGS PUBLIC LIMITED COMPANY",
+    "EFIV": "Seagate Technology Holdings PLC",
+    "ESGV": "Seagate Technology Holdings PLC",
+    "SUSA": "SEAGATE TECHNOLOGY HOLDINGS PUBLIC LIMITED COMPANY",
+    "TICRX": "Seagate Technology Holdings PLC"
+   }
+  },
+  {
+   "id": 248,
+   "name": "Synchrony Financial",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Synchrony Financial",
+    "DSI": "SYNCHRONY FINANCIAL",
+    "EFIV": "Synchrony Financial",
+    "ESGV": "Synchrony Financial",
+    "SUSA": "SYNCHRONY FINANCIAL",
+    "TICRX": "Synchrony Financial"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Target",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Target Corp",
+    "DSI": "TARGET CORPORATION",
+    "EFIV": "Target Corp",
+    "ESGV": "Target Corp",
+    "SUSA": "TARGET CORPORATION",
+    "TICRX": "Target Corp"
+   }
+  },
+  {
+   "id": 253,
+   "name": "Texas Instruments",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Texas Instruments Inc",
+    "DSEFX": "TEXAS INSTRUMENTS INC",
+    "DSI": "TEXAS INSTRUMENTS INCORPORATED",
+    "EFIV": "Texas Instruments Inc",
+    "ESGV": "Texas Instruments Inc",
+    "SUSA": "TEXAS INSTRUMENTS INCORPORATED"
+   }
+  },
+  {
+   "id": 259,
+   "name": "Ulta Beauty",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Ulta Beauty Inc",
+    "DSI": "ULTA BEAUTY, INC.",
+    "EFIV": "Ulta Beauty Inc",
+    "ESGV": "Ulta Beauty Inc",
+    "PAXLX": "Ulta Beauty, Inc.",
+    "SUSA": "ULTA BEAUTY, INC."
+   }
+  },
+  {
+   "id": 18,
+   "name": "Verizon Communications",
+   "n_funds": 6,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Verizon Communications Inc",
+    "DSEFX": "VERIZON COMMUNICATIONS INC",
+    "DSI": "VERIZON COMMUNICATIONS INC.",
+    "ESGV": "Verizon Communications Inc",
+    "SUSA": "VERIZON COMMUNICATIONS INC.",
+    "TICRX": "Verizon Communications Inc"
+   }
+  },
+  {
+   "id": 59,
+   "name": "Air Products & Chemicals",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "Air Products and Chemicals Inc",
+    "CSXAX": "Air Products and Chemicals Inc",
+    "DSI": "AIR PRODUCTS AND CHEMICALS, INC.",
+    "EFIV": "Air Products and Chemicals Inc",
+    "ESGV": "Air Products and Chemicals Inc"
+   }
+  },
+  {
+   "id": 74,
+   "name": "American Water Works",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "American Water Works Co Inc",
+    "DSI": "AMERICAN WATER WORKS COMPANY, INC.",
+    "EFIV": "American Water Works Co Inc",
+    "ESGV": "American Water Works Co Inc",
+    "PAXLX": "American Water Works Co., Inc."
+   }
+  },
+  {
+   "id": 81,
+   "name": "Aptiv PLC",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Aptiv PLC",
+    "DSI": "APTIV PLC",
+    "EFIV": "Aptiv PLC",
+    "PAXLX": "Aptiv plc",
+    "TICRX": "Aptiv PLC"
+   }
+  },
+  {
+   "id": 84,
+   "name": "Automatic Data Processing",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Automatic Data Processing Inc",
+    "DSI": "AUTOMATIC DATA PROCESSING, INC.",
+    "ESGV": "Automatic Data Processing Inc",
+    "SUSA": "AUTOMATIC DATA PROCESSING, INC.",
+    "TICRX": "Automatic Data Processing Inc"
+   }
+  },
+  {
+   "id": 6,
+   "name": "Bank of America",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Bank of America Corp",
+    "DSEFX": "BANK OF AMERICA CORP",
+    "EFIV": "Bank of America Corp",
+    "ESGV": "Bank of America Corp",
+    "PRBLX": "BANK OF AMERICA CORP"
+   }
+  },
+  {
+   "id": 89,
+   "name": "Best Buy Co. Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Best Buy Co Inc",
+    "DSI": "BEST BUY CO., INC.",
+    "EFIV": "Best Buy Co Inc",
+    "ESGV": "Best Buy Co Inc",
+    "SUSA": "BEST BUY CO., INC."
+   }
+  },
+  {
+   "id": 474,
+   "name": "Chipotle",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Chipotle Mexican Grill Inc",
+    "DSI": "CHIPOTLE MEXICAN GRILL, INC.",
+    "EFIV": "Chipotle Mexican Grill Inc",
+    "ESGV": "Chipotle Mexican Grill Inc",
+    "SUSA": "CHIPOTLE MEXICAN GRILL, INC."
+   }
+  },
+  {
+   "id": 321,
+   "name": "Church & Dwight",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Church & Dwight Co Inc",
+    "DSI": "CHURCH & DWIGHT CO., INC.",
+    "EFIV": "Church & Dwight Co Inc",
+    "ESGV": "Church & Dwight Co Inc",
+    "SUSA": "CHURCH & DWIGHT CO., INC."
+   }
+  },
+  {
+   "id": 101,
+   "name": "Cigna",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Cigna Group/The",
+    "DSI": "THE CIGNA GROUP",
+    "EFIV": "Cigna Group/The",
+    "ESGV": "Cigna Group/The",
+    "TICRX": "Cigna Group/The"
+   }
+  },
+  {
+   "id": 318,
+   "name": "Clorox",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Clorox Co/The",
+    "DSI": "THE CLOROX COMPANY",
+    "EFIV": "Clorox Co/The",
+    "ESGV": "Clorox Co/The",
+    "SUSA": "THE CLOROX COMPANY"
+   }
+  },
+  {
+   "id": 313,
+   "name": "Colgate-Palmolive",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Colgate-Palmolive Co",
+    "DSI": "COLGATE-PALMOLIVE COMPANY",
+    "EFIV": "Colgate-Palmolive Co",
+    "ESGV": "Colgate-Palmolive Co",
+    "PAXLX": "Colgate-Palmolive Co."
+   }
+  },
+  {
+   "id": 107,
+   "name": "Corning Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Corning Inc",
+    "DSI": "CORNING INCORPORATED",
+    "EFIV": "Corning Inc",
+    "ESGV": "Corning Inc",
+    "SUSA": "CORNING INCORPORATED"
+   }
+  },
+  {
+   "id": 108,
+   "name": "Crown Castle",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "Crown Castle Inc",
+    "CSXAX": "Crown Castle Inc",
+    "DSI": "CROWN CASTLE INC.",
+    "ESGV": "Crown Castle Inc",
+    "SUSA": "CROWN CASTLE INC."
+   }
+  },
+  {
+   "id": 114,
+   "name": "Digital Realty Trust Inc",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Digital Realty Trust Inc",
+    "DSI": "DIGITAL REALTY TRUST, INC.",
+    "EFIV": "Digital Realty Trust Inc",
+    "ESGV": "Digital Realty Trust Inc",
+    "SUSA": "DIGITAL REALTY TRUST, INC."
+   }
+  },
+  {
+   "id": 8,
+   "name": "Disney",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Walt Disney Co/The",
+    "DSEFX": "WALT DISNEY COMPANY (THE)",
+    "DSI": "THE WALT DISNEY COMPANY",
+    "EFIV": "Walt Disney Co/The",
+    "ESGV": "Walt Disney Co/The"
+   }
+  },
+  {
+   "id": 134,
+   "name": "F5 Networks",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "F5 Inc",
+    "DSI": "F5, INC.",
+    "ESGV": "F5 Inc",
+    "SUSA": "F5, INC.",
+    "TICRX": "F5 Inc"
+   }
+  },
+  {
+   "id": 504,
+   "name": "Fastenal",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Fastenal Co",
+    "DSEFX": "FASTENAL COMPANY",
+    "DSI": "FASTENAL COMPANY",
+    "EFIV": "Fastenal Co",
+    "ESGV": "Fastenal Co"
+   }
+  },
+  {
+   "id": 136,
+   "name": "Federal Realty Investment Trust",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Federal Realty Investment Trust",
+    "DSEFX": "FEDERAL REALTY INVESTMENT TRUST",
+    "DSI": "FEDERAL REALTY INVESTMENT TRUST",
+    "EFIV": "Federal Realty Investment Trust",
+    "ESGV": "Federal Realty Investment Trust"
+   }
+  },
+  {
+   "id": 336,
+   "name": "General Mills",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "General Mills Inc",
+    "DSI": "GENERAL MILLS, INC.",
+    "EFIV": "General Mills Inc",
+    "ESGV": "General Mills Inc",
+    "SUSA": "GENERAL MILLS, INC."
+   }
+  },
+  {
+   "id": 149,
+   "name": "Genuine Parts",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Genuine Parts Co",
+    "DSI": "GENUINE PARTS COMPANY",
+    "ESGV": "Genuine Parts Co",
+    "SUSA": "GENUINE PARTS COMPANY",
+    "TICRX": "Genuine Parts Co"
+   }
+  },
+  {
+   "id": 153,
+   "name": "Hartford Financial Svc.Gp.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Hartford Insurance Group Inc/The",
+    "DSI": "THE HARTFORD INSURANCE GROUP, INC.",
+    "EFIV": "Hartford Insurance Group Inc/The",
+    "SUSA": "THE HARTFORD INSURANCE GROUP, INC.",
+    "TICRX": "Hartford Insurance Group Inc/The"
+   }
+  },
+  {
+   "id": 156,
+   "name": "Hewlett Packard Enterprise",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Hewlett Packard Enterprise Co",
+    "DSI": "HEWLETT PACKARD ENTERPRISE COMPANY",
+    "ESGV": "Hewlett Packard Enterprise Co",
+    "SUSA": "HEWLETT PACKARD ENTERPRISE COMPANY",
+    "TICRX": "Hewlett Packard Enterprise Co"
+   }
+  },
+  {
+   "id": 162,
+   "name": "Illinois Tool Works",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Illinois Tool Works Inc",
+    "DSEFX": "ILLINOIS TOOL WORKS INC",
+    "DSI": "ILLINOIS TOOL WORKS INC.",
+    "EFIV": "Illinois Tool Works Inc",
+    "ESGV": "Illinois Tool Works Inc"
+   }
+  },
+  {
+   "id": 166,
+   "name": "International Business Machines",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "International Business Machines Corp",
+    "DSEFX": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "DSI": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
+    "SUSA": "INTERNATIONAL BUSINESS MACHINES CORPORATION",
+    "TICRX": "International Business Machines Corp"
+   }
+  },
+  {
+   "id": 170,
+   "name": "Iron Mountain Incorporated",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Iron Mountain Inc",
+    "DSI": "IRON MOUNTAIN INCORPORATED",
+    "EFIV": "Iron Mountain Inc",
+    "ESGV": "Iron Mountain Inc",
+    "SUSA": "IRON MOUNTAIN INCORPORATED"
+   }
+  },
+  {
+   "id": 173,
+   "name": "Johnson Controls International",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Johnson Controls International plc",
+    "DSI": "JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COMPANY",
+    "EFIV": "Johnson Controls International plc",
+    "ESGV": "Johnson Controls International plc",
+    "SUSA": "JOHNSON CONTROLS INTERNATIONAL PUBLIC LIMITED COMPANY"
+   }
+  },
+  {
+   "id": 382,
+   "name": "Kimberly-Clark",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Kimberly-Clark Corp",
+    "DSI": "KIMBERLY-CLARK CORPORATION",
+    "EFIV": "Kimberly-Clark Corp",
+    "ESGV": "Kimberly-Clark Corp",
+    "SUSA": "KIMBERLY-CLARK CORPORATION"
+   }
+  },
+  {
+   "id": 35,
+   "name": "Kraft Heinz",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Kraft Heinz Co/The",
+    "DSI": "THE KRAFT HEINZ COMPANY",
+    "EFIV": "Kraft Heinz Co/The",
+    "ESGV": "Kraft Heinz Co/The",
+    "SUSA": "THE KRAFT HEINZ COMPANY"
+   }
+  },
+  {
+   "id": 179,
+   "name": "Laboratory Corp. of America Holding",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Labcorp Holdings Inc",
+    "DSI": "LABCORP HOLDINGS INC.",
+    "EFIV": "Labcorp Holdings Inc",
+    "ESGV": "Labcorp Holdings Inc",
+    "SUSA": "LABCORP HOLDINGS INC."
+   }
+  },
+  {
+   "id": 514,
+   "name": "MSCI",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "MSCI Inc",
+    "CSXAX": "MSCI Inc",
+    "DSEFX": "MSCI INC",
+    "EFIV": "MSCI Inc",
+    "ESGV": "MSCI Inc"
+   }
+  },
+  {
+   "id": 360,
+   "name": "McCormick & Company",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "McCormick & Co Inc/MD",
+    "DSI": "MCCORMICK & COMPANY, INCORPORATED",
+    "EFIV": "McCormick & Co Inc/MD",
+    "ESGV": "McCormick & Co Inc/MD",
+    "SUSA": "MCCORMICK & COMPANY, INCORPORATED"
+   }
+  },
+  {
+   "id": 190,
+   "name": "MetLife Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "MetLife Inc",
+    "DSI": "METLIFE, INC.",
+    "EFIV": "MetLife Inc",
+    "ESGV": "MetLife Inc",
+    "SUSA": "METLIFE, INC."
+   }
+  },
+  {
+   "id": 193,
+   "name": "Micron Technology",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Micron Technology Inc",
+    "DSEFX": "MICRON TECHNOLOGY INC",
+    "EFIV": "Micron Technology Inc",
+    "ESGV": "Micron Technology Inc",
+    "SUSA": "MICRON TECHNOLOGY, INC."
+   }
+  },
+  {
+   "id": 339,
+   "name": "Mondelez International",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Mondelez International Inc",
+    "DSI": "Mondelez International, Inc.",
+    "EFIV": "Mondelez International Inc",
+    "ESGV": "Mondelez International Inc",
+    "TICRX": "Mondelez International Inc"
+   }
+  },
+  {
+   "id": 516,
+   "name": "NXP Semiconductors",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "DSI": "NXP Semiconductors N.V.",
+    "EFIV": "NXP Semiconductors NV",
+    "ESGV": "NXP Semiconductors NV",
+    "SUSA": "NXP Semiconductors N.V.",
+    "TICRX": "NXP Semiconductors NV"
+   }
+  },
+  {
+   "id": 205,
+   "name": "Nike, Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "NIKE Inc",
+    "CSXAX": "NIKE Inc",
+    "DSI": "NIKE, INC.",
+    "EFIV": "NIKE Inc",
+    "ESGV": "NIKE Inc"
+   }
+  },
+  {
+   "id": 212,
+   "name": "O'Reilly Automotive",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "O'Reilly Automotive Inc",
+    "CSXAX": "O'Reilly Automotive Inc",
+    "DSEFX": "O'REILLY AUTOMOTIVE INC",
+    "ESGV": "O'Reilly Automotive Inc",
+    "SUSA": "O'Reilly Automotive, Inc."
+   }
+  },
+  {
+   "id": 218,
+   "name": "PayPal",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "PayPal Holdings Inc",
+    "DSI": "PAYPAL HOLDINGS, INC.",
+    "EFIV": "PayPal Holdings Inc",
+    "ESGV": "PayPal Holdings Inc",
+    "TICRX": "PayPal Holdings Inc"
+   }
+  },
+  {
+   "id": 217,
+   "name": "Paychex Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Paychex Inc",
+    "DSEFX": "PAYCHEX INC",
+    "DSI": "PAYCHEX, INC.",
+    "ESGV": "Paychex Inc",
+    "TICRX": "Paychex Inc"
+   }
+  },
+  {
+   "id": 219,
+   "name": "Pentair plc",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Pentair PLC",
+    "DSI": "PENTAIR PUBLIC LIMITED COMPANY",
+    "EFIV": "Pentair PLC",
+    "ESGV": "Pentair PLC",
+    "SUSA": "PENTAIR PUBLIC LIMITED COMPANY"
+   }
+  },
+  {
+   "id": 282,
+   "name": "PepsiCo",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "PepsiCo Inc",
+    "DSEFX": "PEPSICO INC",
+    "DSI": "Pepsico, Inc.",
+    "EFIV": "PepsiCo Inc",
+    "ESGV": "PepsiCo Inc"
+   }
+  },
+  {
+   "id": 229,
+   "name": "Quest Diagnostics",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Quest Diagnostics Inc",
+    "DSI": "QUEST DIAGNOSTICS INCORPORATED",
+    "EFIV": "Quest Diagnostics Inc",
+    "ESGV": "Quest Diagnostics Inc",
+    "SUSA": "QUEST DIAGNOSTICS INCORPORATED"
+   }
+  },
+  {
+   "id": 233,
+   "name": "Regions Financial Corp.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Regions Financial Corp",
+    "DSEFX": "REGIONS FINANCIAL CORP",
+    "DSI": "REGIONS FINANCIAL CORPORATION",
+    "EFIV": "Regions Financial Corp",
+    "ESGV": "Regions Financial Corp"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Starbucks",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Starbucks Corp",
+    "DSI": "STARBUCKS CORPORATION",
+    "EFIV": "Starbucks Corp",
+    "ESGV": "Starbucks Corp",
+    "TICRX": "Starbucks Corp"
+   }
+  },
+  {
+   "id": 523,
+   "name": "State Street Corporation",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "State Street Corp",
+    "DSI": "STATE STREET CORPORATION",
+    "EFIV": "State Street Corp",
+    "ESGV": "State Street Corp",
+    "SUSA": "STATE STREET CORPORATION"
+   }
+  },
+  {
+   "id": 250,
+   "name": "Sysco Corp.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Sysco Corp",
+    "DSI": "SYSCO CORPORATION",
+    "EFIV": "Sysco Corp",
+    "ESGV": "Sysco Corp",
+    "SUSA": "SYSCO CORPORATION"
+   }
+  },
+  {
+   "id": 252,
+   "name": "TE Connectivity Ltd.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSIEX": "TE Connectivity PLC",
+    "CSXAX": "TE Connectivity PLC",
+    "DSI": "TE CONNECTIVITY PUBLIC LIMITED COMPANY",
+    "EFIV": "TE Connectivity PLC",
+    "PAXLX": "TE Connectivity plc"
+   }
+  },
+  {
+   "id": 279,
+   "name": "Tesla",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "DSEFX": "TESLA INC",
+    "DSI": "TESLA, INC.",
+    "ESGV": "Tesla Inc",
+    "SUSA": "TESLA, INC.",
+    "TICRX": "Tesla Inc"
+   }
+  },
+  {
+   "id": 264,
+   "name": "Ventas Inc",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Ventas Inc",
+    "DSI": "VENTAS, INC.",
+    "EFIV": "Ventas Inc",
+    "ESGV": "Ventas Inc",
+    "PAXLX": "Ventas, Inc."
+   }
+  },
+  {
+   "id": 528,
+   "name": "Williams-Sonoma, Inc.",
+   "n_funds": 5,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Williams-Sonoma Inc",
+    "DSI": "WILLIAMS-SONOMA, INC.",
+    "EFIV": "Williams-Sonoma Inc",
+    "ESGV": "Williams-Sonoma Inc",
+    "SUSA": "WILLIAMS-SONOMA, INC."
+   }
+  },
+  {
+   "id": 78,
+   "name": "A.O. Smith Corp",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "A O Smith Corp",
+    "DSI": "A. O. SMITH CORPORATION",
+    "EFIV": "A O Smith Corp",
+    "ESGV": "A O Smith Corp"
+   }
+  },
+  {
+   "id": 50,
+   "name": "Abbott Laboratories",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Abbott Laboratories",
+    "DSEFX": "ABBOTT LABORATORIES",
+    "EFIV": "Abbott Laboratories",
+    "ESGV": "Abbott Laboratories"
+   }
+  },
+  {
+   "id": 60,
+   "name": "Akamai Technologies",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Akamai Technologies Inc",
+    "DSI": "AKAMAI TECHNOLOGIES, INC.",
+    "EFIV": "Akamai Technologies Inc",
+    "ESGV": "Akamai Technologies Inc"
+   }
+  },
+  {
+   "id": 64,
+   "name": "Allegion",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Allegion plc",
+    "DSI": "ALLEGION PUBLIC LIMITED COMPANY",
+    "EFIV": "Allegion plc",
+    "ESGV": "Allegion plc"
+   }
+  },
+  {
+   "id": 66,
+   "name": "Allstate Corp",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "DSEFX": "ALLSTATE CORP (THE)",
+    "DSI": "THE ALLSTATE CORPORATION",
+    "EFIV": "Allstate Corp/The",
+    "ESGV": "Allstate Corp/The"
+   }
+  },
+  {
+   "id": 85,
+   "name": "AutoZone Inc",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "AutoZone Inc",
+    "EFIV": "AutoZone Inc",
+    "ESGV": "AutoZone Inc",
+    "PRBLX": "AUTOZONE INC"
+   }
+  },
+  {
+   "id": 87,
+   "name": "Avery Dennison Corp",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Avery Dennison Corp",
+    "DSI": "AVERY DENNISON CORPORATION",
+    "EFIV": "Avery Dennison Corp",
+    "ESGV": "Avery Dennison Corp"
+   }
+  },
+  {
+   "id": 488,
+   "name": "Becton Dickinson",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Becton Dickinson & Co",
+    "DSI": "BECTON, DICKINSON AND COMPANY",
+    "EFIV": "Becton Dickinson & Co",
+    "ESGV": "Becton Dickinson & Co"
+   }
+  },
+  {
+   "id": 91,
+   "name": "Boston Properties",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "BXP Inc",
+    "DSI": "BXP, INC.",
+    "EFIV": "BXP Inc",
+    "ESGV": "BXP Inc"
+   }
+  },
+  {
+   "id": 92,
+   "name": "Boston Scientific",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Boston Scientific Corp",
+    "EFIV": "Boston Scientific Corp",
+    "ESGV": "Boston Scientific Corp",
+    "PAXLX": "Boston Scientific Corp."
+   }
+  },
+  {
+   "id": 460,
+   "name": "Citigroup",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Citigroup Inc",
+    "EFIV": "Citigroup Inc",
+    "ESGV": "Citigroup Inc",
+    "TICRX": "Citigroup Inc"
+   }
+  },
+  {
+   "id": 493,
+   "name": "Cognizant",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Cognizant Technology Solutions Corp",
+    "DSI": "COGNIZANT TECHNOLOGY SOLUTIONS CORPORATION",
+    "EFIV": "Cognizant Technology Solutions Corp",
+    "ESGV": "Cognizant Technology Solutions Corp"
+   }
+  },
+  {
+   "id": 495,
+   "name": "Cooper Companies (The)",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Cooper Cos Inc/The",
+    "DSI": "THE COOPER COMPANIES, INC.",
+    "ESGV": "Cooper Cos Inc/The",
+    "TICRX": "Cooper Cos Inc/The"
+   }
+  },
+  {
+   "id": 110,
+   "name": "Cummins Inc.",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Cummins Inc",
+    "DSI": "CUMMINS INC.",
+    "EFIV": "Cummins Inc",
+    "SUSA": "CUMMINS INC."
+   }
+  },
+  {
+   "id": 37,
+   "name": "Dell",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Dell Technologies Inc",
+    "DSI": "DELL TECHNOLOGIES INC.",
+    "EFIV": "Dell Technologies Inc",
+    "ESGV": "Dell Technologies Inc"
+   }
+  },
+  {
+   "id": 500,
+   "name": "DoorDash",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "DoorDash Inc",
+    "ESGV": "DoorDash Inc",
+    "PAXLX": "DoorDash, Inc.",
+    "PRBLX": "DOORDASH INC - A"
+   }
+  },
+  {
+   "id": 501,
+   "name": "Dover Corporation",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Dover Corp",
+    "DSI": "DOVER CORPORATION",
+    "EFIV": "Dover Corp",
+    "ESGV": "Dover Corp"
+   }
+  },
+  {
+   "id": 122,
+   "name": "Eaton Corporation",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Eaton Corp PLC",
+    "DSI": "EATON CORPORATION PUBLIC LIMITED COMPANY",
+    "EFIV": "Eaton Corp PLC",
+    "TICRX": "Eaton Corp PLC"
+   }
+  },
+  {
+   "id": 316,
+   "name": "Estée Lauder",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Estee Lauder Cos Inc/The",
+    "DSI": "THE ESTEE LAUDER COMPANIES INC.",
+    "EFIV": "Estee Lauder Cos Inc/The",
+    "ESGV": "Estee Lauder Cos Inc/The"
+   }
+  },
+  {
+   "id": 132,
+   "name": "Expeditors",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Expeditors International of Washington Inc",
+    "DSI": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC.",
+    "ESGV": "Expeditors International of Washington Inc",
+    "SUSA": "EXPEDITORS INTERNATIONAL OF WASHINGTON, INC."
+   }
+  },
+  {
+   "id": 503,
+   "name": "FactSet",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "FactSet Research Systems Inc",
+    "DSI": "FACTSET RESEARCH SYSTEMS INC.",
+    "EFIV": "FactSet Research Systems Inc",
+    "ESGV": "FactSet Research Systems Inc"
+   }
+  },
+  {
+   "id": 137,
+   "name": "Fidelity National Information Services",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Fidelity National Information Services Inc",
+    "DSI": "FIDELITY NATIONAL INFORMATION SERVICES, INC.",
+    "EFIV": "Fidelity National Information Services Inc",
+    "ESGV": "Fidelity National Information Services Inc"
+   }
+  },
+  {
+   "id": 143,
+   "name": "Fortive Corp",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Fortive Corp",
+    "DSI": "FORTIVE CORPORATION",
+    "EFIV": "Fortive Corp",
+    "ESGV": "Fortive Corp"
+   }
+  },
+  {
+   "id": 144,
+   "name": "Franklin Resources",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Franklin Templeton Inc",
+    "DSI": "FRANKLIN RESOURCES, INC.",
+    "EFIV": "Franklin Templeton Inc",
+    "ESGV": "Franklin Templeton Inc"
+   }
+  },
+  {
+   "id": 461,
+   "name": "Goldman Sachs",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Goldman Sachs Group Inc/The",
+    "EFIV": "Goldman Sachs Group Inc/The",
+    "ESGV": "Goldman Sachs Group Inc/The",
+    "TICRX": "Goldman Sachs Group Inc/The"
+   }
+  },
+  {
+   "id": 161,
+   "name": "HP Inc.",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "HP Inc",
+    "DSI": "HP INC.",
+    "EFIV": "HP Inc",
+    "ESGV": "HP Inc"
+   }
+  },
+  {
+   "id": 154,
+   "name": "Hasbro Inc.",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Hasbro Inc",
+    "DSI": "Hasbro, Inc.",
+    "EFIV": "Hasbro Inc",
+    "ESGV": "Hasbro Inc"
+   }
+  },
+  {
+   "id": 155,
+   "name": "Henry Schein",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Henry Schein Inc",
+    "DSI": "HENRY SCHEIN, INC.",
+    "EFIV": "Henry Schein Inc",
+    "ESGV": "Henry Schein Inc"
+   }
+  },
+  {
+   "id": 342,
+   "name": "Hormel Foods",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Hormel Foods Corp",
+    "DSI": "HORMEL FOODS CORPORATION",
+    "EFIV": "Hormel Foods Corp",
+    "ESGV": "Hormel Foods Corp"
+   }
+  },
+  {
+   "id": 160,
+   "name": "Host Hotels & Resorts",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Host Hotels & Resorts Inc",
+    "DSI": "HOST HOTELS & RESORTS, INC.",
+    "EFIV": "Host Hotels & Resorts Inc",
+    "ESGV": "Host Hotels & Resorts Inc"
+   }
+  },
+  {
+   "id": 171,
+   "name": "J. B. Hunt Transport Services",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "JB Hunt Transport Services Inc",
+    "DSI": "J. B. HUNT TRANSPORT SERVICES, INC.",
+    "EFIV": "JB Hunt Transport Services Inc",
+    "ESGV": "JB Hunt Transport Services Inc"
+   }
+  },
+  {
+   "id": 341,
+   "name": "J.M. Smucker",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "J M Smucker Co/The",
+    "DSI": "THE J. M. SMUCKER COMPANY",
+    "EFIV": "J M Smucker Co/The",
+    "ESGV": "J M Smucker Co/The"
+   }
+  },
+  {
+   "id": 7,
+   "name": "JPMorgan Chase",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "JPMorgan Chase & Co",
+    "DSEFX": "JP MORGAN CHASE & COMPANY",
+    "ESGV": "JPMorgan Chase & Co",
+    "TICRX": "JPMorgan Chase & Co"
+   }
+  },
+  {
+   "id": 29,
+   "name": "Kroger",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Kroger Co/The",
+    "DSI": "THE KROGER CO.",
+    "EFIV": "Kroger Co/The",
+    "ESGV": "Kroger Co/The"
+   }
+  },
+  {
+   "id": 511,
+   "name": "Lumentum",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Lumentum Holdings Inc",
+    "EFIV": "Lumentum Holdings Inc",
+    "ESGV": "Lumentum Holdings Inc",
+    "SUSA": "LUMENTUM HOLDINGS INC."
+   }
+  },
+  {
+   "id": 2,
+   "name": "McDonald's",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "DSI": "MCDONALD'S CORPORATION",
+    "EFIV": "McDonald's Corp",
+    "ESGV": "McDonald's Corp",
+    "TICRX": "McDonald's Corp"
+   }
+  },
+  {
+   "id": 513,
+   "name": "Monolithic Power Systems",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "BIAWX": "Monolithic Power Systems Inc",
+    "CSXAX": "Monolithic Power Systems Inc",
+    "DSEFX": "MONOLITHIC POWER SYSTEMS INC",
+    "ESGV": "Monolithic Power Systems Inc"
+   }
+  },
+  {
+   "id": 38,
+   "name": "Motorola Solutions",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Motorola Solutions Inc",
+    "DSI": "MOTOROLA SOLUTIONS, INC.",
+    "EFIV": "Motorola Solutions Inc",
+    "ESGV": "Motorola Solutions Inc"
+   }
+  },
+  {
+   "id": 517,
+   "name": "ON Semiconductor",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "ON Semiconductor Corp",
+    "DSI": "ON SEMICONDUCTOR CORPORATION",
+    "EFIV": "ON Semiconductor Corp",
+    "ESGV": "ON Semiconductor Corp"
+   }
+  },
+  {
+   "id": 213,
+   "name": "Omnicom Group",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Omnicom Group Inc",
+    "DSEFX": "OMNICOM GROUP INC",
+    "EFIV": "Omnicom Group Inc",
+    "ESGV": "Omnicom Group Inc"
+   }
+  },
+  {
+   "id": 519,
+   "name": "PPG Industries",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "PPG Industries Inc",
+    "DSI": "PPG INDUSTRIES, INC.",
+    "EFIV": "PPG Industries Inc",
+    "SUSA": "PPG INDUSTRIES, INC."
+   }
+  },
+  {
+   "id": 215,
+   "name": "Paccar",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "PACCAR Inc",
+    "DSI": "PACCAR INC",
+    "EFIV": "PACCAR Inc",
+    "ESGV": "PACCAR Inc"
+   }
+  },
+  {
+   "id": 220,
+   "name": "Pfizer Inc.",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Pfizer Inc",
+    "DSEFX": "PFIZER INC",
+    "EFIV": "Pfizer Inc",
+    "ESGV": "Pfizer Inc"
+   }
+  },
+  {
+   "id": 228,
+   "name": "Qualcomm",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "QUALCOMM Inc",
+    "EFIV": "QUALCOMM Inc",
+    "ESGV": "QUALCOMM Inc",
+    "SUSA": "QUALCOMM INCORPORATED"
+   }
+  },
+  {
+   "id": 520,
+   "name": "Rockwell Automation",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Rockwell Automation Inc",
+    "DSI": "ROCKWELL AUTOMATION, INC.",
+    "EFIV": "Rockwell Automation Inc",
+    "TICRX": "Rockwell Automation Inc"
+   }
+  },
+  {
+   "id": 521,
+   "name": "Royal Caribbean Group",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "DSI": "ROYAL CARIBBEAN CRUISES LTD.",
+    "EFIV": "Royal Caribbean Cruises Ltd",
+    "ESGV": "Royal Caribbean Cruises Ltd",
+    "SUSA": "ROYAL CARIBBEAN CRUISES LTD."
+   }
+  },
+  {
+   "id": 238,
+   "name": "SBA Communications",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "SBA Communications Corp",
+    "DSI": "SBA COMMUNICATIONS CORPORATION",
+    "EFIV": "SBA Communications Corp",
+    "ESGV": "SBA Communications Corp"
+   }
+  },
+  {
+   "id": 241,
+   "name": "Simon Property Group Inc",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Simon Property Group Inc",
+    "DSEFX": "SIMON PROPERTY GROUP INC",
+    "DSI": "SIMON PROPERTY GROUP, INC.",
+    "ESGV": "Simon Property Group Inc"
+   }
+  },
+  {
+   "id": 244,
+   "name": "Snap-on",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Snap-on Inc",
+    "DSEFX": "SNAP-ON INC",
+    "DSI": "SNAP-ON INCORPORATED",
+    "ESGV": "Snap-on Inc"
+   }
+  },
+  {
+   "id": 522,
+   "name": "Stanley Black & Decker",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Stanley Black & Decker Inc",
+    "DSI": "STANLEY BLACK & DECKER, INC.",
+    "EFIV": "Stanley Black & Decker Inc",
+    "ESGV": "Stanley Black & Decker Inc"
+   }
+  },
+  {
+   "id": 251,
+   "name": "T. Rowe Price Group",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "T Rowe Price Group Inc",
+    "DSI": "T. ROWE PRICE GROUP, INC.",
+    "EFIV": "T Rowe Price Group Inc",
+    "ESGV": "T Rowe Price Group Inc"
+   }
+  },
+  {
+   "id": 199,
+   "name": "The Mosaic Company",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Mosaic Co/The",
+    "DSI": "THE MOSAIC COMPANY",
+    "EFIV": "Mosaic Co/The",
+    "ESGV": "Mosaic Co/The"
+   }
+  },
+  {
+   "id": 257,
+   "name": "Tractor Supply Company",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Tractor Supply Co",
+    "DSI": "TRACTOR SUPPLY COMPANY",
+    "EFIV": "Tractor Supply Co",
+    "SUSA": "TRACTOR SUPPLY COMPANY"
+   }
+  },
+  {
+   "id": 527,
+   "name": "Wabtec",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Westinghouse Air Brake Technologies Corp",
+    "DSEFX": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
+    "DSI": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORPORATION",
+    "EFIV": "Westinghouse Air Brake Technologies Corp"
+   }
+  },
+  {
+   "id": 269,
+   "name": "Waste Management Inc.",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Waste Management Inc",
+    "EFIV": "Waste Management Inc",
+    "ESGV": "Waste Management Inc",
+    "PRBLX": "WASTE MANAGEMENT INC"
+   }
+  },
+  {
+   "id": 530,
+   "name": "Yum! Brands",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Yum! Brands Inc",
+    "DSEFX": "YUM! BRANDS INC",
+    "EFIV": "Yum! Brands Inc",
+    "ESGV": "Yum! Brands Inc"
+   }
+  },
+  {
+   "id": 278,
+   "name": "Zimmer Biomet",
+   "n_funds": 4,
+   "grade": "B",
+   "held_as": {
+    "CSXAX": "Zimmer Biomet Holdings Inc",
+    "DSI": "ZIMMER BIOMET HOLDINGS, INC.",
+    "EFIV": "Zimmer Biomet Holdings Inc",
+    "ESGV": "Zimmer Biomet Holdings Inc"
+   }
+  }
+ ]
+}
