@@ -42,7 +42,7 @@ class BrandMappingSerializer(serializers.ModelSerializer):
     class Meta:
         model = BrandMapping
         fields = ['brand_name', 'company_name', 'company_ticker',
-                  'source', 'confidence']
+                  'source', 'confidence', 'role']
 
 
 def compute_overall_grade_server(company):

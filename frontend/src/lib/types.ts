@@ -107,4 +107,5 @@ export interface BrandMapping {
     company_ticker: string;
     source: string;
     confidence: number;
+    role?: string | null;
 }
