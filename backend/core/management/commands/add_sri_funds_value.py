@@ -10,17 +10,19 @@ from core.models import Claim, Company, Value, ScoringRule, CompanyValueSnapshot
 
 
 VALUE_SLUG = 'sri_fund_holdings'
-DATA_FILE = Path(settings.BASE_DIR).parent / 'data' / 'sri_us_funds_2026q3.json'
-N_FUNDS = 11
-OBSERVED = date(2026, 12, 11)
+DATA_FILE = Path(settings.BASE_DIR).parent / 'data' / 'sri_funds_us_eu_2026.json'
+N_US, N_EU = 11, 19
+OBSERVED = {'US': date(2026, 12, 11), 'EU': date(2026, 12, 14)}
 
-# Scale approved by Alice Tepper Marlin (email of 2026-12-12): held by 7+ of the 11 funds = A,
-# 4-6 = B, fewer = no snapshot (not being held is not a negative: funds also screen on stock price).
+# Scale per Alice Tepper Marlin (email of 2026-12-15: about equal numbers of A and B): held by 6+ of
+# the 11 US funds or 4+ of the 19 European funds = A; 4-5 of the 11 US funds = B; fewer = no snapshot
+# (not being held is not a negative: funds also screen on financial criteria). 85 A / 100 B.
+# European funds hold far fewer companies (about 35-55 each), hence the lower European count.
 GRADES = {'A': 1.0, 'B': 0.6}
 
 
 class Command(BaseCommand):
-    help = "Add the 'Held by SRI funds' value from SEC N-PORT holdings of 11 US socially responsible funds"
+    help = "Add the 'Held by SRI funds' value from the holdings of 11 US and 19 European socially responsible funds"
 
     def add_arguments(self, parser):
         parser.add_argument('--dry-run', action='store_true', help='Show what would change, then roll back')
@@ -35,9 +37,12 @@ class Command(BaseCommand):
             defaults={
                 'name': 'Held by SRI funds',
                 'description': (
-                    "How many of 11 US socially responsible (SRI/ESG) mutual funds and ETFs hold the "
-                    "company, from their official SEC Form N-PORT holdings filings (July-September 2026). "
-                    "Held by 7 or more = A, 4 to 6 = B. Funds: " + ', '.join(f['name'] for f in funds.values())
+                    "How many socially responsible (SRI/ESG) funds hold the company: 11 US mutual funds and "
+                    "ETFs (official SEC Form N-PORT filings, July-September 2026) and 19 European funds from the "
+                    "UK, France and the Netherlands (official holdings reports, 2024-2026). Held by 6 or more of "
+                    "the 11 US funds, or 4 or more of the 19 European funds = A; 4 to 5 of the US funds = B. "
+                    "US funds: " + ', '.join(f['name'] for f in funds.values() if f['region'] == 'US')
+                    + ". European funds: " + ', '.join(f['name'] for f in funds.values() if f['region'] == 'EU')
                     + ". Funds also screen on financial criteria, so not being held is not counted against a company."
                 ),
                 'value_type': 'label',
@@ -54,10 +59,10 @@ class Command(BaseCommand):
 
         ScoringRule.objects.update_or_create(
             value=value,
-            version=1,
+            version=2,
             defaults={'config': {
                 'type': 'label',
-                'note': 'Count of 11 US SRI funds holding the company (SEC N-PORT, Jul-Sep 2026): 7+ = A, 4-6 = B',
+                'note': 'SRI funds holding the company: 6+ of 11 US funds (SEC N-PORT, Jul-Sep 2026) or 4+ of 19 European funds = A; 4-5 of 11 US = B',
                 'mapping': {g: {'grade': g, 'score': s} for g, s in GRADES.items()},
             }},
         )
@@ -73,7 +78,8 @@ class Command(BaseCommand):
             claim_uris = []
             for ticker, held_as in sorted(entry['held_as'].items()):
                 fund = funds[ticker]
-                uri = f"urn:alonovo:sri_fund:{ticker}:2026q3:{company.id}"
+                period = '2026q3' if fund['region'] == 'US' else fund['as_of']
+                uri = f"urn:alonovo:sri_fund:{ticker}:{period}:{company.id}"
                 claim_uris.append(uri)
                 if Claim.objects.filter(uri=uri).exists():
                     continue
@@ -82,18 +88,22 @@ class Command(BaseCommand):
                     subject=company.uri,
                     claim_type='sri_fund_holding',
                     statement=(f"{fund['name']} ({ticker}) held {company.name} (listed as \"{held_as}\") "
-                               f"as of {fund['as_of']}, per its SEC Form N-PORT filing."),
+                               f"as of {fund['as_of']}, per its SEC Form N-PORT filing."
+                               if fund['region'] == 'US' else
+                               f"{fund['name']} ({fund['manager']}, {fund['country']}) held {company.name} "
+                               f"(listed as \"{held_as}\") as of {fund['as_of']}, per {fund['source_kind']}."),
                     label='held_by_sri_fund',
-                    source_uri=fund['filing'],
+                    source_uri=fund['source'],
                     effective_date=date.fromisoformat(fund['as_of']),
-                    date_observed=OBSERVED,
+                    date_observed=OBSERVED[fund['region']],
                     how_known='research',
                     author='alonovo-system',
                 )
                 counts['claims'] += 1
 
             grade = entry['grade']
-            n = entry['n_funds']
+            n_us, n_eu = entry['n_us'], entry['n_eu']
+            parts = ([f'{n_us} of {N_US} US'] if n_us else []) + ([f'{n_eu} of {N_EU} European'] if n_eu else [])
             CompanyValueSnapshot.objects.update_or_create(
                 company=company,
                 value=value,
@@ -103,9 +113,9 @@ class Command(BaseCommand):
                     'claim_uris': claim_uris,
                     'highlight_on_card': grade == 'A',
                     'highlight_priority': 40,
-                    'display_text': f'Held by {n} of {N_FUNDS} SRI funds',
+                    'display_text': 'Held by ' + ' and '.join(parts) + ' SRI funds',
                     'display_icon': 'award',
-                    'scoring_rule_version': 1,
+                    'scoring_rule_version': 2,
                 },
             )
             counts[grade] += 1
