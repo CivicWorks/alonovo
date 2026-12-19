@@ -31,6 +31,100 @@ B_CORPS = [
         'statement': 'Carhartt, Inc. is a Certified B Corporation (certified since April 2026, overall B Impact Score 81.2).',
         'effective_date': date(2026, 4, 1),
     },
+    # Added 2026-12-19 (Alice Tepper Marlin, email of 2026-12-15: certified B Corps = A).
+    # Matched by company id. Parents with only a certified subsidiary (e.g. Unilever/Seventh
+    # Generation) are not graded here; the subsidiary brand is.
+    {
+        'id': 30,
+        'company': 'Danone',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/danone-group/',
+        'statement': 'Danone Group (Danone SA) is a Certified B Corporation at group level since October 2025 (overall B Impact score 95.1, covering about 95% of sales). Danone USA, PBC has been certified since April 2018.',
+        'effective_date': date(2025, 10, 1),
+    },
+    {
+        'id': 296,
+        'company': 'Seventh Generation',
+        'source_uri': 'https://bcorporation.net/directory/seventh-generation',
+        'statement': 'Seventh Generation is a Certified B Corporation (certified since May 2007; score 100.6; Unilever subsidiary).',
+        'effective_date': date(2007, 5, 1),
+    },
+    {
+        'id': 299,
+        'company': "Tom's of Maine",
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/toms-of-maine/',
+        'statement': "Tom's of Maine is a Certified B Corporation (certified since Mar 2019; 2023 score 87.6; Colgate-Palmolive subsidiary).",
+        'effective_date': date(2019, 3, 1),
+    },
+    {
+        'id': 372,
+        'company': 'Stonyfield Farm',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/stonyfield-farm/',
+        'statement': 'Lactalis US Yogurt, Inc. d/b/a Stonyfield Farm, Inc. is a Certified B Corporation (certified since Dec 2016; score 97.3; Lactalis subsidiary).',
+        'effective_date': date(2016, 12, 1),
+    },
+    {
+        'id': 439,
+        'company': 'Horizon Organic',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/horizon-organic/',
+        'statement': 'Horizon Organic Dairy, LLC is a Certified B Corporation (certified Aug 2024 (independent cert after Danone sold it to Platinum Equity); score 95.5; now d/b/a Horizon Family Brands).',
+        'effective_date': date(2024, 8, 1),
+    },
+    {
+        'id': 355,
+        'company': 'Tillamook',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/tillamook-county-creamery-association/',
+        'statement': 'Tillamook County Creamery Association is a Certified B Corporation (certified since Oct 2020; score 94.1).',
+        'effective_date': date(2020, 10, 1),
+    },
+    {
+        'id': 447,
+        'company': 'Cabot Creamery',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/cabot-creamery-co-operative/',
+        'statement': 'Cabot Creamery Cooperative is a Certified B Corporation (certified since Aug 2012; score 85.6 (Agri-Mark co-op brand)).',
+        'effective_date': date(2012, 8, 1),
+    },
+    {
+        'id': 395,
+        'company': 'Vital Farms',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/vital-farms/',
+        'statement': 'Vital Farms Inc. is a Certified B Corporation (certified since Dec 2015; score 98.6).',
+        'effective_date': date(2015, 12, 1),
+    },
+    {
+        'id': 410,
+        'company': 'Vita Coco',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/the-vita-coco-company/',
+        'statement': 'The Vita Coco Company is a Certified B Corporation (certified since Dec 2021; score 100.9).',
+        'effective_date': date(2021, 12, 1),
+    },
+    {
+        'id': 441,
+        'company': "Nellie's Free Range",
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/pete-gerrys-organics-llc/',
+        'statement': "Pete and Gerry's Organics, LLC is a Certified B Corporation (Nellie's Free Range is a Pete and Gerry's brand; certified since May 2013; score 90.4).",
+        'effective_date': date(2013, 5, 1),
+    },
+    {
+        'id': 438,
+        'company': 'Alter Eco',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/alter-eco/',
+        'statement': 'Alter Eco LLC is a Certified B Corporation (certified since Jan 2009; score 157.1).',
+        'effective_date': date(2009, 1, 1),
+    },
+    {
+        'id': 404,
+        'company': "Amy's Kitchen",
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/amys-kitchen/',
+        'statement': "Amy's Kitchen is a Certified B Corporation (certified since Sep 2020; score 107.5).",
+        'effective_date': date(2020, 9, 1),
+    },
+    {
+        'id': 407,
+        'company': 'Chosen Foods',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/chosen-foods/',
+        'statement': 'Chosen Foods is a Certified B Corporation (certified since Apr 2024; score 80.5).',
+        'effective_date': date(2024, 4, 1),
+    },
 ]
 
 
@@ -71,7 +165,10 @@ class Command(BaseCommand):
         self.stdout.write(f"ScoringRule v1 {'created' if created else 'updated'}")
 
         for entry in B_CORPS:
-            matches = list(Company.objects.filter(name=entry['company']))
+            if 'id' in entry:
+                matches = list(Company.objects.filter(id=entry['id'], name=entry['company']))
+            else:
+                matches = list(Company.objects.filter(name=entry['company']))
             if len(matches) != 1:
                 self.stdout.write(self.style.WARNING(
                     f"  Skipping {entry['company']}: {len(matches)} companies with that name"))
@@ -88,7 +185,7 @@ class Command(BaseCommand):
                     label='b_corp_certified',
                     source_uri=entry['source_uri'],
                     effective_date=entry['effective_date'],
-                    date_observed=date(2026, 11, 11),
+                    date_observed=entry.get('date_observed', date(2026, 11, 11) if 'id' not in entry else date(2026, 12, 19)),
                     how_known='research',
                     author='alonovo-system',
                 )
