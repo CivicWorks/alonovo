@@ -249,6 +249,53 @@
             .sort((a, b) => b.s - a.s)
         : []);
 
+    // Brands first (Dec 18 meeting): the first page leads with brand names, and each company card lists its brands
+    const brandsByCompany = $derived.by(() => {
+        const m = new Map<string, string[]>();
+        for (const b of brands) {
+            const list = m.get(b.company_name) || [];
+            if (!list.includes(b.brand_name)) list.push(b.brand_name);
+            m.set(b.company_name, list);
+        }
+        for (const list of m.values()) list.sort((a, b) => a.localeCompare(b));
+        return m;
+    });
+    const CARD_BRANDS = 5;
+
+    // "Check a brand": brands grouped by their owner's grade letter, one brand per company first,
+    // brands that have products on the site first (they are the best-known ones)
+    const SHOWCASE_PER_GRADE = 12;
+    const SHOWCASE_LETTERS = ['A', 'B', 'C', 'D', 'F'];
+    type ShowcaseBrand = { brand: string; owner: string; href: string | undefined; grade: string };
+    const brandShowcase = $derived.by(() => {
+        const withProducts = new Set(products.map(p => p.brand_name));
+        const candidates: ShowcaseBrand[] = [];
+        for (const [brand, owners] of ownersByBrand) {
+            if (owners.length !== 1 || owners[0].name.toLowerCase() === brand.toLowerCase()) continue;
+            const grade = brandGrade(brand);
+            if (grade) candidates.push({ brand, owner: owners[0].name, href: owners[0].href, grade });
+        }
+        candidates.sort((a, b) =>
+            Number(withProducts.has(b.brand)) - Number(withProducts.has(a.brand)) ||
+            fineRank(b.grade) - fineRank(a.grade) ||
+            a.brand.localeCompare(b.brand));
+        return SHOWCASE_LETTERS.map(letter => {
+            const pool = candidates.filter(c => c.grade.startsWith(letter));
+            const picked: ShowcaseBrand[] = [];
+            const owners = new Set<string>();
+            for (const pass of [0, 1, 2]) {
+                for (const c of pool) {
+                    if (picked.length >= SHOWCASE_PER_GRADE) break;
+                    if (picked.includes(c) || (pass === 0 && owners.has(c.owner))) continue;
+                    if (pass === 1 && picked.filter(x => x.owner === c.owner).length >= 2) continue;
+                    picked.push(c); owners.add(c.owner);
+                }
+            }
+            return { letter, total: pool.length, brands: picked };
+        }).filter(r => r.brands.length);
+    });
+    const brandCount = $derived(new Set(brands.map(b => b.brand_name)).size);
+
     const hasActiveFilters = $derived(!!search || !!sectorFilter || !!gradeFilter || !!valueFilter);
 </script>
 
@@ -397,6 +444,27 @@
             </section>
         {/if}
 
+        {#if !hasActiveFilters && brandShowcase.length}
+            <section class="brand-showcase">
+                <h2 class="section-heading">Check a brand</h2>
+                <p class="showcase-sub">Every brand gets its owner's grade. Type any brand in the search box, or
+                    <a href="{base}/brands">see all {brandCount.toLocaleString()} brands A to Z &rarr;</a></p>
+                {#each brandShowcase as row}
+                    <div class="showcase-row">
+                        <span class="grade-badge showcase-letter {getGradeClass(row.letter)}">{row.letter}</span>
+                        <ul class="showcase-brands">
+                            {#each row.brands as b}
+                                <li><a class="brand-chip" href={b.href} title="{b.brand} is owned by {b.owner}: {b.grade}">
+                                    <span class="chip-brand">{b.brand}</span>
+                                    <span class="chip-owner">{b.owner}</span>
+                                </a></li>
+                            {/each}
+                        </ul>
+                    </div>
+                {/each}
+            </section>
+        {/if}
+
         {#if !hasActiveFilters}
             {@const featuredList = filtered.filter(c => isFeatured(c))}
             {@const restList = filtered.filter(c => !isFeatured(c))}
@@ -428,6 +496,9 @@
                                     {/if}
                                 </div>
                             </div>
+                            {#if (brandsByCompany.get(company.name) || []).length}
+                                <div class="card-brands"><span class="card-brands-label">Brands:</span> {(brandsByCompany.get(company.name) || []).slice(0, CARD_BRANDS).join(', ')}{#if (brandsByCompany.get(company.name) || []).length > CARD_BRANDS}<span class="card-brands-more">{' '}+{(brandsByCompany.get(company.name) || []).length - CARD_BRANDS} more</span>{/if}</div>
+                            {/if}
                             {#if highlighted}
                                 <div class="card-highlight">
                                     <span class="highlight-label">{highlighted.value_name}:</span>
@@ -494,6 +565,9 @@
                                 {/if}
                             </div>
                         </div>
+                        {#if (brandsByCompany.get(company.name) || []).length}
+                            <div class="card-brands"><span class="card-brands-label">Brands:</span> {(brandsByCompany.get(company.name) || []).slice(0, CARD_BRANDS).join(', ')}{#if (brandsByCompany.get(company.name) || []).length > CARD_BRANDS}<span class="card-brands-more">{' '}+{(brandsByCompany.get(company.name) || []).length - CARD_BRANDS} more</span>{/if}</div>
+                        {/if}
                         {#if highlighted}
                             <div class="card-highlight">
                                 <span class="highlight-label">{highlighted.value_name}:</span>
@@ -558,6 +632,9 @@
                                 {/if}
                             </div>
                         </div>
+                        {#if (brandsByCompany.get(company.name) || []).length}
+                            <div class="card-brands"><span class="card-brands-label">Brands:</span> {(brandsByCompany.get(company.name) || []).slice(0, CARD_BRANDS).join(', ')}{#if (brandsByCompany.get(company.name) || []).length > CARD_BRANDS}<span class="card-brands-more">{' '}+{(brandsByCompany.get(company.name) || []).length - CARD_BRANDS} more</span>{/if}</div>
+                        {/if}
                         {#if highlighted}
                             <div class="card-highlight">
                                 <span class="highlight-label">{highlighted.value_name}:</span>
@@ -660,4 +737,17 @@
     .match-owner { font-size: 0.85rem; color: var(--text-muted); }
     .match-grade { font-size: 1rem; min-width: 44px; flex-shrink: 0; }
     .match-ungraded { font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0; }
+    .brand-showcase { margin-bottom: 2rem; }
+    .showcase-sub { margin: -0.25rem 0 1rem; opacity: 0.8; }
+    .showcase-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .showcase-letter { flex: 0 0 auto; min-width: 2.5rem; width: 2.5rem; text-align: center; }
+    .showcase-sub a { color: var(--color-brand-500); }
+    .showcase-brands { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .brand-chip { display: flex; flex-direction: column; padding: 0.35rem 0.7rem; border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 0.5rem; text-decoration: none; color: inherit; line-height: 1.2; }
+    .brand-chip:hover { border-color: var(--color-brand-500); }
+    .chip-brand { font-weight: 600; }
+    .chip-owner { font-size: 0.75rem; opacity: 0.65; }
+    .card-brands { font-size: 0.85rem; margin: 0.4rem 0; }
+    .card-brands-label { font-weight: 600; }
+    .card-brands-more { opacity: 0.65; }
 </style>
