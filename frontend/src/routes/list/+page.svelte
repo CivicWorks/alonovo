@@ -86,10 +86,20 @@
     .constituents { width: 100%; border-collapse: collapse; }
     .constituents th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; padding: 0.4rem 0.6rem; }
     .constituents td { padding: 0.45rem 0.6rem; border-top: 1px solid rgba(148, 163, 184, 0.2); }
+    .back-btn, .constituents a { color: var(--accent); }
     .constituents a { text-decoration: none; }
     .constituents a:hover { text-decoration: underline; }
     .methodology { margin-top: 2.5rem; }
     .methodology ul { padding-left: 1.2rem; }
     .methodology li { margin: 0.4rem 0; }
     .error { color: #ef4444; }
+    /* Phones: drop the ticker column so the grade stays on screen */
+    @media (max-width: 600px) {
+        .constituents th, .constituents td { padding-left: 0.35rem; padding-right: 0.35rem; }
+        .constituents th:nth-child(2), .constituents td:nth-child(2) { display: none; }
+    }
+    @media (max-width: 360px) {
+        .constituents { font-size: 0.85rem; }
+        .constituents th { font-size: 0.7rem; }
+    }
 </style>
