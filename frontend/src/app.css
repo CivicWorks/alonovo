@@ -363,6 +363,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .filters input,
 .filters select {
+  box-sizing: border-box;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--border-color);
   border-radius: 0.25rem;

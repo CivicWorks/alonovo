@@ -94,9 +94,10 @@
     .brands-page { max-width: 900px; margin: 0 auto; padding: 1rem 0 3rem; }
     .subtitle { color: var(--muted, #94a3b8); max-width: 42rem; }
     .country-note { border-left: 3px solid #f59e0b; padding: 0.6rem 0.9rem; background: rgba(245, 158, 11, 0.08); max-width: 46rem; }
-    .filter { width: 100%; max-width: 24rem; padding: 0.5rem 0.7rem; margin-top: 1rem; }
+    .filter { box-sizing: border-box; width: 100%; max-width: 24rem; padding: 0.5rem 0.7rem; margin-top: 1rem; }
     .count { margin: 1rem 0 0.5rem; }
     .letters { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.75rem; }
+    .back-btn, .letters a, .brand-table a { color: var(--accent); }
     .letters a { text-decoration: none; font-weight: 600; }
     .brand-table { width: 100%; border-collapse: collapse; }
     .brand-table th { text-align: left; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; padding: 0.4rem 0.6rem; }

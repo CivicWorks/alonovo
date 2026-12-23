@@ -145,7 +145,7 @@ PRODUCTS = [
     ("Sargento Shredded Cheese", "Sargento", "Sargento", "dairy", 4.49),
     ("Tillamook Cheddar", "Tillamook", "Tillamook", "dairy", 5.99),
     ("Land O'Lakes Butter", "Land O'Lakes", "Land O'Lakes", "dairy", 5.49),
-    ("Horizon Organic Milk", "Horizon", "Danone", "dairy", 6.49),
+    ("Horizon Organic Milk", "Horizon", "Horizon Organic", "dairy", 6.49),
     ("Organic Valley Milk", "Organic Valley", "Organic Valley", "dairy", 6.99),
     ("Eggland's Best Eggs 12ct", "Eggland's Best", "Eggland's Best", "dairy", 4.49),
     ("Vital Farms Pasture-Raised Eggs", "Vital Farms", "Vital Farms", "dairy", 7.99),
