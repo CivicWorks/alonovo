@@ -125,6 +125,21 @@ B_CORPS = [
         'statement': 'Chosen Foods is a Certified B Corporation (certified since Apr 2024; score 80.5).',
         'effective_date': date(2024, 4, 1),
     },
+    # Added 2026-12-23 (Alice's list of 2026-12-21). The companies are created by add_green_america_value.
+    {
+        'company': 'Avocado Green Mattress',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/avocado-green-brands/',
+        'statement': 'Avocado Green Brands is a Certified B Corporation (certified since May 2024; score 113.9).',
+        'effective_date': date(2024, 5, 1),
+        'date_observed': date(2026, 12, 23),
+    },
+    {
+        'company': 'Numi Organic Tea',
+        'source_uri': 'https://www.bcorporation.net/en-us/find-a-b-corp/company/numi-organic-tea/',
+        'statement': 'Numi is a Certified B Corporation (certified since December 2007; score 120.3).',
+        'effective_date': date(2007, 12, 1),
+        'date_observed': date(2026, 12, 23),
+    },
 ]
 
 
