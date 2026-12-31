@@ -1,0 +1,18 @@
+[Unit]
+Description=Alonovo Frontend (SvelteKit)
+After=network.target
+
+[Service]
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/alonovo/frontend
+Restart=always
+RestartSec=5
+
+ExecStart=/usr/bin/npm run preview -- --host 127.0.0.1 --port 3020
+
+MemoryMax=512M
+CPUQuota=100%
+
+[Install]
+WantedBy=multi-user.target

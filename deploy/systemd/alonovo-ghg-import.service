@@ -1,0 +1,11 @@
+[Unit]
+Description=Alonovo GHG (NZDPU) data import
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+WorkingDirectory=/opt/alonovo/backend
+ExecStart=/opt/alonovo/backend/.venv/bin/python manage.py import_ghg_data

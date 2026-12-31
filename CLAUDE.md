@@ -263,8 +263,8 @@ Checked 2026-11-11. Files, `backend/.env` and backups are owned by the `deploy` 
 | Backend | systemd `alonovo-backend` (gunicorn, 127.0.0.1:8020, `backend/.venv`) |
 | Frontend | static build in `frontend/build/`. systemd `alonovo-frontend` runs `vite preview` on 127.0.0.1:3020, which nginx does not use |
 | Shop site | nginx site `shoppingforabetter.world` serves a checkout of https://github.com/CivicWorks/alonovo-shop at `/opt/alonovo-shop/design` (plain files); `/api/` → 127.0.0.1:8020 |
-| Server config in git | `deploy/nginx/*.conf` (copies of both nginx sites) and `deploy/crontab` (the `deploy` user's crontab). Change the live file and the copy together. |
-| Scheduled imports | `deploy/crontab`: `refresh_deals` daily (needs `BESTBUY_API_KEY`, not set), `import_ice_awards` weekly; logs in `/opt/alonovo/logs/` |
+| Server config in git | `deploy/nginx/*.conf` (both nginx sites), `deploy/systemd/` (backend, frontend, GHG import timer) and `deploy/crontab` (the `deploy` user's crontab). Change the live file and the copy together. |
+| Scheduled imports | `import_ghg_data` monthly (systemd timer `alonovo-ghg-import`), `import_ice_awards` weekly and `refresh_deals` daily (crontab; `refresh_deals` needs `BESTBUY_API_KEY`, not set). Every other source is a one-time import. Logs in `/opt/alonovo/logs/` |
 | Backups | `/opt/alonovo/backups_manual/` (not in git) |
 | `.env` | read by systemd (`EnvironmentFile`) only when `alonovo-backend` starts; a HUP reload does not pick up `.env` changes |
 
