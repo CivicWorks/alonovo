@@ -2,7 +2,8 @@ from django.contrib import admin
 
 admin.site.site_header = 'Alonovo Administration'
 admin.site.site_title = 'Alonovo Administration'
-from .models import (Claim, Company, CompanyScore, CompanyBadge, CompanyVote, Value, ScoringRule,
+from .models import (
+    ProductCategory,Claim, Company, CompanyScore, CompanyBadge, CompanyVote, Value, ScoringRule,
                      CompanyValueSnapshot, UserValueWeight, BrandMapping, BarcodeCache,
                      Product, UnmatchedProduct)
 
@@ -297,3 +298,11 @@ class UnmatchedProductAdmin(admin.ModelAdmin):
         """Mark selected items as reviewed."""
         queryset.update(reviewed=True)
     mark_as_reviewed.short_description = "Mark selected as reviewed"
+
+
+@admin.register(ProductCategory)
+class ProductCategoryAdmin(admin.ModelAdmin):
+    list_display = ['path', 'id', 'source']
+    list_filter = ['source', 'depth']
+    search_fields = ['name', 'path']
+    autocomplete_fields = ['parent']

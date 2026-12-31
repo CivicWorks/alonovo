@@ -298,6 +298,27 @@ class BarcodeCache(models.Model):
         return f"{self.barcode}: {self.product_name}"
 
 
+class ProductCategory(models.Model):
+    """A category in the product taxonomy: Google's product taxonomy (id = Google's id), plus our own subcategories
+    where Google's are too coarse (id from OWN_ID_START, source 'alonovo'), e.g. Chocolate under Candy & Chocolate.
+    Loaded by import_product_taxonomy."""
+    OWN_ID_START = 1_000_000
+
+    id = models.IntegerField(primary_key=True)
+    name = models.CharField(max_length=200)
+    path = models.CharField(max_length=600, unique=True, help_text='Full path, e.g. Apparel & Accessories > Clothing > Underwear & Socks > Bras')
+    parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.CASCADE, related_name='children')
+    depth = models.IntegerField(default=1)
+    source = models.CharField(max_length=50, default='google_product_taxonomy')
+
+    class Meta:
+        ordering = ['path']
+        verbose_name_plural = 'product categories'
+
+    def __str__(self):
+        return self.path
+
+
 class Product(models.Model):
     """A consumer product available on store shelves.
 
@@ -311,6 +332,8 @@ class Product(models.Model):
         related_name='products')
     category = models.CharField(max_length=100, db_index=True,
         help_text="Product category for swap suggestions, e.g. cereal, water, chicken")
+    taxonomy = models.ForeignKey(ProductCategory, null=True, blank=True, on_delete=models.SET_NULL, related_name='products',
+        help_text='Category in the product taxonomy (ProductCategory)')
     typical_price = models.DecimalField(max_digits=8, decimal_places=2,
         null=True, blank=True, help_text="Typical retail price in USD")
     barcode = models.CharField(max_length=20, blank=True, db_index=True)
@@ -387,6 +410,8 @@ class Deal(models.Model):
         related_name='deals', help_text="Our product with the same barcode, when there is one")
     category = models.CharField(max_length=100, blank=True, db_index=True,
         help_text="Deal category, e.g. electronics, fashion, home, toys, beauty")
+    taxonomy = models.ForeignKey('ProductCategory', null=True, blank=True, on_delete=models.SET_NULL, related_name='deals',
+        help_text='Category in the product taxonomy (ProductCategory)')
     price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     regular_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     currency = models.CharField(max_length=3, default='USD')
