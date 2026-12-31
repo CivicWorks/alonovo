@@ -117,7 +117,10 @@ def build():
     companies = list(Company.objects.filter(value_snapshots__isnull=False).distinct())   # as /api/companies/ lists them
     by_name = {c.name: c.id for c in companies}
     ice = ice_blocks()
-    brands = {b.brand_name: by_name[b.company.name] for b in BrandMapping.objects.select_related('company') if b.company.name in by_name}
+    brands = {}
+    for b in BrandMapping.objects.select_related('company').order_by('-confidence', 'id'):   # most confident owner wins (US owner over owner abroad)
+        if b.company.name in by_name:
+            brands.setdefault(b.brand_name, by_name[b.company.name])
 
     items = []
     for p in ProductSerializer(Product.objects.select_related('company'), many=True).data:
