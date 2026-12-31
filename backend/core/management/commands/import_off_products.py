@@ -61,6 +61,10 @@ class Command(BaseCommand):
                 'tagtype_0': 'categories', 'tag_contains_0': 'contains', 'tag_0': off_category,
                 'tagtype_1': 'countries', 'tag_contains_1': 'contains', 'tag_1': 'united-states',
                 'fields': 'code,product_name,brands,image_front_url'})
+            if r.status_code == 401:          # Open Food Facts does not serve anonymous searches this deep
+                self.stdout.write(self.style.WARNING(f'page {page}: Open Food Facts answered 401; stopping here'))
+                break
+            r.raise_for_status()
             products = r.json().get('products', [])
             if not products:
                 break
@@ -92,7 +96,6 @@ def search(session, params):
         time.sleep(SECONDS_BETWEEN_SEARCHES if attempt == 0 else 60 * 2 ** (attempt - 1))
         r = session.get(SEARCH, params=params, timeout=90)
         if r.status_code not in (429, 503) or attempt == RETRIES:
-            r.raise_for_status()
             return r
 
 

@@ -43,7 +43,8 @@ AISLE = {'snacks': 'Snacks', 'beverages': 'Drinks', 'personal_care': 'Body', 'ca
          'kitchen': 'Kitchen', 'tvs': 'Tech', 'streaming': 'Tech', 'gaming': 'Tech', 'phones': 'Tech', 'laptops': 'Tech',
          'footwear': 'Shoes', 'smart_home': 'Tech', 'apparel': 'Clothes', 'speakers': 'Tech', 'spreads': 'Pantry',
          'drinkware': 'Kitchen', 'cameras': 'Tech', 'computer_accessories': 'Tech', 'tablets': 'Tech',
-         'home_appliances': 'Home', 'baby': 'Baby', 'batteries': 'Home', 'outdoor': 'Outdoor', 'computers': 'Tech'}
+         'home_appliances': 'Home', 'baby': 'Baby', 'batteries': 'Home', 'outdoor': 'Outdoor', 'computers': 'Tech',
+         'chocolate': 'Chocolate'}
 NOT_SHOWN = {'green_america_certified'}   # not shown here: its terms forbid copying the directory without written permission
                                           # (read 2026-12-30; ticket 005). Grades are the same as everywhere else.
 NAMES = {'footwear': 'shoes', 'apparel': 'clothes'}
