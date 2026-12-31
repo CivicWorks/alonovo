@@ -44,7 +44,8 @@ AISLE = {'snacks': 'Snacks', 'beverages': 'Drinks', 'personal_care': 'Body', 'ca
          'footwear': 'Shoes', 'smart_home': 'Tech', 'apparel': 'Clothes', 'speakers': 'Tech', 'spreads': 'Pantry',
          'drinkware': 'Kitchen', 'cameras': 'Tech', 'computer_accessories': 'Tech', 'tablets': 'Tech',
          'home_appliances': 'Home', 'baby': 'Baby', 'batteries': 'Home', 'outdoor': 'Outdoor', 'computers': 'Tech'}
-NOT_ALLOWED = {'green_america_certified'}   # terms forbid copying the directory without written permission (read 2026-12-30)
+NOT_SHOWN = {'green_america_certified'}   # not shown here: its terms forbid copying the directory without written permission
+                                          # (read 2026-12-30; ticket 005). Grades are the same as everywhere else.
 NAMES = {'footwear': 'shoes', 'apparel': 'clothes'}
 
 
@@ -112,8 +113,17 @@ def ice_blocks():
 
 
 def build():
-    grades = all_grades(NOT_ALLOWED)
-    values = {v.slug: v for v in Value.objects.all() if v.slug not in NOT_ALLOWED}
+    grades = all_grades()
+    values = {v.slug: v for v in Value.objects.all() if v.slug not in NOT_SHOWN}
+    hidden = {v.name for v in Value.objects.filter(slug__in=NOT_SHOWN)}
+
+    def shown_groups(groups):
+        out = []
+        for g in groups:
+            items = [i for i in g['i'] if i['n'] not in hidden]
+            if items:
+                out.append({**g, 'i': items})
+        return out
     # companies with findings (as /api/companies/ lists them), and brands graded through their owner
     companies = list(Company.objects.filter(models.Q(value_snapshots__isnull=False) | models.Q(parent__isnull=False)).distinct())
     companies = [c for c in companies if c.value_snapshots.exists() or grades[c.id]['grade']]
@@ -148,7 +158,7 @@ def build():
         g = issues.setdefault(v.display_group or v.name, [])
         g.append({'n': v.name, 'd': v.description})
     out = {'companies': {c.id: {'n': c.name, 'k': c.ticker or c.id, 'g': grades[c.id]['grade'], 'p': grades[c.id]['plain'],
-                                'c': grades[c.id]['category'], 'n2': grades[c.id]['peers'], 'v': grades[c.id]['groups'],
+                                'c': grades[c.id]['category'], 'n2': grades[c.id]['peers'], 'v': shown_groups(grades[c.id]['groups']),
                                 **({'o': c.parent_id} if c.parent_id in listed else {}),
                                 **({'from': grades[c.id]['owner']} if grades[c.id]['owner'] else {}),
                                 **({'ice': ice[c.uri]} if c.uri in ice else {})} for c in companies},
