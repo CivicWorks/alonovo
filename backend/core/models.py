@@ -62,6 +62,12 @@ class Company(models.Model):
         return f"{self.ticker} - {self.name}" if self.ticker else self.name
 
 
+class ValueQuerySet(models.QuerySet):
+    def published(self):
+        """Values shown and counted on the sites; an unpublished value's findings are kept but not used."""
+        return self.filter(is_published=True)
+
+
 class Value(models.Model):
     """Admin-defined criterion for scoring companies.
 
@@ -91,6 +97,11 @@ class Value(models.Model):
         help_text='Group name for frontend collapse. Empty = show individually.')
     display_group_order = models.IntegerField(default=0,
         help_text='Sort order for groups and ungrouped values in UI')
+    is_published = models.BooleanField(default=True,
+        help_text='Shown and counted on both sites and the scanner. Off: findings and claims are kept but not used '
+                  '(data found wrong, or a source we may not use).')
+    objects = ValueQuerySet.as_manager()
+
     # Overall grade: findings average into their group, groups into their area, areas into the overall grade
     area = models.CharField(max_length=100, blank=True, default='',
         help_text='Major area the group belongs to, e.g. Animals, Workers, Planet. Empty = the group is its own area.')

@@ -81,7 +81,7 @@ def curve(score, ranked):
 def compute(exclude=()):
     """Grades of every company. exclude: value slugs left out (the shop leaves out sources it may not copy).
     Returns company id -> {grade (on the curve), plain (no curve), category, peers (graded in its category), groups}."""
-    values = {v.slug: v for v in Value.objects.all() if v.slug not in exclude}
+    values = {v.slug: v for v in Value.objects.published() if v.slug not in exclude}
     companies = list(Company.objects.prefetch_related('value_snapshots'))
     gs = {c.id: groups(c.value_snapshots.all(), values) for c in companies}
     where = {c.id: c.category for c in companies}

@@ -67,7 +67,7 @@ def barcode_scan(request):
 
     # Prefetch related data for serialization
     company = Company.objects.prefetch_related(
-        'value_snapshots', 'value_snapshots__value', 'badges'
+        'value_snapshots', 'value_snapshots__value', 'badges', 'badges__value'
     ).get(pk=company.pk)
 
     company_data = MobileCompanySerializer(company).data
@@ -94,7 +94,7 @@ def alternatives_for_company(request, ticker):
     GET /api/alternatives/{ticker}/
     """
     company = Company.objects.prefetch_related(
-        'value_snapshots', 'value_snapshots__value', 'badges'
+        'value_snapshots', 'value_snapshots__value', 'badges', 'badges__value'
     ).filter(ticker=ticker).first()
 
     if not company:
@@ -189,7 +189,7 @@ def receipt_analyze(request):
         if company and confidence >= 0.8:
             # Prefetch related data
             company_full = Company.objects.prefetch_related(
-                'value_snapshots', 'value_snapshots__value', 'badges'
+                'value_snapshots', 'value_snapshots__value', 'badges', 'badges__value'
             ).get(pk=company.pk)
 
             matched_items.append({
@@ -254,7 +254,7 @@ def _get_alternatives(company, limit=5):
 
     candidates = []
     for alt in Company.objects.filter(category=company.category).exclude(pk=company.pk).prefetch_related(
-            'value_snapshots', 'value_snapshots__value', 'badges'):
+            'value_snapshots', 'value_snapshots__value', 'badges', 'badges__value'):
         g = grades.get(alt.id) or {}
         rank = grade_rank(g.get('grade'))
         if rank is None or (mine_rank is not None and rank >= mine_rank):

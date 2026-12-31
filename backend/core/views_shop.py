@@ -114,7 +114,7 @@ def ice_blocks():
 
 def build():
     grades = all_grades()
-    values = {v.slug: v for v in Value.objects.all() if v.slug not in NOT_SHOWN}
+    values = {v.slug: v for v in Value.objects.published() if v.slug not in NOT_SHOWN}
     hidden = {v.name for v in Value.objects.filter(slug__in=NOT_SHOWN)}
 
     def shown_groups(groups):

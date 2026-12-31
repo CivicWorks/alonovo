@@ -37,7 +37,7 @@ class CompanyViewSet(viewsets.ReadOnlyModelViewSet):
         return obj
 
     def get_queryset(self):
-        qs = Company.objects.prefetch_related('scores', 'badges', 'value_snapshots', 'value_snapshots__value')
+        qs = Company.objects.prefetch_related('scores', 'badges', 'badges__value', 'value_snapshots', 'value_snapshots__value')
         sector = self.request.query_params.get('sector')
         value = self.request.query_params.get('value')
         include_empty = self.request.query_params.get('include_empty', '').lower() == 'true'
@@ -47,12 +47,12 @@ class CompanyViewSet(viewsets.ReadOnlyModelViewSet):
             qs = qs.filter(value_snapshots__value__slug=value).distinct()
         # Only exclude empty companies on list view, not detail/retrieve
         if not include_empty and self.action == 'list':
-            qs = qs.filter(value_snapshots__isnull=False).distinct()
+            qs = qs.filter(value_snapshots__value__is_published=True).distinct()
         return qs
 
 
 class ValueViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Value.objects.all()
+    queryset = Value.objects.published()
     serializer_class = ValueSerializer
     lookup_field = 'slug'
 

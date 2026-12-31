@@ -167,10 +167,10 @@ class CompanyScoreAdmin(admin.ModelAdmin):
 @admin.register(Value)
 class ValueAdmin(admin.ModelAdmin):
     list_display = [
-        'slug', 'name', 'value_type', 'display_group', 'area',
+        'slug', 'name', 'is_published', 'value_type', 'display_group', 'area',
         'is_fixed', 'is_disqualifying', 'min_weight',
     ]
-    list_filter = ['area', 'value_type', 'is_fixed', 'is_disqualifying']
+    list_filter = ['is_published', 'area', 'value_type', 'is_fixed', 'is_disqualifying']
     search_fields = ['name', 'slug', 'description']
     readonly_fields = ['created_at', 'updated_at']
     inlines = [ScoringRuleInline]

@@ -1,7 +1,7 @@
 """Serializers for mobile API endpoints."""
 from rest_framework import serializers
 from .models import Company, CompanyValueSnapshot, CompanyBadge, BrandMapping
-from .serializers import OverallGradeFields
+from .serializers import OverallGradeFields, published_badges, published_snapshots
 
 
 class MobileValueSnapshotSerializer(serializers.ModelSerializer):
@@ -23,8 +23,14 @@ class MobileBadgeSerializer(serializers.ModelSerializer):
 
 
 class MobileCompanySerializer(OverallGradeFields, serializers.ModelSerializer):
-    value_snapshots = MobileValueSnapshotSerializer(many=True, read_only=True)
-    badges = MobileBadgeSerializer(many=True, read_only=True)
+    value_snapshots = serializers.SerializerMethodField()
+
+    def get_value_snapshots(self, obj):
+        return MobileValueSnapshotSerializer(published_snapshots(obj), many=True).data
+    badges = serializers.SerializerMethodField()
+
+    def get_badges(self, obj):
+        return MobileBadgeSerializer(published_badges(obj), many=True).data
 
     class Meta:
         model = Company

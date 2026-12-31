@@ -35,6 +35,16 @@ class ClaimSerializer(serializers.ModelSerializer):
                   'created_at']
 
 
+def published_snapshots(company):
+    """A company's findings on published values (Value.is_published); uses prefetched snapshots and values."""
+    return [s for s in company.value_snapshots.all() if s.value.is_published]
+
+
+def published_badges(company):
+    """Badges not tied to an unpublished value."""
+    return [b for b in company.badges.all() if b.value is None or b.value.is_published]
+
+
 class OverallGradeFields(serializers.Serializer):
     """Overall grade fields from core/grading.py, read once per response (not once per company)."""
     overall_grade = serializers.SerializerMethodField(help_text="Overall grade on the curve in its category (core/grading.py)")
@@ -63,8 +73,14 @@ class OverallGradeFields(serializers.Serializer):
 
 class CompanySerializer(OverallGradeFields, serializers.ModelSerializer):
     scores = CompanyScoreSerializer(many=True, read_only=True)
-    badges = CompanyBadgeSerializer(many=True, read_only=True)
-    value_snapshots = CompanyValueSnapshotSerializer(many=True, read_only=True)
+    badges = serializers.SerializerMethodField()
+    value_snapshots = serializers.SerializerMethodField()
+
+    def get_badges(self, obj):
+        return CompanyBadgeSerializer(published_badges(obj), many=True).data
+
+    def get_value_snapshots(self, obj):
+        return CompanyValueSnapshotSerializer(published_snapshots(obj), many=True).data
 
     class Meta:
         model = Company
