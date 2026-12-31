@@ -18,8 +18,8 @@ https://github.com/datasets/s-and-p-500-companies), and creates claims:
   LOW_WAGE_100       membership in the Low-Wage 100
 
 It then recomputes exec_pay_ratio snapshots for affected companies using the
-newest CEO_PAY_RATIO claim per company, and creates/updates the low_wage_100
-label value, snapshots, and badges.
+newest CEO_PAY_RATIO claim per company. LOW_WAGE_100 claims are kept as facts but not graded:
+low pay is not a grade (owner, 2026-12-31), so there is no low_wage_100 value.
 
 Run with --dry-run to parse and resolve without touching the database.
 """
@@ -111,21 +111,13 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(f"Dry run: {len(rows)} companies parsed and resolved"))
             return
 
-        self.stdout.write("Creating low_wage_100 Value and ScoringRule...")
-        self.create_low_wage_value()
-
         self.stdout.write("Importing claims...")
         count = self.import_claims(rows)
 
         self.stdout.write("Recomputing exec_pay_ratio snapshots (newest claim per company)...")
         snap = self.compute_ratio_snapshots(rows)
 
-        self.stdout.write("Creating low_wage_100 snapshots and badges...")
-        lw = self.compute_low_wage_snapshots(rows)
-
-        self.stdout.write(self.style.SUCCESS(
-            f"Done. {count} claims, {snap} pay-ratio snapshots, {lw} low-wage-100 snapshots"
-        ))
+        self.stdout.write(self.style.SUCCESS(f"Done. {count} claims, {snap} pay-ratio snapshots"))
 
     # ---------- retrieval ----------
 
@@ -300,37 +292,6 @@ class Command(BaseCommand):
 
     # ---------- scoring ----------
 
-    def create_low_wage_value(self):
-        Value.objects.update_or_create(
-            slug='low_wage_100',
-            defaults={
-                'name': 'Low-Wage 100',
-                'description': ('Among the 100 S&P 500 companies with the lowest median worker pay, '
-                                'per the Institute for Policy Studies annual Executive Excess report. '
-                                f'Source: {REPORT_PAGE}'),
-                'value_type': 'label',
-                'is_fixed': False,
-                'is_disqualifying': False,
-                'card_display_template': 'Low-Wage 100',
-                'card_icon': 'trending-down',
-            },
-        )
-        ScoringRule.objects.update_or_create(
-            value_id='low_wage_100',
-            version=1,
-            defaults={
-                'effective_date': '2026-08-27',
-                'config': {
-                    'type': 'label_map',
-                    'note': 'Membership in the IPS Low-Wage 100. Score is an editable default.',
-                    'labels': {
-                        'low_wage_100': {'grade': 'D', 'score': -0.3},
-                    },
-                },
-            },
-        )
-
-
     def compute_ratio_snapshots(self, rows):
         rule = ScoringRule.objects.get(value_id='exec_pay_ratio', version=1)
         count = 0
@@ -369,41 +330,6 @@ class Command(BaseCommand):
                     'badge_type': badge_type,
                     'source_claim_uri': claim.uri,
                     'priority': 2,
-                },
-            )
-            count += 1
-        return count
-
-    def compute_low_wage_snapshots(self, rows):
-        rule = ScoringRule.objects.get(value_id='low_wage_100', version=1)
-        cfg = rule.config['labels']['low_wage_100']
-        count = 0
-        for row in rows:
-            company = Company.objects.filter(ticker=row['ticker']).first()
-            if not company:
-                continue
-            claim_uri = f"urn:ips-ee:2026:{slugify(row['name'])}:low-wage-100"
-            CompanyValueSnapshot.objects.update_or_create(
-                company=company,
-                value_id='low_wage_100',
-                defaults={
-                    'score': cfg['score'],
-                    'grade': cfg['grade'],
-                    'claim_uris': [claim_uri],
-                    'highlight_on_card': False,
-                    'display_text': 'Low-Wage 100 (IPS 2026)',
-                    'display_icon': 'trending-down',
-                    'scoring_rule_version': 1,
-                },
-            )
-            CompanyBadge.objects.update_or_create(
-                company=company,
-                value_id='low_wage_100',
-                defaults={
-                    'label': 'Low-Wage 100',
-                    'badge_type': 'negative',
-                    'source_claim_uri': claim_uri,
-                    'priority': 1,
                 },
             )
             count += 1
