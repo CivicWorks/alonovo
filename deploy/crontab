@@ -1,0 +1,5 @@
+# refresh Best Buy deals — daily, then every 2h over Thanksgiving→Cyber Monday (added 2026-10-26)
+0 6 * * *        cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py refresh_deals
+0 */2 26-30 11 * cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py refresh_deals
+# ICE contract awards from usaspending.gov, weekly (import_ice_awards checks before it publishes)
+0 5 * * 1        cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py import_ice_awards >> /opt/alonovo/logs/import_ice_awards.log 2>&1

@@ -12,3 +12,6 @@ build/
 .DS_Store
 backups/
 data/ips_executive_excess_2026.pdf
+backups_manual/
+logs/
+frontend/build-old-*/

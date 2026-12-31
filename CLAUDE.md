@@ -62,13 +62,23 @@ ScoringRule (defines thresholds: A/B/C/D/F)
   ↓
 CompanyValueSnapshot (pre-computed grades per value)
   ↓
-Frontend/Mobile (aggregates snapshots into overall grade)
+backend/core/grading.py (overall grade, once, for everyone)
+  ↓
+/api/companies/ (overall_grade, overall_grade_plain), /api/shop/, /api/scan/
+  ↓
+alonovo.cooperation.org, shoppingforabetter.world, mobile app (display only)
 ```
 
-**Overall grade computation** (client-side in `frontend/src/lib/utils.ts:computeOverallGrade()`):
-- If any disqualifying value has grade F → overall F
-- Otherwise weighted average: A ≥ 0.8, B ≥ 0.3, C ≥ -0.1, D ≥ -0.5, F < -0.5
-- Plus/minus grades: Each letter has 3 tiers (e.g., A+/A/A-)
+**Overall grade: one place, `backend/core/grading.py`.** Both sites and the scanner show its result; no client works
+out its own grade. Rules (from the alonovo-shop README, decided by the owner):
+- Average inside a group of values (`Value.display_group`), then average the groups, all weighted equally.
+- At least 2 groups for an overall grade; fewer shows the findings and "?".
+- An F on a value with `is_disqualifying` makes the group and the company F. Only `ice_detention` has it: running
+  detention, deportation flights or tracking people down for removal for ICE.
+- Curve inside the company's own category (`Company.category`, edited in admin): top 10% A, next 25% B, 35% C, 20% D,
+  10% F, thirds for +/-; the best in every category gets at least A-. `overall_grade_plain` is the same without the curve.
+- Tobacco and private prisons: no curve, never better than D+.
+- The Alonovo frontend still works out a grade itself only when a logged-in user has set personal weights.
 
 ### Product Lookup System (Mobile Scanner)
 
@@ -252,7 +262,11 @@ Checked 2026-11-11. Files, `backend/.env` and backups are owned by the `deploy` 
 | nginx config | `/etc/nginx/sites-enabled/alonovo`: `/api/`, `/admin/`, `/accounts/` → 127.0.0.1:8020; everything else → static files in `frontend/build/` |
 | Backend | systemd `alonovo-backend` (gunicorn, 127.0.0.1:8020, `backend/.venv`) |
 | Frontend | static build in `frontend/build/`. systemd `alonovo-frontend` runs `vite preview` on 127.0.0.1:3020, which nginx does not use |
-| Backups | `/opt/alonovo/backups_manual/` |
+| Shop site | nginx site `shoppingforabetter.world` serves a checkout of https://github.com/CivicWorks/alonovo-shop at `/opt/alonovo-shop/design` (plain files); `/api/` → 127.0.0.1:8020 |
+| Server config in git | `deploy/nginx/*.conf` (copies of both nginx sites) and `deploy/crontab` (the `deploy` user's crontab). Change the live file and the copy together. |
+| Scheduled imports | `deploy/crontab`: `refresh_deals` daily (needs `BESTBUY_API_KEY`, not set), `import_ice_awards` weekly; logs in `/opt/alonovo/logs/` |
+| Backups | `/opt/alonovo/backups_manual/` (not in git) |
+| `.env` | read by systemd (`EnvironmentFile`) only when `alonovo-backend` starts; a HUP reload does not pick up `.env` changes |
 
 ```bash
 cd /opt/alonovo/backend
@@ -345,11 +359,19 @@ UserValueWeight              — user's custom value weights (requires auth)
 ```
 
 **Key flags on Value:**
-- `is_disqualifying`: F on this value = F overall (ice_detention, ice_collaborator)
+- `is_disqualifying`: F on this value = F overall. Only `ice_detention`.
 - `is_fixed`: user cannot set weight to zero (ice_contracts, ice_detention, ice_collaborator)
-- `display_group`: groups related values (e.g., all ICE values collapse into one)
+- `display_group`: groups related values; the overall grade averages inside a group, then across groups
 
-**Current values (8):** corporate_lobbying, cage_free_eggs, farm_animal_welfare, ice_contracts, ice_detention, ice_collaborator, esg_score, stood_up
+**Company.category:** the category a company's overall grade is curved in (e.g. "Big stores and groceries").
+Set it in admin for every company that has an overall grade; without one it is graded without a curve.
+
+**Values:** see `GET /api/values/` (24 on 2026-12-31). Do not list them here; the database is the source.
+
+**ICE claims:** `ICE_AWARD` (one per award: recipient in `object`, the government's description in `statement`,
+`amt` USD, `effective_date`/`end_date` = period of performance, `source_uri` = the award's usaspending.gov page),
+`ICE_CONTRACT` with `unit='USD'` (total since 2024-10-01), both from `import_ice_awards`; `ICE_DETENTION_OPERATOR`
+(why a company is an automatic F, with its source) and `ICE_NEWS` (quoted news, word for word, with link).
 
 ---
 
@@ -365,6 +387,9 @@ UserValueWeight              — user's custom value weights (requires auth)
 - `GET /api/me/weights/` — user's value weights
 - `POST /api/me/weights/` — update user's value weights
 
+### Shop Endpoint
+- `GET /api/shop/` — everything shoppingforabetter.world shows (companies with grades and findings, brands, products, deals, ICE details), built by `backend/core/views_shop.py`, cached up to 5 minutes
+
 ### Mobile App Endpoints
 - `GET /api/scan/?barcode={code}` — barcode lookup, returns company + rating
 - `GET /api/alternatives/{ticker}/?category={category}` — better-rated alternatives in same category
@@ -376,18 +401,26 @@ UserValueWeight              — user's custom value weights (requires auth)
 
 ## Adding New Data
 
-Use management commands in `backend/core/management/commands/`. See existing examples:
-- `import_initial_data.py` — lobbying, BBFAW, EggTrack, ICE data
-- `import_esg_data.py` — ESG scores from CSV and S&P Global
-- `load_products.py` — seed grocery products from CSV
+**Pipeline: read from the live source → check → publish.** Model to copy: `import_ice_awards.py`.
+1. Read from the publisher's own feed or API (not a copy in a file, not another site's copy). Put the source's
+   terms and permission in the command's docstring; do not import a source we are not allowed to use (ticket 005).
+2. Check before writing (`check()` in `import_ice_awards.py`): every fact has its exact source page, required fields
+   are there, and a big change from the last run stops the import until a person looks (`--accept-drop`).
+3. Publish in one transaction per company: claims, then snapshots. Nothing half-written reaches the sites.
+4. Schedule it in the `deploy` crontab and copy the line into `deploy/crontab`. Log to `/opt/alonovo/logs/`.
+
+**Claims:** one fact per claim, every field in its own column (no JSON blobs for facts), `source_uri` is the page
+with the fact (never a home page), `statement` is what was found in the source's words, `effective_date` (and
+`end_date`) say when it holds, `how_known` says how we know. Claims are never edited or deleted: a changed fact is a
+new claim (URI ending in the date read) and readers take the latest one.
 
 **Pattern for adding a new value:**
-1. Create/update a `Value` and `ScoringRule`
-2. Create `Company` entries (dedup by ticker using `Company.objects.get_or_create(ticker=...)`)
-3. Create `Claim` entries (check URI doesn't exist first — claims are immutable)
-4. Compute `CompanyValueSnapshot` from claims using scoring rules
+1. Create/update a `Value` and a `ScoringRule` (a changed rule is a new version, not an edit)
+2. Create `Company` entries (dedup by ticker using `Company.objects.get_or_create(ticker=...)`), with a category
+3. Create `Claim` entries as above
+4. Compute `CompanyValueSnapshot` from claims with `rule.grade_for(number)` (threshold rules) or the rule's label mapping
 5. Create `CompanyBadge` entries from snapshots (optional, for card display)
-6. Reload gunicorn (see Production VM above)
+6. Reload gunicorn (see Production VM above). Grades are cached for up to 60 seconds (`grading.CACHE_SECONDS`).
 
 **Pattern for adding products:**
 1. Create `Company` if not exists
@@ -418,7 +451,10 @@ Use management commands in `backend/core/management/commands/`. See existing exa
 | User profile | `frontend/src/routes/profile/+page.svelte` |
 | API client | `frontend/src/lib/api.ts` |
 | Type definitions | `frontend/src/lib/types.ts` |
-| Grade computation | `frontend/src/lib/utils.ts` |
+| Overall grade (only here) | `backend/core/grading.py` |
+| Shop page data | `backend/core/views_shop.py` |
+| ICE import (pipeline model) | `backend/core/management/commands/import_ice_awards.py` |
+| Grade display, personal weights | `frontend/src/lib/utils.ts` |
 | Global state | `frontend/src/lib/stores.svelte.ts` |
 | Global styles | `frontend/src/app.css` |
 | Vite config | `frontend/vite.config.ts` |

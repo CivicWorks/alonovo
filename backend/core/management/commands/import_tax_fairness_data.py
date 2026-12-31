@@ -159,12 +159,6 @@ class Command(BaseCommand):
 
         return count
 
-    def _apply_threshold(self, thresholds, value):
-        for t in thresholds:
-            if value >= t['min']:
-                return t['grade'], t['score']
-        last = thresholds[-1]
-        return last['grade'], last['score']
 
     def compute_snapshots(self):
         rule = ScoringRule.objects.get(value_id='tax_fairness', version=1)
@@ -182,7 +176,7 @@ class Command(BaseCommand):
                 continue
 
             rate = float(claim.amt)
-            grade, score = self._apply_threshold(rule.config['thresholds'], rate)
+            grade, score = rule.grade_for(rate)
 
             if rate < 0:
                 display = f"Tax rate: {rate:.1f}% (net rebate)"

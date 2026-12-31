@@ -14,6 +14,8 @@ class Claim(models.Model):
     claim_type = models.CharField(max_length=100, db_index=True)
     statement = models.TextField(blank=True)
     effective_date = models.DateField(null=True, blank=True)
+    # Nullable so servers still running code without this field can insert claims
+    end_date = models.DateField(null=True, blank=True, help_text="Last day the fact holds, e.g. a contract's period of performance end")
     source_uri = models.CharField(max_length=500, blank=True)
     how_known = models.CharField(max_length=50, blank=True)
     date_observed = models.DateField(null=True, blank=True)
@@ -45,7 +47,7 @@ class Company(models.Model):
     sector = models.CharField(max_length=100, null=True, blank=True, help_text="Industry sector for filtering")
     # Nullable so servers still running code without this field can insert companies
     category = models.CharField(max_length=100, null=True, blank=True, db_index=True,
-        help_text="Category the overall grade is curved in, e.g. Big stores and groceries (set by set_categories)")
+        help_text="Category the overall grade is curved in, e.g. Big stores and groceries. Edit in admin.")
     website = models.URLField(max_length=500, null=True, blank=True, help_text="Company homepage URL")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -110,6 +112,13 @@ class ScoringRule(models.Model):
 
     class Meta:
         unique_together = ['value', 'version']
+
+    def grade_for(self, number):
+        """(grade, score) for a number under a threshold rule: the first threshold whose min it reaches.
+        Thresholds are listed highest min first; whether more is better or worse is in their grades."""
+        thresholds = self.config['thresholds']
+        hit = next((t for t in thresholds if number >= t['min']), thresholds[-1])
+        return hit['grade'], hit['score']
 
     def __str__(self):
         return f"{self.value.name} v{self.version}"

@@ -5,18 +5,18 @@ the same ones the Alonovo site and the scanner show. Best sellers from brands' o
 left out until their store terms are checked.
 """
 import collections
+import hashlib
 import re
-import threading
-import time
 
+from django.core.cache import cache
 from django.db import models
 from django.utils import timezone
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .grading import all_grades, ice_roles, _key
-from .models import BrandMapping, Claim, Company, Deal, Product, Value
+from .grading import all_grades, data_version
+from .models import BrandMapping, Claim, Company, CompanyValueSnapshot, Deal, Product, Value
 from .serializers import ProductSerializer
 
 KINDS = [  # words in the title or the store's own type -> kind, aisle
@@ -77,15 +77,34 @@ def number(x):
     return None if x is None else int(x) if x == int(x) else float(x)
 
 
+ICE_SHOWN = 6   # awards shown behind a company's ICE label, largest first
+
+
 def ice_blocks():
-    """Company URI -> what the page shows behind its ICE label, from the ICE_ROLE, ICE_AWARD and ICE_NEWS claims."""
+    """Company URI -> what the page shows behind its ICE label.
+    kind: direct (an F on ICE detention and deportation), indirect (ICE contracts), stores (other ICE findings).
+    label: the finding's own text for direct and stores; paid: latest ICE contracts total; awards and quotes: the claims."""
+    snaps = {}
+    for s in CompanyValueSnapshot.objects.filter(value_id__in=('ice_detention', 'ice_contracts', 'ice_collaborator')).select_related('company'):
+        snaps.setdefault(s.company.uri, {})[s.value_id] = s
     out = {}
-    for uri, role in ice_roles().items():
-        out[uri] = {'kind': role.label, **({'label': role.statement} if role.statement else {}),
-                    **({'since': role.effective_date.isoformat(), 'paid': number(role.amt)} if role.amt is not None else {})}
-    for c in Claim.objects.filter(claim_type='ICE_AWARD', subject__in=out).order_by('-amt'):
-        out[c.subject].setdefault('awards', []).append({'to': c.object, 'usd': number(c.amt), 'what': c.statement,
-            'from': c.effective_date.isoformat(), 'until': (c.proof or {}).get('period_end', ''), 'url': c.source_uri})
+    for uri, by in snaps.items():
+        detention = by.get('ice_detention')
+        if detention and detention.grade.startswith('F'):
+            out[uri] = {'kind': 'direct', 'label': detention.display_text}
+        elif 'ice_contracts' in by:
+            out[uri] = {'kind': 'indirect'}
+        elif 'ice_collaborator' in by:
+            out[uri] = {'kind': 'stores', 'label': by['ice_collaborator'].display_text}
+    for c in Claim.objects.filter(claim_type='ICE_CONTRACT', unit='USD', subject__in=out).order_by('created_at', 'id'):
+        out[c.subject].update(since=c.effective_date.isoformat(), paid=number(c.amt))     # latest total wins
+    awards = {}
+    for c in Claim.objects.filter(claim_type='ICE_AWARD', subject__in=out).order_by('created_at', 'id'):
+        awards.setdefault(c.subject, {})[c.source_uri] = c                               # latest claim per award page
+    for uri, pages in awards.items():
+        out[uri]['awards'] = [{'to': c.object, 'usd': number(c.amt), 'what': c.statement, 'from': c.effective_date.isoformat(),
+                               'until': c.end_date.isoformat() if c.end_date else '', 'url': c.source_uri}
+                              for c in sorted(pages.values(), key=lambda c: c.amt, reverse=True)[:ICE_SHOWN]]
     for c in Claim.objects.filter(claim_type='ICE_NEWS', subject__in=out).order_by('effective_date', 'id'):
         out[c.subject].setdefault('quotes', []).append({'q': c.statement, 'by': c.author, 'on': c.effective_date.isoformat(),
                                                         'url': c.source_uri})
@@ -101,9 +120,7 @@ def build():
     brands = {b.brand_name: by_name[b.company.name] for b in BrandMapping.objects.select_related('company') if b.company.name in by_name}
 
     items = []
-    cats = Product.objects.values('category').annotate(count=models.Count('id')).order_by('-count')
-    rows = [x for c in cats for x in ProductSerializer(Product.objects.select_related('company').filter(category=c['category'])[:100], many=True).data]
-    for p in {x['id']: x for x in rows}.values():
+    for p in ProductSerializer(Product.objects.select_related('company'), many=True).data:
         cat = p['category']
         items.append({'t': p['name'], 'b': p['brand_name'], 'c': p['company_id'],
                       'k': p['product_type'] or NAMES.get(cat, cat.replace('_', ' ')), 'a': AISLE.get(cat, 'Home'),
@@ -131,20 +148,13 @@ def build():
     return out
 
 
-_lock = threading.Lock()
-_memo = {}
-TTL = 300
+CACHE_SECONDS = 300
 
 
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def shop_data(request):
-    key = (_key(), tuple(Product.objects.aggregate(m=models.Max('id'), n=models.Count('id')).values()),
-           Deal.objects.aggregate(m=models.Max('last_seen_at'))['m'], BrandMapping.objects.aggregate(m=models.Max('updated_at'))['m'])
-    with _lock:
-        hit = _memo.get('data')
-    if not hit or hit[0] != key or time.time() - hit[1] > TTL:
-        hit = (key, time.time(), build())
-        with _lock:
-            _memo['data'] = hit
-    return Response(hit[2])
+    version = (data_version(), tuple(Product.objects.aggregate(m=models.Max('updated_at'), n=models.Count('id')).values()),
+               Deal.objects.aggregate(m=models.Max('last_seen_at'))['m'], BrandMapping.objects.aggregate(m=models.Max('updated_at'))['m'])
+    key = 'shop:' + hashlib.sha256(repr(version).encode()).hexdigest()
+    return Response(cache.get_or_set(key, build, CACHE_SECONDS))

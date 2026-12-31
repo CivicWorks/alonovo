@@ -45,7 +45,7 @@ class ClaimAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
     list_per_page = 50
     readonly_fields = [
-        'uri', 'subject', 'object', 'claim_type', 'statement', 'effective_date',
+        'uri', 'subject', 'object', 'claim_type', 'statement', 'effective_date', 'end_date',
         'source_uri', 'how_known', 'date_observed', 'digest_multibase',
         'amt', 'unit', 'label', 'author', 'curator', 'issuer_id', 'issuer_id_type',
         'proof', 'created_at',
@@ -60,8 +60,8 @@ class ClaimAdmin(admin.ModelAdmin):
 
 @admin.register(Company)
 class CompanyAdmin(admin.ModelAdmin):
-    list_display = ['ticker', 'name', 'sector', 'website', 'snapshot_count', 'badge_count', 'created_at']
-    list_filter = ['sector']
+    list_display = ['ticker', 'name', 'sector', 'category', 'website', 'snapshot_count', 'badge_count', 'created_at']
+    list_filter = ['category', 'sector']
     search_fields = ['ticker', 'name', 'uri']
     readonly_fields = ['created_at', 'updated_at']
     list_per_page = 50
@@ -69,7 +69,7 @@ class CompanyAdmin(admin.ModelAdmin):
     actions = ['recompute_snapshots']
     fieldsets = (
         (None, {
-            'fields': ('uri', 'ticker', 'name', 'sector', 'website'),
+            'fields': ('uri', 'ticker', 'name', 'sector', 'category', 'website'),
         }),
         ('Timestamps', {
             'fields': ('created_at', 'updated_at'),

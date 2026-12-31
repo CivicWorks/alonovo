@@ -172,12 +172,6 @@ class Command(BaseCommand):
 
         return count
 
-    def _apply_threshold(self, thresholds, value):
-        for t in thresholds:
-            if value >= t['min']:
-                return t['grade'], t['score']
-        last = thresholds[-1]
-        return last['grade'], last['score']
 
     def compute_snapshots(self):
         rule = ScoringRule.objects.get(value_id='lgbtq_equality', version=1)
@@ -195,7 +189,7 @@ class Command(BaseCommand):
                 continue
 
             score_val = float(claim.amt)
-            grade, score = self._apply_threshold(rule.config['thresholds'], score_val)
+            grade, score = rule.grade_for(score_val)
 
             display = f"CEI: {int(score_val)}/100"
             if score_val == 100:

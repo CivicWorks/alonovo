@@ -322,7 +322,7 @@ class Command(BaseCommand):
                 claim = lobbying_claims.first()
                 rule = ScoringRule.objects.get(value_id='corporate_lobbying', version=1)
                 amt_float = float(claim.amt)
-                grade, score = self._apply_threshold_inverse(rule.config['thresholds'], amt_float)
+                grade, score = rule.grade_for(amt_float)
 
                 # Format display amount
                 if amt_float >= 1000000:
@@ -377,7 +377,7 @@ class Command(BaseCommand):
                 claim = cage_claims.first()
                 rule = ScoringRule.objects.get(value_id='cage_free_eggs', version=1)
                 amt_float = float(claim.amt)
-                grade, score = self._apply_threshold(rule.config['thresholds'], amt_float)
+                grade, score = rule.grade_for(amt_float)
 
                 CompanyValueSnapshot.objects.update_or_create(
                     company=company,
@@ -401,7 +401,7 @@ class Command(BaseCommand):
                 claim = ice_claims.first()
                 rule = ScoringRule.objects.get(value_id='ice_contracts', version=1)
                 amt_float = float(claim.amt)
-                grade, score = self._apply_threshold_inverse(rule.config['thresholds'], amt_float)
+                grade, score = rule.grade_for(amt_float)
 
                 CompanyValueSnapshot.objects.update_or_create(
                     company=company,
@@ -440,21 +440,7 @@ class Command(BaseCommand):
                 )
                 self.stdout.write(f"  ICE detention snapshot: {company.name} = F")
 
-    def _apply_threshold(self, thresholds, value):
-        """Higher value = better grade."""
-        for t in thresholds:
-            if value >= t['min']:
-                return t['grade'], t['score']
-        last = thresholds[-1]
-        return last['grade'], last['score']
 
-    def _apply_threshold_inverse(self, thresholds, value):
-        """Higher value = worse grade."""
-        for t in thresholds:
-            if value >= t['min']:
-                return t['grade'], t['score']
-        last = thresholds[-1]
-        return last['grade'], last['score']
 
     def create_badges(self):
         """Create badges from computed snapshots."""

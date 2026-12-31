@@ -161,12 +161,6 @@ class Command(BaseCommand):
 
         return count
 
-    def _apply_threshold_inverse(self, thresholds, value):
-        for t in thresholds:
-            if value >= t['min']:
-                return t['grade'], t['score']
-        last = thresholds[-1]
-        return last['grade'], last['score']
 
     def compute_snapshots(self):
         rule = ScoringRule.objects.get(value_id='exec_pay_ratio', version=1)
@@ -184,7 +178,7 @@ class Command(BaseCommand):
                 continue
 
             ratio = float(claim.amt)
-            grade, score = self._apply_threshold_inverse(rule.config['thresholds'], ratio)
+            grade, score = rule.grade_for(ratio)
 
             CompanyValueSnapshot.objects.update_or_create(
                 company=company,
