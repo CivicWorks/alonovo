@@ -5,7 +5,7 @@ from core.models import Claim, Company, Value, ScoringRule, CompanyValueSnapshot
 
 
 class Command(BaseCommand):
-    help = "Import ESG scores from multiple sources"
+    help = "Import 2021 ESG risk scores from the sp_esg_stock_data.csv scrape"
 
     def handle(self, *args, **options):
         self.stdout.write("Creating ESG Value...")
@@ -17,9 +17,6 @@ class Command(BaseCommand):
         self.stdout.write("Importing GitHub CSV ESG data...")
         csv_count = self.import_github_csv()
 
-        self.stdout.write("Importing S&P Global ESG data...")
-        sp_count = self.import_spglobal_data()
-
         self.stdout.write("Computing ESG snapshots...")
         snap_count = self.compute_esg_snapshots()
 
@@ -27,8 +24,7 @@ class Command(BaseCommand):
         badge_count = self.create_badges()
 
         self.stdout.write(self.style.SUCCESS(
-            f"Done! CSV: {csv_count} claims, S&P: {sp_count} claims, "
-            f"{snap_count} snapshots, {badge_count} badges"
+            f"Done! CSV: {csv_count} claims, {snap_count} snapshots, {badge_count} badges"
         ))
 
     def get_or_create_company(self, slug, name, ticker, sector):
@@ -123,51 +119,6 @@ class Command(BaseCommand):
 
         return count
 
-    def import_spglobal_data(self):
-        spglobal_data = [
-            ('AAPL', 'Apple', 'Technology', 31),
-            ('MSFT', 'Microsoft', 'Technology', 35),
-            ('GOOGL', 'Alphabet', 'Technology', 29),
-            ('AMZN', 'Amazon', 'Retail', 22),
-            ('META', 'Meta Platforms', 'Technology', 26),
-            ('TSLA', 'Tesla', 'Automotive', 37),
-            ('JPM', 'JPMorgan Chase', 'Banking', 51),
-            ('V', 'Visa', 'Financial Services', 42),
-            ('JNJ', 'Johnson & Johnson', 'Healthcare', 55),
-            ('WMT', 'Walmart', 'Retail', 48),
-            ('PG', 'Procter & Gamble', 'Consumer Goods', 56),
-            ('XOM', 'Exxon Mobil', 'Oil & Gas', 41),
-            ('CVX', 'Chevron', 'Oil & Gas', 43),
-            ('KO', 'Coca-Cola', 'Beverages', 52),
-            ('PEP', 'PepsiCo', 'Beverages', 58),
-            ('MCD', "McDonald's", 'Restaurants', 34),
-            ('NKE', 'Nike', 'Apparel', 45),
-            ('DIS', 'Disney', 'Entertainment', 39),
-            ('NFLX', 'Netflix', 'Entertainment', 28),
-            ('COST', 'Costco', 'Retail', 44),
-        ]
-
-        count = 0
-        for ticker, name, sector, sp_score in spglobal_data:
-            slug = ticker.lower()
-            company = self.get_or_create_company(slug, name, ticker, sector)
-
-            claim = self.create_claim_safe(
-                uri=f'urn:spglobal:2025:{slug}:esg',
-                subject=company.uri,
-                claim_type='ESG_SCORE',
-                amt=Decimal(str(sp_score)),
-                unit='spglobal_score',
-                effective_date='2025-01-01',
-                source_uri='https://www.spglobal.com/esg/scores/',
-                how_known='official_rating',
-            )
-            if claim:
-                count += 1
-                self.stdout.write(f"  S&P Global: {name} ({ticker}) score={sp_score}")
-
-        return count
-
     def compute_esg_snapshots(self):
         rule = ScoringRule.objects.get(value_id='esg_score', version=1)
         count = 0
@@ -177,36 +128,16 @@ class Command(BaseCommand):
         ).distinct()
 
         for company in companies_with_esg:
-            esg_claims = Claim.objects.filter(subject=company.uri, claim_type='ESG_SCORE')
-            if not esg_claims.exists():
-                continue
-
-            normalized_scores = []
-            claim_uris = []
-
-            for claim in esg_claims:
-                claim_uris.append(claim.uri)
-                if claim.unit == 'spglobal_score':
-                    # S&P: 0-100, higher = better -> invert to sustainalytics-like scale
-                    normalized = (100 - float(claim.amt)) / 2
-                else:
-                    # Sustainalytics-style: lower = better, already on 0-50 scale
-                    normalized = float(claim.amt)
-                normalized_scores.append(normalized)
-
-            avg_score = sum(normalized_scores) / len(normalized_scores)
+            claim = Claim.objects.filter(subject=company.uri, claim_type='ESG_SCORE').first()
+            risk = float(claim.amt)
 
             grade = 'F'
             score = -1.0
             for threshold in rule.config['thresholds']:
-                if avg_score <= threshold['max']:
+                if risk <= threshold['max']:
                     grade = threshold['grade']
                     score = threshold['score']
                     break
-
-            display_text = f"ESG Risk: {avg_score:.1f}"
-            if len(claim_uris) > 1:
-                display_text += f" ({len(claim_uris)} sources)"
 
             CompanyValueSnapshot.objects.update_or_create(
                 company=company,
@@ -214,16 +145,16 @@ class Command(BaseCommand):
                 defaults={
                     'score': score,
                     'grade': grade,
-                    'claim_uris': claim_uris,
+                    'claim_uris': [claim.uri],
                     'highlight_on_card': True,
                     'highlight_priority': 3,
-                    'display_text': display_text,
+                    'display_text': f"ESG Risk: {risk:.1f}",
                     'display_icon': 'leaf',
                     'scoring_rule_version': 1,
                 }
             )
             count += 1
-            self.stdout.write(f"  Snapshot: {company.name} = {grade} (risk: {avg_score:.1f})")
+            self.stdout.write(f"  Snapshot: {company.name} = {grade} (risk: {risk:.1f})")
 
         return count
 

@@ -42,6 +42,21 @@ No free source gives manufacturer coupons by product. Ibotta, Quotient/coupons.c
 Checkout 51 have no public API. Flipp shows weekly sale prices by zip through an undocumented
 endpoint. Open Prices has discounted shelf prices where people have recorded them.
 
+## Company scores
+
+`data/checked_scores.jsonl` holds the numbers for lobbying, tax rate, LGBTQ+ equality, supply chain labor
+and gun safety: the number, its year, the publisher's exact document (`source_uri`) and the words or table
+row it was read from. The import commands read this file. Never type a number into a command. A company the
+publisher does not rate gets no line and no grade.
+
+| Value | Publisher and edition |
+|---|---|
+| Lobbying | OpenSecrets organization profiles, 2024; one from Senate filings, 2025 |
+| Tax rate | ITEP, 342 companies, 2018-2022 |
+| LGBTQ+ equality | HRC Corporate Equality Index 2023-2024; two from 2026 company pages. A 2025 edition exists |
+| Supply chain labor | KnowTheChain food and beverage 2023, ICT 2022, apparel and footwear 2023. A 2026 food and beverage edition exists |
+| Gun safety | Guns Down America, businessmustact.org, last update November 2024 |
+
 ## Scripts (run to refresh)
 
 | Command | What it does |

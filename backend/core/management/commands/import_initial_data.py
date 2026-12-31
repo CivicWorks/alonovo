@@ -1,5 +1,6 @@
 from decimal import Decimal
 from django.core.management.base import BaseCommand
+from core.checked_scores import import_checked
 from core.models import Claim, Company, Value, ScoringRule, CompanyValueSnapshot, CompanyBadge
 
 
@@ -199,9 +200,6 @@ class Command(BaseCommand):
         )
 
     def import_companies_and_claims(self):
-        # Migrate existing lobbying claims into value system
-        self.migrate_lobbying_data()
-
         # BBFAW Data (source: https://www.bbfaw.com/media/2190/bbfaw-2024-report.pdf)
         bbfaw_data = [
             ('marks-and-spencer', 'Marks & Spencer', 'MKS.L', 'Retail', '2'),
@@ -305,48 +303,13 @@ class Command(BaseCommand):
             )
             self.stdout.write(f"  ICE Detention: {name}")
 
-    def migrate_lobbying_data(self):
-        """Convert existing lobbying claims into the corporate_lobbying value system."""
-        lobbying_claims = Claim.objects.filter(claim_type='LOBBYING_SPEND')
-        self.stdout.write(f"  Migrating {lobbying_claims.count()} lobbying claims...")
-        # These get picked up in compute_snapshots
-
     def compute_snapshots(self):
         """Compute CompanyValueSnapshot for each company/value pair with claims."""
+        # Lobbying numbers come from data/checked_scores.jsonl
+        import_checked('corporate_lobbying', self.stdout.write)
+
         for company in Company.objects.all():
             claims = Claim.objects.filter(subject=company.uri)
-
-            # Corporate lobbying
-            lobbying_claims = claims.filter(claim_type='LOBBYING_SPEND')
-            if lobbying_claims.exists():
-                claim = lobbying_claims.first()
-                rule = ScoringRule.objects.get(value_id='corporate_lobbying', version=1)
-                amt_float = float(claim.amt)
-                grade, score = self._apply_threshold_inverse(rule.config['thresholds'], amt_float)
-
-                # Format display amount
-                if amt_float >= 1000000:
-                    display_amt = f"${amt_float / 1000000:.1f}M"
-                elif amt_float >= 1000:
-                    display_amt = f"${amt_float / 1000:.0f}K"
-                else:
-                    display_amt = f"${amt_float:,.0f}"
-
-                CompanyValueSnapshot.objects.update_or_create(
-                    company=company,
-                    value_id='corporate_lobbying',
-                    defaults={
-                        'score': score,
-                        'grade': grade,
-                        'claim_uris': [claim.uri],
-                        'highlight_on_card': True,
-                        'highlight_priority': 3,
-                        'display_text': f"Lobbying: {display_amt} (2024)",
-                        'display_icon': 'megaphone',
-                        'scoring_rule_version': 1,
-                    }
-                )
-                self.stdout.write(f"  Lobbying snapshot: {company.name} = {grade}")
 
             # BBFAW tier
             bbfaw_claims = claims.filter(claim_type='FARM_WELFARE_TIER')
