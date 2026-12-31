@@ -32,6 +32,7 @@ from core.models import Claim, Company, CompanyValueSnapshot, ScoringRule
 SITE = 'https://crueltyfree.peta.org'
 LIST_API = SITE + '/wp-json/wp/v2/company'
 STATUS = {'does-not-test': 'cruelty_free', 'working-for-regulatory-change': 'working_toward', 'does-test': 'tests_on_animals'}
+NO_STATUS = {'unknown'}   # PETA lists the company without a status: no claim
 TEXT = {'cruelty_free': 'Cruelty-free', 'working_toward': 'Working toward cruelty-free', 'tests_on_animals': 'Tests on animals'}
 SECONDS_BETWEEN_REQUESTS = 1
 SUFFIXES = re.compile(r'\b(the|co|company|companies|inc|incorporated|corp|corporation|llc|ltd|limited|plc|group|holdings|sa|ag|nv)\b')
@@ -69,7 +70,7 @@ class Command(BaseCommand):
             k = key(p['title']['rendered'])
             if k in ours:
                 pages.setdefault(k, []).append(p)
-        published = skipped = 0
+        published = skipped = unknown = 0
         for k, found in sorted(pages.items()):
             companies = ours[k]
             if len(companies) > 1 or len(found) > 1:
@@ -78,6 +79,9 @@ class Command(BaseCommand):
                 continue
             company, p = companies[0], found[0]
             status, vegan, statement = self.read_page(p['link'])
+            if status == 'unknown':
+                unknown += 1
+                continue
             problems = check(company, p['link'], status, accept_changes)
             if problems:
                 self.stderr.write(self.style.ERROR(f'{company.name}: not published: ' + '; '.join(problems)))
@@ -86,7 +90,7 @@ class Command(BaseCommand):
             with transaction.atomic():
                 self.save(company, p, status, vegan, statement, rule)
             published += 1
-        self.stdout.write(f'PETA: {published} companies published, {skipped} skipped, {len(ours)} of ours looked for')
+        self.stdout.write(f'PETA: {published} companies published, {unknown} without a PETA status, {skipped} skipped, {len(ours)} of ours looked for')
 
     def get(self, url, **params):
         time.sleep(SECONDS_BETWEEN_REQUESTS)
@@ -105,7 +109,7 @@ class Command(BaseCommand):
     def read_page(self, url):
         raw = self.get(url).text
         found = re.search(r'single-company--([a-z-]+)', raw)
-        status = STATUS.get(found.group(1)) if found else None
+        status = (STATUS.get(found.group(1)) or ('unknown' if found.group(1) in NO_STATUS else None)) if found else None
         vegan = 'title="All products are vegan"' in raw
         text = page_text(raw)
         start = text.find(' Company Website ')
