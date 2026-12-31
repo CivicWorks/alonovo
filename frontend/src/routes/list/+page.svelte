@@ -68,10 +68,9 @@
             <p>A company is a constituent while its overall Alonovo grade is in the A range. The overall grade is the average of its grades across all Alonovo value groups, each group counting once.</p>
             <p>A company gets an overall grade only when it's graded on at least {MIN_ISSUES_FOR_OVERALL} issues, so a strong record on a single issue can't put it on this list by itself.</p>
             <ul>
-                <li><strong>Disqualifying override:</strong> an F on any disqualifying value
-                    ({disqualifyingValues.map(v => v.name).join(', ')}) makes the overall grade F —
-                    no amount of good behavior elsewhere compensates.</li>
-                <li><strong>Graded on a curve:</strong> companies are ranked by their average against every company with an overall grade. The top 10% get an A, the next 25% a B, the next 35% a C, the next 20% a D and the bottom 10% an F. Each letter is split into +, plain and &minus;.</li>
+                <li><strong>Automatic F:</strong> running detention or deportation for ICE (prisons, flights, tracking people down for removal) makes the overall grade F —
+                    no amount of good behavior elsewhere compensates. Other ICE contracts are averaged in.</li>
+                <li><strong>Graded on a curve in its category:</strong> a company is ranked by its average only against others in its own category (Costco against Walmart, not Nike). The top 10% get an A, the next 25% a B, the next 35% a C, the next 20% a D and the bottom 10% an F, and the best in every category gets an A. Each letter is split into +, plain and &minus;. Tobacco and private prisons are not curved and run from D+ to F.</li>
                 <li><strong>Every grade is traceable:</strong> click any company for the individual claims behind its grades, each with its source.</li>
             </ul>
             <p><a href="{base}/about">About Alonovo</a></p>

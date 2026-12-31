@@ -46,32 +46,6 @@ class BrandMappingSerializer(serializers.ModelSerializer):
 
 
 def compute_overall_grade_server(company):
-    """Server-side overall grade computation.
-
-    Mirrors frontend/src/lib/utils.ts:computeOverallGrade().
-    """
-    from .models import Value
-    snapshots = list(company.value_snapshots.all())
-    if not snapshots:
-        return None
-
-    disqualifying_slugs = set(
-        Value.objects.filter(is_disqualifying=True).values_list('slug', flat=True)
-    )
-
-    # If any disqualifying value has F grade -> overall F
-    for snap in snapshots:
-        if snap.value_id in disqualifying_slugs and snap.grade.startswith('F'):
-            return 'F'
-
-    # Average scores, map to grade
-    avg = sum(s.score for s in snapshots) / len(snapshots)
-    if avg >= 0.8:
-        return 'A'
-    if avg >= 0.3:
-        return 'B'
-    if avg >= -0.1:
-        return 'C'
-    if avg >= -0.5:
-        return 'D'
-    return 'F'
+    """Overall grade on the curve, the same one both sites show (core/grading.py)."""
+    from .grading import company_grade
+    return company_grade(company)

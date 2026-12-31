@@ -120,7 +120,7 @@ export function groupValues(values: ValueDef[], snapshots: ValueSnapshot[], weig
  * (often animal welfare alone) would decide a company's overall grade and put it at the top of
  * "best first" lists, so those companies show their per-issue grades instead.
  */
-export const MIN_ISSUES_FOR_OVERALL = 3;
+export const MIN_ISSUES_FOR_OVERALL = 2;   // same as the backend (core/grading.py ISSUES)
 
 /**
  * Overall grades are on a curve (Alice Tepper Marlin, Dec 5: "If really graded on a curve would show As").
@@ -228,6 +228,9 @@ const MIN_COMPANIES_FOR_CURVE = 20;
  * If any disqualifying value has F, overall is F.
  */
 export function computeOverallGrade(company: Company, values: ValueDef[], weights?: Record<string, number>): string | null {
+    // Without personal weights the grade is the backend's (core/grading.py): the same on this site,
+    // shoppingforabetter.world and the scanner, curved inside the company's own category
+    if (!weights && company.overall_grade !== undefined) return company.overall_grade;
     const score = overallScore(company, values, weights);
     if (score === null || score === 'F') return score;
     const scores = curveScores(values, weights);

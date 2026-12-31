@@ -3,6 +3,7 @@ from rest_framework.routers import DefaultRouter
 from .views import (CompanyViewSet, ValueViewSet, current_user, user_weights,
                      sectors_list, company_claims, vote_for_company, vote_leaderboard,
                      products_list, product_categories, deals_list, deal_categories)
+from .views_shop import shop_data
 from .views_mobile import barcode_scan, alternatives_for_company, brand_mappings_list, receipt_analyze
 
 router = DefaultRouter()
@@ -30,4 +31,6 @@ urlpatterns = [
     path('products/categories/', product_categories, name='product-categories'),
     path('deals/', deals_list, name='deals-list'),
     path('deals/categories/', deal_categories, name='deal-categories'),
+    # Shopping for a Better World page data
+    path('shop/', shop_data, name='shop-data'),
 ]

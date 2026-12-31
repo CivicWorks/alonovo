@@ -43,6 +43,9 @@ class Company(models.Model):
     ticker = models.CharField(max_length=10, db_index=True, null=True, blank=True, help_text="NYSE/NASDAQ ticker symbol")
     name = models.CharField(max_length=200, help_text="Display name for the company")
     sector = models.CharField(max_length=100, null=True, blank=True, help_text="Industry sector for filtering")
+    # Nullable so servers still running code without this field can insert companies
+    category = models.CharField(max_length=100, null=True, blank=True, db_index=True,
+        help_text="Category the overall grade is curved in, e.g. Big stores and groceries (set by set_categories)")
     website = models.URLField(max_length=500, null=True, blank=True, help_text="Company homepage URL")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

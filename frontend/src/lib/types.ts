@@ -38,6 +38,10 @@ export interface Company {
     scores: CompanyScore[];
     badges?: Badge[];
     value_snapshots?: ValueSnapshot[];
+    category?: string | null;
+    overall_grade?: string | null;        // on the curve in its category, from the backend
+    overall_grade_plain?: string | null;  // curve off
+    category_peers?: number | null;
 }
 
 export interface ClaimData {

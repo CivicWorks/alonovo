@@ -39,6 +39,22 @@ class CompanySerializer(serializers.ModelSerializer):
     scores = CompanyScoreSerializer(many=True, read_only=True)
     badges = CompanyBadgeSerializer(many=True, read_only=True)
     value_snapshots = CompanyValueSnapshotSerializer(many=True, read_only=True)
+    overall_grade = serializers.SerializerMethodField(help_text="Overall grade on the curve in its category (core/grading.py)")
+    overall_grade_plain = serializers.SerializerMethodField(help_text="Overall grade with the curve off")
+    category_peers = serializers.SerializerMethodField(help_text="Graded companies in its category, itself included")
+
+    def _grades(self, obj):
+        from .grading import all_grades
+        return all_grades().get(obj.id) or {}
+
+    def get_overall_grade(self, obj):
+        return self._grades(obj).get('grade')
+
+    def get_overall_grade_plain(self, obj):
+        return self._grades(obj).get('plain')
+
+    def get_category_peers(self, obj):
+        return self._grades(obj).get('peers')
 
     class Meta:
         model = Company
