@@ -15,7 +15,7 @@ from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
-from .grading import all_grades, data_version
+from .grading import CACHE_SECONDS as GRADES_CACHE_SECONDS, all_grades, data_version
 from .models import BrandMapping, Claim, Company, CompanyValueSnapshot, Deal, Product, Value
 from .serializers import ProductSerializer
 
@@ -97,7 +97,7 @@ def ice_blocks():
         elif 'ice_collaborator' in by:
             out[uri] = {'kind': 'stores', 'label': by['ice_collaborator'].display_text}
     for c in Claim.objects.filter(claim_type='ICE_CONTRACT', unit='USD', subject__in=out).order_by('created_at', 'id'):
-        out[c.subject].update(since=c.effective_date.isoformat(), paid=number(c.amt))     # latest total wins
+        out[c.subject].update(since=c.effective_date.isoformat(), paid=max(number(c.amt), 0))   # latest total wins; net returns show as 0
     awards = {}
     for c in Claim.objects.filter(claim_type='ICE_AWARD', subject__in=out).order_by('created_at', 'id'):
         awards.setdefault(c.subject, {})[c.source_uri] = c                               # latest claim per award page
@@ -148,7 +148,7 @@ def build():
     return out
 
 
-CACHE_SECONDS = 300
+CACHE_SECONDS = GRADES_CACHE_SECONDS   # never older than the grades /api/companies/ shows
 
 
 @api_view(['GET'])

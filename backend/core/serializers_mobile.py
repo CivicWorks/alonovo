@@ -1,6 +1,7 @@
 """Serializers for mobile API endpoints."""
 from rest_framework import serializers
 from .models import Company, CompanyValueSnapshot, CompanyBadge, BrandMapping
+from .serializers import OverallGradeFields
 
 
 class MobileValueSnapshotSerializer(serializers.ModelSerializer):
@@ -21,18 +22,14 @@ class MobileBadgeSerializer(serializers.ModelSerializer):
         fields = ['label', 'type', 'priority']
 
 
-class MobileCompanySerializer(serializers.ModelSerializer):
+class MobileCompanySerializer(OverallGradeFields, serializers.ModelSerializer):
     value_snapshots = MobileValueSnapshotSerializer(many=True, read_only=True)
     badges = MobileBadgeSerializer(many=True, read_only=True)
-    overall_grade = serializers.SerializerMethodField()
 
     class Meta:
         model = Company
-        fields = ['id', 'uri', 'ticker', 'name', 'sector',
-                  'value_snapshots', 'badges', 'overall_grade']
-
-    def get_overall_grade(self, obj):
-        return compute_overall_grade_server(obj)
+        fields = ['id', 'uri', 'ticker', 'name', 'sector', 'category',
+                  'value_snapshots', 'badges', 'overall_grade', 'overall_grade_plain', 'category_peers']
 
 
 class BrandMappingSerializer(serializers.ModelSerializer):
@@ -43,9 +40,3 @@ class BrandMappingSerializer(serializers.ModelSerializer):
         model = BrandMapping
         fields = ['brand_name', 'company_name', 'company_ticker',
                   'source', 'confidence', 'role']
-
-
-def compute_overall_grade_server(company):
-    """Overall grade on the curve, the same one both sites show (core/grading.py)."""
-    from .grading import company_grade
-    return company_grade(company)

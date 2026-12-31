@@ -4,13 +4,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework import status
 
+from .grading import all_grades, grade_rank
 from .models import Company, Value, BrandMapping
 from .barcode_providers import lookup_barcode
 from .brand_matcher import match_brand_to_company
 from .serializers_mobile import (
     MobileCompanySerializer,
     BrandMappingSerializer,
-    compute_overall_grade_server,
 )
 from .receipt_ocr import extract_text_from_image
 from .receipt_parser import parse_receipt_with_claude, match_company_to_database
@@ -242,45 +242,28 @@ ANIMAL_WELFARE_VALUES = {'farm_animal_welfare', 'cage_free_eggs', 'cruelty_free'
 
 
 def _get_alternatives(company, limit=5):
-    """Find better-rated companies in the same sector.
+    """Better-graded companies in the same category (core/grading.py grades, curve on).
 
-    Prioritizes companies with better animal welfare scores.
+    Ranked by grade, then by plain grade; among equals, better animal welfare scores first.
     """
-    if not company.sector:
+    grades = all_grades()
+    mine = grades.get(company.id) or {}
+    if not company.category:
         return []
-
-    same_sector = Company.objects.filter(
-        sector=company.sector
-    ).exclude(
-        pk=company.pk
-    ).prefetch_related('value_snapshots', 'value_snapshots__value', 'badges')
-
-    input_snapshots = list(company.value_snapshots.all())
-    if not input_snapshots:
-        input_avg = 0
-    else:
-        input_avg = sum(s.score for s in input_snapshots) / len(input_snapshots)
+    mine_rank = grade_rank(mine.get('grade'))
 
     candidates = []
-    for alt in same_sector:
-        alt_snapshots = list(alt.value_snapshots.all())
-        if not alt_snapshots:
+    for alt in Company.objects.filter(category=company.category).exclude(pk=company.pk).prefetch_related(
+            'value_snapshots', 'value_snapshots__value', 'badges'):
+        g = grades.get(alt.id) or {}
+        rank = grade_rank(g.get('grade'))
+        if rank is None or (mine_rank is not None and rank >= mine_rank):
             continue
-        alt_avg = sum(s.score for s in alt_snapshots) / len(alt_snapshots)
-        if alt_avg <= input_avg:
-            continue
+        animal_bonus = sum(0.2 for snap in alt.value_snapshots.all() if snap.value_id in ANIMAL_WELFARE_VALUES and snap.score > 0.3)
+        candidates.append((rank, grade_rank(g.get('plain')), -animal_bonus, alt))
 
-        # Bonus for animal welfare values
-        animal_bonus = 0
-        for snap in alt_snapshots:
-            if snap.value_id in ANIMAL_WELFARE_VALUES and snap.score > 0.3:
-                animal_bonus += 0.2
-
-        candidates.append((alt, alt_avg, animal_bonus))
-
-    # Sort by animal welfare bonus first, then overall score
-    candidates.sort(key=lambda x: (x[2], x[1]), reverse=True)
-    return [c[0] for c in candidates[:limit]]
+    candidates.sort(key=lambda x: x[:3])
+    return [c[3] for c in candidates[:limit]]
 
 
 def _animal_welfare_highlight(company, alternatives):

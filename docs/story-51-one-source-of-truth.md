@@ -22,12 +22,14 @@ Story: https://marten.linkedtrust.us/p/alonovo/board?story=51
 |---|---|---|
 | Overall grades moved into the backend | `backend/core/grading.py` (from alonovo-shop `design/build.py`) | Each site had its own grade code and the grades differed |
 | `overall_grade`, `overall_grade_plain`, `category`, `category_peers` on companies | `backend/core/serializers.py` | Sites show the backend grade, curve on (default) or off |
-| Scanner grade = site grade | `serializers_mobile.compute_overall_grade_server` calls `grading` | `/api/scan/` had a third, simpler formula |
+| Scanner grade = site grade | `serializers.OverallGradeFields`, shared by the web and mobile serializers | `/api/scan/` had a third, simpler formula |
+| Scanner alternatives ranked by grade in the same category | `views_mobile._get_alternatives` | It ranked by a flat average and suggested worse-graded companies |
 | `/api/shop/` | `backend/core/views_shop.py` | The shop read a `data.json` copy; now it reads the database |
 | `Company.category` | migration 0012, admin | The curve is inside a category (Costco against Walmart) |
 | `Claim.end_date` | migration 0013, admin | A contract's period of performance end has its own column |
 | `ScoringRule.grade_for()` | `backend/core/models.py` | The same threshold function was copied into 7 commands |
-| ICE contracts imported weekly from usaspending.gov | `import_ice_awards`, `deploy/crontab` | Was a one-time file; now live, checked before publishing |
+| ICE contracts imported weekly from usaspending.gov | `import_ice_awards`, `deploy/crontab` | Was a one-time file; now live, checked before publishing. A company with no positive total since 2024-10-01 has no ICE contracts finding (Ecolab, UPS) |
+| ICE contracts rule v2 | `ScoringRule` | v1 gave an A to any total under $1,000 |
 | Automatic F only for `ice_detention` | `Value.is_disqualifying`; `ice_collaborator` and `tobacco_products` no longer | Owner's rules: detention, deportation flights or tracking people for ICE is an F; nothing else is automatic |
 | `ice_detention` claims for SOSi, Government Support Services, Gravitas (skip tracing), Palantir (case management), Avelo (deportation flights) | claims `urn:alonovo:2026-12-31:*:ice-detention`, scoring rule v2 | Each automatic F now has its own claim with the exact award page or news story |
 | Target and Avelo news quotes | `ICE_NEWS` claims | Quoted word for word with link, as the shop shows them |
@@ -59,7 +61,7 @@ created were deleted the same day and replaced by the live import (backup: `back
 - Products (459) are from seed lists (`top_grocery_products_2026`, `blackfriday_2026`), not a live feed.
 - Personal weights on Alonovo still change the letter in the browser; the shop's "cares" only change the order.
 - No curve on/off switch on Alonovo yet (the story asks that it is always clear which is shown).
-- Ecolab and UPS: ICE totals since 2024-10-01 are negative; their older ICE grades are left as they were.
+- Claims that break the provenance rules (ESG graded on the wrong scale, home-page sources, missing statements): ticket 006.
 - Green America, B Lab, PETA, best sellers: ticket 005. The shop hides Green America (`NOT_ALLOWED` in `views_shop.py`); Alonovo still shows it.
 - No way for customers to reach us on the shop ("Get involved" has no link).
 - No CI/CD yet: deploys are by hand on the VM.

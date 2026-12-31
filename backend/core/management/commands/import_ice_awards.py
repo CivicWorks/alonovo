@@ -6,10 +6,11 @@ awarded it since SINCE, checks what it read (check()), and only then writes, in 
   in the government's own words, amt in USD, effective_date and end_date = period of performance,
   source_uri = the award's page on usaspending.gov
 - one ICE_CONTRACT claim with the total obligated to it since SINCE, amt in USD
-Claims are immutable: an award or total that changed gets a new claim, its URI ending in the date read, and readers
+Claims are immutable: an award or total that changed gets a new claim, its URI ending in the time read, and readers
 take the latest claim per award page. The ice_contracts snapshot is then set from the latest total with the
-ice_contracts scoring rule (thresholds in millions). A company with no positive total keeps its snapshot as it is,
-and the command says so.
+ice_contracts scoring rule (thresholds in millions). A company whose total since SINCE is not positive (nothing
+awarded, or more returned than awarded) has no current ICE contracts: its ice_contracts snapshot is removed.
+One company failing to read (network, API error) is reported and the others still run; the exit code is 1.
 
 Whether a company runs detention or deportation (an F overall) is not decided here: that is an ice_detention claim
 with its own source.
@@ -24,6 +25,7 @@ from decimal import Decimal
 import requests
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 from django.utils.text import slugify
 
 from core.barcode_providers import USER_AGENT
@@ -96,18 +98,28 @@ class Command(BaseCommand):
         self.session = requests.Session()
         self.session.headers['User-Agent'] = USER_AGENT
         self.today = date.today()
+        self.stamp = timezone.now().strftime('%Y-%m-%dT%H%M%S')
+        failed = []
         for name in names:
             found = Company.objects.filter(name=name).first()
             if found is None:
                 raise CommandError(f'No company named {name!r}')
             search, starts = RECIPIENTS[name]
-            awards, total = self.read(search, starts)
+            try:
+                awards, total = self.read(search, starts)
+            except (requests.RequestException, KeyError, ValueError) as e:
+                self.stderr.write(self.style.ERROR(f'{name}: not read: {e}'))
+                failed.append(name)
+                continue
             problems = check(awards, total, latest_total(found), accept_drop)
             if problems:
                 self.stderr.write(self.style.ERROR(f'{name}: not published: ' + '; '.join(problems)))
+                failed.append(name)
                 continue
             with transaction.atomic():
                 self.save(found, awards, total, rule)
+        if failed:
+            raise CommandError(f'Not imported: {", ".join(failed)}')
 
     def post(self, path, body):
         time.sleep(SECONDS_BETWEEN_REQUESTS)
@@ -143,13 +155,13 @@ class Command(BaseCommand):
             if old and (old.object, old.statement, old.amt, iso(old.effective_date), iso(old.end_date)) == \
                     (fields['object'], fields['statement'], usd, fields['effective_date'], fields['end_date']):
                 continue
-            uri = 'urn:usaspending:award:' + a['generated_internal_id'] + (f':{self.today}' if old else '')
+            uri = 'urn:usaspending:award:' + a['generated_internal_id'] + (f':{self.stamp}' if old else '')
             latest[page] = self.claim(uri, subject=company.uri, claim_type='ICE_AWARD', unit='USD', source_uri=page, **fields)
             new += 1
 
         current = latest_total(company)
         if current is None or current.amt != total:
-            uri = f'urn:usaspending:ice-total:{slug}:{SINCE}' + (f':{self.today}' if current else '')
+            uri = f'urn:usaspending:ice-total:{slug}:{SINCE}' + (f':{self.stamp}' if current else '')
             current = self.claim(
                 uri, subject=company.uri, claim_type='ICE_CONTRACT', amt=Decimal(total), unit='USD',
                 effective_date=SINCE, source_uri=API + 'spending_by_category/recipient/',
@@ -165,8 +177,10 @@ class Command(BaseCommand):
                 'display_icon': 'warning', 'scoring_rule_version': rule.version})
             self.stdout.write(f'{company.name}: ${total:,} since {SINCE}, {len(awards)} awards, ICE contracts {grade}; {new} new claims')
         else:
+            removed, _ = CompanyValueSnapshot.objects.filter(company=company, value_id='ice_contracts').delete()
             self.stdout.write(self.style.WARNING(
-                f'{company.name}: total since {SINCE} is ${total:,}; ICE contracts snapshot left as it is; {new} new claims'))
+                f'{company.name}: total since {SINCE} is ${total:,}, no current ICE contracts'
+                f'{"; ICE contracts finding removed" if removed else ""}; {new} new claims'))
 
 
 def check(awards, total, previous, accept_drop):

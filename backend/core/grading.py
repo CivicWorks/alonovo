@@ -50,6 +50,14 @@ def raw(gs):
     return sum(g['s'] for g in gs) / len(gs) if len(gs) >= ISSUES else None
 
 
+GRADE_ORDER = [f'{x}{s}' for x in 'ABCD' for s in ('+', '', '-')] + ['F']
+
+
+def grade_rank(grade):
+    """0 for A+, up to 12 for F; None for no overall grade. Lower is better."""
+    return GRADE_ORDER.index(grade) if grade in GRADE_ORDER else None
+
+
 def curve(score, ranked):
     if score is None or score == 'F':
         return score
