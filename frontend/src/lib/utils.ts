@@ -158,7 +158,8 @@ function overallScore(company: Company, values: ValueDef[], weights?: Record<str
     }
 
     // A disqualifying F stands on its own; any other overall grade needs enough issues
-    if (groups.length < MIN_ISSUES_FOR_OVERALL) return null;
+    // Issues checked = findings, not groups: groups only decide how findings are averaged (same as core/grading.py)
+    if (groups.reduce((n, g) => n + g.snapshots.length, 0) < MIN_ISSUES_FOR_OVERALL) return null;
 
     if (weights) {
         // Weighted average across groups; group weight = max weight of its values

@@ -110,7 +110,7 @@
                 </div>
                 {#if true}
                     {@const overall = computeOverallGrade(company, values, activeWeights)}
-                    {@const issueCount = groupValues(values, company.value_snapshots || [], activeWeights).length}
+                    {@const issueCount = groupValues(values, company.value_snapshots || [], activeWeights).reduce((n, g) => n + g.snapshots.length, 0)}
                     {#if overall}
                         <div class="grade-badge {getGradeClass(overall)}">
                             {overall}

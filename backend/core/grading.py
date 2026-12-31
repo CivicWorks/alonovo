@@ -1,7 +1,7 @@
 """Overall grades, in one place for both sites and the scanner.
 
 Moved from https://github.com/CivicWorks/alonovo-shop design/build.py, rules in that repo's README:
-average inside a group, average the groups, at least 2 groups, running detention or deportation for ICE
+average inside a group, average the groups, at least 2 issues checked, running detention or deportation for ICE
 is an F overall (an F on a value marked is_disqualifying: ICE detention and deportation), then a curve inside the
 company's own category (Company.category) where the best gets an A.
 Tobacco and private prisons run from D to F, with no curve. Every company gets both grades: on the curve
@@ -16,7 +16,8 @@ from django.db.models import Count, Max
 from .models import Claim, Company, CompanyValueSnapshot, Value
 
 D_TO_F = {'Tobacco', 'Private prisons'}       # never better than D+, and no curve, so better and worse still differ
-ISSUES = 2                                    # issues checked before a company gets an overall grade
+ISSUES = 2                                    # issues checked (values with a finding) before a company gets an overall grade;
+                                              # groups only decide how findings are averaged, not how many count
 
 
 def letter(score):
@@ -47,7 +48,8 @@ def groups(snapshots, values):
 def raw(gs):
     if any(g['x'] for g in gs):
         return 'F'
-    return sum(g['s'] for g in gs) / len(gs) if len(gs) >= ISSUES else None
+    issues = sum(len(g['i']) for g in gs)
+    return sum(g['s'] for g in gs) / len(gs) if issues >= ISSUES else None
 
 
 GRADE_ORDER = [f'{x}{s}' for x in 'ABCD' for s in ('+', '', '-')] + ['F']
