@@ -114,7 +114,10 @@ def ice_blocks():
 def build():
     grades = all_grades(NOT_ALLOWED)
     values = {v.slug: v for v in Value.objects.all() if v.slug not in NOT_ALLOWED}
-    companies = list(Company.objects.filter(value_snapshots__isnull=False).distinct())   # as /api/companies/ lists them
+    # companies with findings (as /api/companies/ lists them), and brands graded through their owner
+    companies = list(Company.objects.filter(models.Q(value_snapshots__isnull=False) | models.Q(parent__isnull=False)).distinct())
+    companies = [c for c in companies if c.value_snapshots.exists() or grades[c.id]['grade']]
+    listed = {c.id for c in companies}
     by_name = {c.name: c.id for c in companies}
     ice = ice_blocks()
     brands = {}
@@ -146,6 +149,8 @@ def build():
         g.append({'n': v.name, 'd': v.description})
     out = {'companies': {c.id: {'n': c.name, 'k': c.ticker or c.id, 'g': grades[c.id]['grade'], 'p': grades[c.id]['plain'],
                                 'c': grades[c.id]['category'], 'n2': grades[c.id]['peers'], 'v': grades[c.id]['groups'],
+                                **({'o': c.parent_id} if c.parent_id in listed else {}),
+                                **({'from': grades[c.id]['owner']} if grades[c.id]['owner'] else {}),
                                 **({'ice': ice[c.uri]} if c.uri in ice else {})} for c in companies},
            'brands': brands, 'items': items, 'issues': issues}
     return out

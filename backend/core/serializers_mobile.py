@@ -29,7 +29,7 @@ class MobileCompanySerializer(OverallGradeFields, serializers.ModelSerializer):
     class Meta:
         model = Company
         fields = ['id', 'uri', 'ticker', 'name', 'sector', 'category',
-                  'value_snapshots', 'badges', 'overall_grade', 'overall_grade_plain', 'category_peers']
+                  'value_snapshots', 'badges', 'overall_grade', 'overall_grade_plain', 'category_peers', 'grade_from']
 
 
 class BrandMappingSerializer(serializers.ModelSerializer):

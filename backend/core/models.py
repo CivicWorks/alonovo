@@ -46,6 +46,8 @@ class Company(models.Model):
     name = models.CharField(max_length=200, help_text="Display name for the company")
     sector = models.CharField(max_length=100, null=True, blank=True, help_text="Industry sector for filtering")
     # Nullable so servers still running code without this field can insert companies
+    parent = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, related_name='brands',
+        help_text="Company that owns this one (a brand's owner), e.g. Tom's of Maine -> Colgate-Palmolive. Set by link_brand_companies.")
     category = models.CharField(max_length=100, null=True, blank=True, db_index=True,
         help_text="Category the overall grade is curved in, e.g. Big stores and groceries. Edit in admin.")
     website = models.URLField(max_length=500, null=True, blank=True, help_text="Company homepage URL")
@@ -89,6 +91,9 @@ class Value(models.Model):
         help_text='Group name for frontend collapse. Empty = show individually.')
     display_group_order = models.IntegerField(default=0,
         help_text='Sort order for groups and ungrouped values in UI')
+    # Overall grade: findings average into their group, groups into their area, areas into the overall grade
+    area = models.CharField(max_length=100, blank=True, default='',
+        help_text='Major area the group belongs to, e.g. Animals, Workers, Planet. Empty = the group is its own area.')
 
     # Card display
     card_display_template = models.CharField(max_length=200, blank=True,

@@ -1,11 +1,13 @@
 """Overall grades, in one place for both sites and the scanner.
 
 Moved from https://github.com/CivicWorks/alonovo-shop design/build.py, rules in that repo's README:
-average inside a group, average the groups, at least 2 issues checked, running detention or deportation for ICE
+findings average into their group (Value.display_group), groups into their area (Value.area), areas into the
+overall grade, each counting equally; at least 2 issues checked (findings, whatever their groups), running detention or deportation for ICE
 is an F overall (an F on a value marked is_disqualifying: ICE detention and deportation), then a curve inside the
 company's own category (Company.category) where the best gets an A.
 Tobacco and private prisons run from D to F, with no curve. Every company gets both grades: on the curve
-(the default) and plain.
+(the default) and plain. A company without enough findings of its own (a brand) shows its owner's grades
+(Company.parent), marked with 'owner'.
 """
 import collections
 import hashlib
@@ -40,7 +42,8 @@ def groups(snapshots, values):
     for name, snaps in found.items():
         fail = any(values[s.value_id].is_disqualifying and s.grade.startswith('F') for s in snaps)
         score = -1 if fail else sum(s.score for s in snaps) / len(snaps)
-        out.append({'n': name, 's': round(score, 3), 'g': 'F' if fail else letter(score), 'x': fail,
+        area = next((values[s.value_id].area for s in snaps if values[s.value_id].area), '') or name
+        out.append({'n': name, 'a': area, 's': round(score, 3), 'g': 'F' if fail else letter(score), 'x': fail,
                     'i': [{'n': values[s.value_id].name, 'g': s.grade, 't': s.display_text, 'u': s.claim_uris} for s in snaps]})
     return out
 
@@ -48,8 +51,12 @@ def groups(snapshots, values):
 def raw(gs):
     if any(g['x'] for g in gs):
         return 'F'
-    issues = sum(len(g['i']) for g in gs)
-    return sum(g['s'] for g in gs) / len(gs) if issues >= ISSUES else None
+    if sum(len(g['i']) for g in gs) < ISSUES:
+        return None
+    areas = collections.defaultdict(list)
+    for g in gs:
+        areas[g['a']].append(g['s'])
+    return sum(sum(s) / len(s) for s in areas.values()) / len(areas)
 
 
 GRADE_ORDER = [f'{x}{s}' for x in 'ABCD' for s in ('+', '', '-')] + ['F']
@@ -98,7 +105,16 @@ def compute(exclude=()):
             if isinstance(score, float) and score == ranked[-1] and grade[0] != 'A':
                 grade = 'A-'                                     # someone in every category has an A
             plain = letter(score) if isinstance(score, float) else score
-        out[i] = {'grade': grade, 'plain': plain, 'category': where[i], 'peers': len(peers[where[i]]), 'groups': g}
+        out[i] = {'grade': grade, 'plain': plain, 'category': where[i], 'peers': len(peers[where[i]]), 'groups': g, 'owner': None}
+    parents = {c.id: c.parent_id for c in companies}
+    for i, x in out.items():
+        if x['grade'] is None:
+            owner, seen = parents.get(i), {i}
+            while owner and owner not in seen and out[owner]['grade'] is None:   # nearest owner with a grade
+                seen.add(owner)
+                owner = parents.get(owner)
+            if owner and owner not in seen:
+                x.update(grade=out[owner]['grade'], plain=out[owner]['plain'], owner=owner)
     return out
 
 

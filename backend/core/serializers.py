@@ -40,6 +40,7 @@ class OverallGradeFields(serializers.Serializer):
     overall_grade = serializers.SerializerMethodField(help_text="Overall grade on the curve in its category (core/grading.py)")
     overall_grade_plain = serializers.SerializerMethodField(help_text="Overall grade with the curve off")
     category_peers = serializers.SerializerMethodField(help_text="Graded companies in its category, itself included")
+    grade_from = serializers.SerializerMethodField(help_text="Id of the owner whose grade this is, when the company has too few findings of its own")
 
     def _grades(self, obj):
         if not hasattr(self.root, '_all_grades'):
@@ -55,6 +56,9 @@ class OverallGradeFields(serializers.Serializer):
 
     def get_category_peers(self, obj):
         return self._grades(obj).get('peers')
+
+    def get_grade_from(self, obj):
+        return self._grades(obj).get('owner')
 
 
 class CompanySerializer(OverallGradeFields, serializers.ModelSerializer):
@@ -72,7 +76,7 @@ class ValueSerializer(serializers.ModelSerializer):
         model = Value
         fields = ['slug', 'name', 'description', 'value_type',
                   'is_fixed', 'is_disqualifying', 'min_weight',
-                  'display_group', 'display_group_order',
+                  'display_group', 'display_group_order', 'area',
                   'card_display_template', 'card_icon']
 
 

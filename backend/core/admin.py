@@ -60,7 +60,8 @@ class ClaimAdmin(admin.ModelAdmin):
 
 @admin.register(Company)
 class CompanyAdmin(admin.ModelAdmin):
-    list_display = ['ticker', 'name', 'sector', 'category', 'website', 'snapshot_count', 'badge_count', 'created_at']
+    list_display = ['ticker', 'name', 'sector', 'category', 'parent', 'website', 'snapshot_count', 'badge_count', 'created_at']
+    autocomplete_fields = ['parent']
     list_filter = ['category', 'sector']
     search_fields = ['ticker', 'name', 'uri']
     readonly_fields = ['created_at', 'updated_at']
@@ -69,7 +70,7 @@ class CompanyAdmin(admin.ModelAdmin):
     actions = ['recompute_snapshots']
     fieldsets = (
         (None, {
-            'fields': ('uri', 'ticker', 'name', 'sector', 'category', 'website'),
+            'fields': ('uri', 'ticker', 'name', 'sector', 'category', 'parent', 'website'),
         }),
         ('Timestamps', {
             'fields': ('created_at', 'updated_at'),
@@ -166,10 +167,10 @@ class CompanyScoreAdmin(admin.ModelAdmin):
 @admin.register(Value)
 class ValueAdmin(admin.ModelAdmin):
     list_display = [
-        'slug', 'name', 'value_type', 'display_group',
+        'slug', 'name', 'value_type', 'display_group', 'area',
         'is_fixed', 'is_disqualifying', 'min_weight',
     ]
-    list_filter = ['value_type', 'is_fixed', 'is_disqualifying']
+    list_filter = ['area', 'value_type', 'is_fixed', 'is_disqualifying']
     search_fields = ['name', 'slug', 'description']
     readonly_fields = ['created_at', 'updated_at']
     inlines = [ScoringRuleInline]
@@ -181,7 +182,7 @@ class ValueAdmin(admin.ModelAdmin):
             'fields': ('is_fixed', 'is_disqualifying', 'min_weight'),
         }),
         ('Display', {
-            'fields': ('display_group', 'display_group_order', 'card_display_template', 'card_icon'),
+            'fields': ('display_group', 'display_group_order', 'area', 'card_display_template', 'card_icon'),
         }),
         ('Timestamps', {
             'fields': ('created_at', 'updated_at'),
