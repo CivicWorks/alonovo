@@ -5,3 +5,5 @@
 0 5 * * 1        cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py import_ice_awards >> /opt/alonovo/logs/import_ice_awards.log 2>&1
 # Animal-testing status from PETA company pages, weekly
 30 5 * * 1       cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py import_peta_cruelty_free >> /opt/alonovo/logs/import_peta_cruelty_free.log 2>&1
+# Human rights benchmark scores from the World Benchmarking Alliance, weekly
+0 6 * * 2        cd /opt/alonovo/backend && set -a && . ./.env && set +a && .venv/bin/python manage.py import_wba_benchmarks >> /opt/alonovo/logs/import_wba_benchmarks.log 2>&1

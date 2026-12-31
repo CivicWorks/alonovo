@@ -28,6 +28,7 @@ from django.db import transaction
 
 from core.barcode_providers import USER_AGENT
 from core.models import Claim, Company, CompanyValueSnapshot, ScoringRule
+from core.names import name_key as key
 
 SITE = 'https://crueltyfree.peta.org'
 LIST_API = SITE + '/wp-json/wp/v2/company'
@@ -35,16 +36,6 @@ STATUS = {'does-not-test': 'cruelty_free', 'working-for-regulatory-change': 'wor
 NO_STATUS = {'unknown'}   # PETA lists the company without a status: no claim
 TEXT = {'cruelty_free': 'Cruelty-free', 'working_toward': 'Working toward cruelty-free', 'tests_on_animals': 'Tests on animals'}
 SECONDS_BETWEEN_REQUESTS = 1
-SUFFIXES = re.compile(r'\b(the|co|company|companies|inc|incorporated|corp|corporation|llc|ltd|limited|plc|group|holdings|sa|ag|nv)\b')
-
-
-def key(name):
-    """Name for matching: no parenthetical owner, no company suffixes, letters and digits only."""
-    name = html.unescape(name).lower().replace('’', "'")
-    name = re.sub(r'\(.*?\)', ' ', name).replace('&', ' and ')
-    return re.sub(r'[^a-z0-9]', '', SUFFIXES.sub(' ', name))
-
-
 def page_text(raw):
     t = html.unescape(re.sub(r'<script.*?</script>|<style.*?</style>', ' ', raw, flags=re.S))
     return ' '.join(re.sub(r'<[^>]+>', ' ', t).split())
