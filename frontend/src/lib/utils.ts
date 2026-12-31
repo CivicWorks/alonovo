@@ -120,7 +120,7 @@ export function groupValues(values: ValueDef[], snapshots: ValueSnapshot[], weig
  * (often animal welfare alone) would decide a company's overall grade and put it at the top of
  * "best first" lists, so those companies show their per-issue grades instead.
  */
-export const MIN_ISSUES_FOR_OVERALL = 2;   // same as the backend (core/grading.py ISSUES)
+export const MIN_ISSUES_FOR_OVERALL = 1;   // same as the backend (core/grading.py ISSUES)
 
 /**
  * Overall grades are on a curve (Alice Tepper Marlin, Dec 5: "If really graded on a curve would show As").

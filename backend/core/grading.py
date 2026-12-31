@@ -2,9 +2,10 @@
 
 Moved from https://github.com/CivicWorks/alonovo-shop design/build.py, rules in that repo's README:
 findings average into their group (Value.display_group), groups into their area (Value.area), areas into the
-overall grade, each counting equally; at least 2 issues checked (findings, whatever their groups), running detention or deportation for ICE
+overall grade, each counting equally; one finding is enough for an overall grade; running detention or deportation for ICE
 is an F overall (an F on a value marked is_disqualifying: ICE detention and deportation), then a curve inside the
-company's own category (Company.category) where the best gets an A.
+company's own category (Company.category): the best is lifted to an A+, the worst is not moved, the rest are lifted
+in proportion (curve()), so no grade goes down and the gaps between companies stay.
 Tobacco and private prisons run from D to F, with no curve. Every company gets both grades: on the curve
 (the default) and plain. A company without enough findings of its own (a brand) shows its owner's grades
 (Company.parent), marked with 'owner'.
@@ -18,7 +19,7 @@ from django.db.models import Count, Max
 from .models import Claim, Company, CompanyValueSnapshot, Value
 
 D_TO_F = {'Tobacco', 'Private prisons'}       # never better than D+, and no curve, so better and worse still differ
-ISSUES = 2                                    # issues checked (values with a finding) before a company gets an overall grade;
+ISSUES = 1                                    # issues checked (values with a finding) before a company gets an overall grade;
                                               # groups only decide how findings are averaged, not how many count
 
 
@@ -68,17 +69,13 @@ def grade_rank(grade):
 
 
 def curve(score, ranked):
-    if score is None or score == 'F':
+    """Lift inside a category: the best is lifted to 1.0 (an A+), the worst is not moved, everyone between is lifted
+    in proportion. Nobody goes down, the order and the gaps between companies stay."""
+    if score is None or score == 'F' or not ranked:
         return score
-    below = sum(1 for n in ranked if n < score - 1e-9)
-    same = sum(1 for n in ranked if abs(n - score) <= 1e-9)
-    place, start = 1 - (below + same/2) / len(ranked), 0
-    for name, share in (('A', .1), ('B', .25), ('C', .35), ('D', .2)):
-        if place < start + share:
-            part = (place - start) / share
-            return name + ('+' if part < 1/3 else '' if part < 2/3 else '-')
-        start += share
-    return 'F'
+    best, worst = ranked[-1], ranked[0]
+    lifted = score if best <= worst else score + (1 - best) * (score - worst) / (best - worst)
+    return letter(min(lifted, 1.0))
 
 
 def compute(exclude=()):
@@ -102,8 +99,6 @@ def compute(exclude=()):
             grade = plain = letter(score) if isinstance(score, float) else score
         else:
             grade = curve(score, ranked)
-            if isinstance(score, float) and score == ranked[-1] and grade[0] != 'A':
-                grade = 'A-'                                     # someone in every category has an A
             plain = letter(score) if isinstance(score, float) else score
         out[i] = {'grade': grade, 'plain': plain, 'category': where[i], 'peers': len(peers[where[i]]), 'groups': g, 'owner': None}
     parents = {c.id: c.parent_id for c in companies}
