@@ -1,8 +1,11 @@
 """Import products of one category from Open Food Facts (openfoodfacts.org), the open food product database.
 
 Read, check, then publish. Reads every US product Open Food Facts files under --off-category, keeps those whose brand
-we can tie to a company (a BrandMapping for the brand, or a company of that name), and creates or updates one Product
+we can tie to a company, and creates or updates one Product
 per barcode with its taxonomy category (--taxonomy, a ProductCategory path), name, brand, photo and kind.
+The company is the product's brand owner as Open Food Facts records it ("Mars, Incorporated") when that is one of
+our companies (core.names), otherwise the owner of the brand name (BrandMapping, or a company of that name). The brand
+owner comes first because brand names collide: Dove chocolate is Mars, Dove soap is Unilever.
 Brands we cannot tie to a company are listed at the end, most products first, so their owners can be added.
 
 Checks per product: a barcode of 8 to 14 digits, a name and a brand. Products are not claims: they are updated in
@@ -24,6 +27,7 @@ from django.db import transaction
 
 from core.barcode_providers import USER_AGENT
 from core.models import BrandMapping, Company, Product, ProductCategory
+from core.names import name_key
 
 SEARCH = 'https://us.openfoodfacts.org/cgi/search.pl'
 PAGE_SIZE = 100
@@ -51,6 +55,10 @@ class Command(BaseCommand):
             raise CommandError(f'No ProductCategory {taxonomy!r}; run import_product_taxonomy first')
         owners = {m.brand_name_normalized: m.company for m in BrandMapping.objects.select_related('company').order_by('confidence')}
         owners.update({norm(c.name): c for c in Company.objects.all() if norm(c.name) not in owners})
+        by_key = {}
+        for c in Company.objects.all():
+            by_key.setdefault(name_key(c.name), []).append(c)
+        companies_named = {k: cs[0] for k, cs in by_key.items() if len(cs) == 1 and len(k) >= 3}
         session = requests.Session()
         session.headers['User-Agent'] = USER_AGENT
         created = updated = 0
@@ -60,7 +68,7 @@ class Command(BaseCommand):
                 'action': 'process', 'json': 1, 'page': page, 'page_size': PAGE_SIZE,
                 'tagtype_0': 'categories', 'tag_contains_0': 'contains', 'tag_0': off_category,
                 'tagtype_1': 'countries', 'tag_contains_1': 'contains', 'tag_1': 'united-states',
-                'fields': 'code,product_name,brands,image_front_url'})
+                'fields': 'code,product_name,brands,brand_owner,image_front_url'})
             if r.status_code == 401:          # Open Food Facts does not serve anonymous searches this deep
                 self.stdout.write(self.style.WARNING(f'page {page}: Open Food Facts answered 401; stopping here'))
                 break
@@ -76,12 +84,13 @@ class Command(BaseCommand):
                     if problem:
                         rejected[problem] += 1
                         continue
+                    owner = companies_named.get(name_key(p.get('brand_owner') or ''))
                     brand = next((b for b in brands if norm(b) in owners), None)
-                    if brand is None:
+                    if owner is None and brand is None:
                         unmatched[brands[0]] += 1
                         continue
                     _, made = Product.objects.update_or_create(barcode=code, source=SOURCE, defaults={
-                        'name': name[:300], 'brand_name': brand[:200], 'company': owners[norm(brand)],
+                        'name': name[:300], 'brand_name': (brand or brands[0])[:200], 'company': owner or owners[norm(brand)],
                         'category': kind, 'product_type': kind, 'taxonomy': node,
                         'image_url': p.get('image_front_url') or None})
                     created += made
