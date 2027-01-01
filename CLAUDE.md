@@ -12,14 +12,15 @@ Consumer-facing app for ethical company ratings. Know before you buy, know befor
 
 ## DO NOT (read this first)
 
-1. **DO NOT drop, reset, or truncate the database.** The data is real, sourced from OpenSecrets, BBFAW, EggTrack, USASpending, S&P Global, and Yahoo Finance. There are 280+ companies and 300+ claims. If you need to undo something, restore from backup (see below).
-2. **DO NOT run `python manage.py flush` or `migrate --run-syncdb` or delete migration files.**
-3. **DO NOT edit `backend/alonovo/settings.py`** unless you fully understand the OAuth, CSRF, and template configuration. Incorrect changes will break Google login for all users.
-4. **DO NOT change the frontend API URL** in `frontend/.env.development`. It must be `https://alonovo.cooperation.org/api` — not localhost. The browser makes API calls, not the server.
-5. **Frontend changes are not live until a rebuild.** Production nginx serves the static build in `frontend/build/`; there is no hot-reloading dev server in production. Rebuilding is a production deploy: ask the team lead first, back up `build/`, then run `npm run build` as `deploy` (see "Production VM" below).
-6. **DO NOT kill gunicorn or stop the systemd services.** Reload the backend gracefully instead (see "Production VM" below).
-7. **DO NOT modify Claims** — they are immutable by design. The model raises `ValidationError` on update. Create new claims instead.
-8. **DO NOT remove the `{#if true}` wrapper around `{@const}` in Svelte templates** — Svelte 5 requires `@const` inside block tags.
+1. **DATA NEVER FLOWS FROM DEV TO PROD. Do not push dev data to prod, ever: test data might be in dev.** The prod site runs off `alonovo_prod`; dev runs off `alonovo_dev`. Dev can be synced from prod (`deploy/sync-dev-from-prod.sh`). Experiment with pulling fresh data into dev; when we like it, we pull it directly into prod.
+2. **DO NOT drop, reset, or truncate the database.** The data is real, sourced from OpenSecrets, BBFAW, EggTrack, USASpending, S&P Global, and Yahoo Finance. There are 280+ companies and 300+ claims. If you need to undo something, restore from backup (see below).
+3. **DO NOT run `python manage.py flush` or `migrate --run-syncdb` or delete migration files.**
+4. **DO NOT edit `backend/alonovo/settings.py`** unless you fully understand the OAuth, CSRF, and template configuration. Incorrect changes will break Google login for all users.
+5. **DO NOT change the frontend API URL** in `frontend/.env.development`. It must be `https://alonovo.cooperation.org/api` — not localhost. The browser makes API calls, not the server.
+6. **Frontend changes are not live until a rebuild.** Production nginx serves the static build in `frontend/build/`; there is no hot-reloading dev server in production. Rebuilding is a production deploy: ask the team lead first, back up `build/`, then run `npm run build` as `deploy` (see "Production VM" below).
+7. **DO NOT kill gunicorn or stop the systemd services.** Reload the backend gracefully instead (see "Production VM" below).
+8. **DO NOT modify Claims** — they are immutable by design. The model raises `ValidationError` on update. Create new claims instead.
+9. **DO NOT remove the `{#if true}` wrapper around `{@const}` in Svelte templates** — Svelte 5 requires `@const` inside block tags.
 
 ---
 
