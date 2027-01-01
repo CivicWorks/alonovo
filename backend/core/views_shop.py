@@ -117,11 +117,14 @@ def build():
     grades = all_grades()
     values = {v.slug: v for v in Value.objects.published() if v.slug not in NOT_SHOWN}
     hidden = {v.name for v in Value.objects.filter(slug__in=NOT_SHOWN)}
+    uris = {u for g in grades.values() for grp in g['groups'] for i in grp['i'] for u in i['u']}
+    source = {c.uri: {'u': c.source_uri, 'on': c.effective_date.isoformat() if c.effective_date else ''}
+              for c in Claim.objects.filter(uri__in=uris).exclude(source_uri='').only('uri', 'source_uri', 'effective_date')}
 
     def shown_groups(groups):
         out = []
         for g in groups:
-            items = [i for i in g['i'] if i['n'] not in hidden]
+            items = [{**i, 's': [source[u] for u in i['u'] if u in source]} for i in g['i'] if i['n'] not in hidden]   # s: the documents each finding was read from
             if items:
                 out.append({**g, 'i': items})
         return out
