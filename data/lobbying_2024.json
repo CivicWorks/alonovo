@@ -1,147 +1,167 @@
 {
-  "source": "OpenSecrets/Statista 2024 data",
-  "last_updated": "2025-01-03",
+  "source": "OpenSecrets organization profiles; same numbers as data/checked_scores.jsonl, which the importers read",
+  "last_updated": "2026-12-31",
   "criterion": "lobbying",
   "companies": [
     {
       "name": "Meta Platforms",
       "ticker": "META",
       "sector": "Technology",
-      "lobbying_spend_2024": 18850000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 24430000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/meta/summary?id=D000033563"
     },
     {
       "name": "Amazon",
       "ticker": "AMZN",
       "sector": "Retail/Technology",
-      "lobbying_spend_2024": 14200000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 19140000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/amazon-com/summary?id=D000023883"
     },
     {
       "name": "Verizon Communications",
       "ticker": "VZ",
       "sector": "Telecommunications",
       "lobbying_spend_2024": 11380000,
-      "consumer_facing": true
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/verizon-communications/summary?id=D000000079"
     },
     {
       "name": "Alphabet (Google)",
       "ticker": "GOOGL",
       "sector": "Technology",
-      "lobbying_spend_2024": 11060000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 14790000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/alphabet-inc/summary?id=d000067823"
     },
     {
       "name": "General Motors",
       "ticker": "GM",
       "sector": "Automotive",
-      "lobbying_spend_2024": 10540000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 14230000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/general-motors/summary?id=D000000155"
     },
     {
       "name": "Comcast",
       "ticker": "CMCSA",
       "sector": "Telecommunications/Media",
-      "lobbying_spend_2024": 10520000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 13931000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/comcast-corp/summary?id=d000000461"
     },
     {
       "name": "Walmart",
       "ticker": "WMT",
       "sector": "Retail",
       "lobbying_spend_2024": 7240000,
-      "consumer_facing": true
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/walmart-inc/summary?id=D000000367"
     },
     {
       "name": "AT&T",
       "ticker": "T",
       "sector": "Telecommunications",
-      "lobbying_spend_2024": 6000000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 12050000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/at-t-inc/summary?id=d000000076"
     },
     {
       "name": "Microsoft",
       "ticker": "MSFT",
       "sector": "Technology",
-      "lobbying_spend_2024": 5140000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 10353764,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/microsoft-corp/summary?id=D000000115"
     },
     {
       "name": "JPMorgan Chase",
       "ticker": "JPM",
       "sector": "Banking",
       "lobbying_spend_2024": 3600000,
-      "consumer_facing": true
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/jpmorgan-chase-co/summary?id=d000000103"
     },
     {
       "name": "Bank of America",
       "ticker": "BAC",
       "sector": "Banking",
-      "lobbying_spend_2024": 3200000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 2400000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/bank-of-america/summary?id=d000000090"
     },
     {
       "name": "ExxonMobil",
       "ticker": "XOM",
       "sector": "Oil & Gas",
-      "lobbying_spend_2024": 8700000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 6820000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/exxon-mobil/summary?id=d000000129"
     },
     {
       "name": "Chevron",
       "ticker": "CVX",
       "sector": "Oil & Gas",
-      "lobbying_spend_2024": 7500000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 9240000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/chevron/summary?id=D000000015"
     },
     {
       "name": "Apple",
       "ticker": "AAPL",
       "sector": "Technology",
-      "lobbying_spend_2024": 9500000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 7820000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/apple-inc/summary?id=D000021754"
     },
     {
       "name": "Target",
       "ticker": "TGT",
       "sector": "Retail",
-      "lobbying_spend_2024": 2800000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 2760000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/target-corp/summary?id=D000000619"
     },
     {
       "name": "Costco",
       "ticker": "COST",
       "sector": "Retail",
-      "lobbying_spend_2024": 1200000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 0,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/costco-wholesale/summary?id=D000000703"
     },
     {
       "name": "Home Depot",
       "ticker": "HD",
       "sector": "Retail",
-      "lobbying_spend_2024": 3100000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 3400000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/home-depot/summary?id=D000000419"
     },
     {
       "name": "Starbucks",
       "ticker": "SBUX",
       "sector": "Restaurant",
-      "lobbying_spend_2024": 2400000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 1540000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/starbucks-corp/summary?id=D000037780"
     },
     {
       "name": "McDonald's",
       "ticker": "MCD",
       "sector": "Restaurant",
-      "lobbying_spend_2024": 1800000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 2950000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/mcdonald-s-corp/summary?id=D000000373"
     },
     {
       "name": "Disney",
       "ticker": "DIS",
       "sector": "Entertainment",
-      "lobbying_spend_2024": 4200000,
-      "consumer_facing": true
+      "lobbying_spend_2024": 5200000,
+      "consumer_facing": true,
+      "source_uri": "https://www.opensecrets.org/orgs/walt-disney-co/summary?id=d000000128"
     }
   ]
 }

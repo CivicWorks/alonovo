@@ -12,7 +12,7 @@
 
 **Data availability:**
 - Full dataset: **Not publicly downloadable as CSV.** PDF report at hrc.org/resources/corporate-equality-index. Individual scores browsable one-by-one at hrc.org/cei-search. 2024 report: 1,400+ employers rated.
-- Alonovo command uses a **hardcoded subset** (48 companies, curated S&P 500 + notable employers).
+- Alonovo command reads 48 companies from `data/checked_scores.jsonl`: 46 from the CEI 2023-2024 employer ratings appendix, 2 from HRC company pages (2026).
 
 **Licensing:** HRC Foundation 501(c)(3). Report is publicly accessible. No formal license found for redistribution of bulk data — using a curated subset with source attribution is reasonable for a pilot.
 
@@ -28,7 +28,7 @@
 
 **Data availability:**
 - Full dataset: **Not publicly downloadable.** PDF reports + "Access data" sign-up form at knowthechain.org. No bulk CSV. The data requires requesting access.
-- Alonovo command uses a **hardcoded subset** of benchmarked companies.
+- Alonovo command reads 25 benchmarked companies from `data/checked_scores.jsonl`, each with its benchmark report.
 
 **Licensing:** No formal license identified. Use as research/attribution basis for a pilot is defensible.
 
@@ -43,8 +43,8 @@
 **Coverage:** ITEP covers 300+ companies. Alonovo command uses a subset.
 
 **Data availability:**
-- itep.org/corporate-tax-tracker — data is browsable on the site. No bulk download found. Data is derived from SEC 10-K filings.
-- Alonovo command uses a **hardcoded subset** (hardcoded effective rates from the ITEP analysis).
+- ITEP's 2018-2022 table of 342 companies: https://itep.org/wp-content/uploads/Effective-Federal-Corporate-Income-Tax-Rates-of-Corporations-2018-2022-in-Alphabetical-Order.pdf . Amazon and Exxon Mobil, with a loss year, are in the report: https://itep.org/corporate-tax-avoidance-trump-tax-law/ . itep.org/corporate-tax-tracker returns 404.
+- Alonovo command reads 22 companies from `data/checked_scores.jsonl`.
 
 **Licensing:** ITEP is a non-profit. Attributive use for a pilot is reasonable.
 
@@ -56,11 +56,11 @@
 
 **What it measures:** Company gun policies, sales practices, and advocacy. Letter grades (A–F).
 
-**Coverage:** ~18 companies in Alonovo command.
+**Coverage:** 12 companies in Alonovo command.
 
 **Data availability:**
-- gunsdownamerica.org/business-scorecard/ — data is on the website. No bulk download.
-- Alonovo command uses a **hardcoded subset**.
+- https://www.businessmustact.org/ — one page per company, last update November 2024. No bulk download.
+- Alonovo command reads `data/checked_scores.jsonl`.
 
 **Licensing:** Advocacy organization. Attributive use for a pilot is reasonable.
 

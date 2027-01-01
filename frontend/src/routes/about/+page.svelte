@@ -70,7 +70,7 @@
                 <h3>Corporate Governance</h3>
                 <ul>
                     <li><a href="https://www.opensecrets.org" target="_blank" rel="noreferrer">OpenSecrets</a> — Corporate lobbying expenditures reported to Congress</li>
-                    <li>S&amp;P Global — ESG (Environmental, Social, Governance) risk scores</li>
+                    <li>Yahoo Finance — ESG (Environmental, Social, Governance) risk scores, March 2021</li>
                     <li>Executive compensation data — CEO-to-median-worker pay ratios</li>
                     <li><a href="https://itep.org" target="_blank" rel="noreferrer">ITEP</a> — Institute on Taxation and Economic Policy (corporate tax fairness)</li>
                 </ul>
