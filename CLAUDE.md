@@ -47,7 +47,7 @@ Consumer-facing app for ethical company ratings. Know before you buy, know befor
 - **Frontend**: SvelteKit (Svelte 5 runes mode — uses `$state()`, `$derived`, not `let` reactivity)
 - **Mobile**: Flutter 3.2+ with mobile_scanner, provider for state, http for API calls
 - **Backend**: Django 4.2 + Django REST Framework
-- **Database**: Postgres (local, no Docker)
+- **Database**: Postgres on VM 100. Live (VM 406) reads `alonovo_prod`; dev (VM 200) reads `alonovo_dev`, a copy. Import new data into prod; refresh dev with `deploy/sync-dev-from-prod.sh` (replaces dev)
 - **Auth**: Google OAuth via django-allauth + dj-rest-auth (web only; mobile is read-only anonymous)
 - **Serving (production)**: nginx → static SvelteKit build (`frontend/build/`) + gunicorn (backend, 127.0.0.1:8020, systemd `alonovo-backend`)
 
